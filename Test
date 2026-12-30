@@ -1,0 +1,1330 @@
+-- AtHub (Blox Fruits) - Part 1/6
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TeleportService = game:GetService("TeleportService")
+local TweenService = game:GetService("TweenService")
+local Lighting = game:GetService("Lighting")
+local RunService = game:GetService("RunService")
+local VirtualInputManager = game:GetService("VirtualInputManager")
+local VirtualUser = game:GetService("VirtualUser")
+local CollectionService = game:GetService("CollectionService")
+local HttpService = game:GetService("HttpService")
+local LocalizationService = game:GetService("LocalizationService")
+
+local ply = Players
+local plr = Players.LocalPlayer
+local replicated = ReplicatedStorage
+local TW = TweenService
+local Enemies = workspace:WaitForChild("Enemies")
+local vim1 = VirtualInputManager
+local vim2 = VirtualUser
+local RunSer = RunService
+
+local function getRoot()
+	local char = plr.Character
+	return char and char:FindFirstChild("HumanoidRootPart")
+end
+
+local Root = getRoot()
+local Lv = (plr:FindFirstChild("Data") and plr.Data:FindFirstChild("Level") and plr.Data.Level.Value) or 1
+local Energy = (plr.Character and plr.Character:FindFirstChild("Energy") and plr.Character.Energy.Value) or 100
+
+local BringConnections = {}
+local BossList = {}
+local MaterialList = {}
+local NPCList = {}
+
+local shouldTween = false
+local alreadyTeleported = false
+local teleporting = false
+local NextIs = false
+local senth = false
+local senth2 = false
+local SoulGuitar = false
+local KenTest = true
+local RandomCFrame = false
+local HealthM = 0
+local MousePos = Vector3.zero
+local pSats = 10
+local Boud = true
+local RDeath = false
+local RemoveDamage = false
+local Sec = 0.1
+local Num_self = 25
+
+getgenv().OnFarm = false
+getgenv().AutoMaterial = false
+_G.SelectWeapon = _G.SelectWeapon or "Melee"
+_G.ChooseWP = _G.ChooseWP or "Melee"
+_G.Seriality = (_G.Seriality == nil) and true or _G.Seriality
+_B = (_B == nil) and true or _B
+
+repeat
+	task.wait()
+until game:IsLoaded() and plr:FindFirstChild("PlayerGui") and plr.PlayerGui:FindFirstChild("Main")
+
+local placeId = game.PlaceId
+local World1 = (placeId == 2753915549 or placeId == 85211729168715)
+local World2 = (placeId == 4442272183 or placeId == 79091703265657)
+local World3 = (placeId == 7449423635 or placeId == 100117331123089)
+local sea1, sea2, sea3 = World1, World2, World3
+
+local CommF = replicated:WaitForChild("Remotes"):WaitForChild("CommF_")
+local Modules = replicated:WaitForChild("Modules")
+local Net = Modules:WaitForChild("Net")
+local RFJobsRemoteFunction = Net:WaitForChild("RF/JobsRemoteFunction")
+local RFCraft = Net:WaitForChild("RF/Craft")
+
+local function Marines()
+	pcall(function() CommF:InvokeServer("SetTeam", "Marines") end)
+end
+
+local function Pirates()
+	pcall(function() CommF:InvokeServer("SetTeam", "Pirates") end)
+end
+
+if World1 then
+	BossList = {
+		"The Gorilla King", "Bobby", "The Saw", "Yeti", "Mob Leader", "Vice Admiral",
+		"Saber Expert", "Warden", "Chief Warden", "Swan", "Magma Admiral", "Fishman Lord",
+		"Wysper", "Thunder God", "Cyborg", "Ice Admiral", "Greybeard"
+	}
+	MaterialList = { "Leather + Scrap Metal", "Angel Wings", "Magma Ore", "Fish Tail" }
+elseif World2 then
+	BossList = {
+		"Diamond", "Jeremy", "Orbitus", "Don Swan", "Smoke Admiral",
+		"Awakened Ice Admiral", "Tide Keeper", "Darkbeard", "Cursed Captain", "Order"
+	}
+	MaterialList = {
+		"Leather + Scrap Metal", "Radioactive Material", "Ectoplasm",
+		"Mystic Droplet", "Magma Ore", "Vampire Fang"
+	}
+elseif World3 then
+	BossList = {
+		"Stone", "Hydra Leader", "Kilo Admiral", "Captain Elephant", "Beautiful Pirate",
+		"Cake Queen", "Dough King", "Longma", "Soul Reaper", "rip_indra True Form", "Tyrant of the Skies"
+	}
+	MaterialList = {
+		"Scrap Metal", "Demonic Wisp", "Conjured Cocoa",
+		"Dragon Scale", "Gunpowder", "Fish Tail", "Mini Tusk"
+	}
+end
+-- AtHub (Blox Fruits) - Part 2/6
+local function EquipWeapon(toolName)
+	if not toolName then return end
+	local char = plr.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local tool = plr.Backpack:FindFirstChild(toolName)
+	if hum and tool then
+		hum:EquipTool(tool)
+	end
+end
+
+local function weaponSc(toolTip)
+	for _, tool in ipairs(plr.Backpack:GetChildren()) do
+		if tool:IsA("Tool") and tool.ToolTip == toolTip then
+			EquipWeapon(tool.Name)
+			break
+		end
+	end
+end
+
+local Combat = {}
+
+function Combat.Alive(model)
+	if not model then return false end
+	local hum = model:FindFirstChildOfClass("Humanoid")
+	return hum ~= nil and hum.Health > 0
+end
+
+function Combat.Dist(model, maxDist)
+	local root = getRoot()
+	local hrp = model and model:FindFirstChild("HumanoidRootPart")
+	if not root or not hrp then return false end
+	return (root.Position - hrp.Position).Magnitude <= maxDist
+end
+
+local function BringEnemy(target)
+	if not _B then return end
+	local root = getRoot()
+	if not root then return end
+
+	if not target then
+		local best = math.huge
+		for _, enemy in ipairs(Enemies:GetChildren()) do
+			local hrp = enemy:FindFirstChild("HumanoidRootPart")
+			if Combat.Alive(enemy) and hrp then
+				local d = (hrp.Position - root.Position).Magnitude
+				if d < best then
+					best = d
+					target = enemy
+				end
+			end
+		end
+		if not target then return end
+	end
+
+	local targetHrp = target:FindFirstChild("HumanoidRootPart")
+	if not targetHrp then return end
+	local origin = targetHrp.Position
+
+	pcall(function()
+		if sethiddenproperty then
+			sethiddenproperty(plr, "SimulationRadius", math.huge)
+		end
+		for _, enemy in ipairs(Enemies:GetChildren()) do
+			if enemy ~= target and enemy.Name == target.Name and Combat.Alive(enemy) then
+				local hrp = enemy:FindFirstChild("HumanoidRootPart")
+				local hum = enemy:FindFirstChildOfClass("Humanoid")
+				if hrp and hum and (hrp.Position - origin).Magnitude <= 3000 then
+					if not hrp:FindFirstChild("BodyVelocity") then
+						local bv = Instance.new("BodyVelocity")
+						bv.Name = "BodyVelocity"
+						bv.MaxForce = Vector3.new(1e9, 1e9, 1e9)
+						bv.Velocity = Vector3.zero
+						bv.Parent = hrp
+					end
+					if (hrp.Position - origin).Magnitude > 10 then
+						hrp.CFrame = CFrame.new(origin)
+					end
+					hrp.CanCollide = false
+					hum.WalkSpeed = 0
+					hum.JumpPower = 0
+				end
+			end
+		end
+	end)
+end
+
+local function sendKey(key)
+	vim1:SendKeyEvent(true, key, false, game)
+	vim1:SendKeyEvent(false, key, false, game)
+end
+
+local function Useskills(toolType, key)
+	if toolType ~= "nil" then
+		weaponSc(toolType)
+	end
+	if table.find({ "Z", "X", "C", "V", "F", "Y" }, key) then
+		sendKey(key)
+	end
+end
+
+local function Convert_CFrame(target)
+	if not target then return nil end
+	local t = typeof(target)
+	if t == "CFrame" then return target end
+	if t == "Vector3" then return CFrame.new(target) end
+	if t == "Model" then return target:GetPivot() end
+	return target.CFrame
+end
+
+local function GetDistance(a, b)
+	local ca = Convert_CFrame(a)
+	local cb = b and Convert_CFrame(b) or (getRoot() and getRoot().CFrame)
+	if not ca or not cb then return 9e9 end
+	return (ca.Position - cb.Position).Magnitude
+end
+
+local function notween(cf)
+	local root = getRoot()
+	if root and cf then
+		root.CFrame = Convert_CFrame(cf)
+	end
+end
+
+local activeTween
+local function _tp(target)
+	local cf = Convert_CFrame(target)
+	local root = getRoot()
+	if not cf or not root then return end
+
+	local dist = (cf.Position - root.Position).Magnitude
+	local speed = (dist <= 15) and (getgenv().TweenSpeedNear or 180) or (getgenv().TweenSpeedFar or 150)
+	local info = TweenInfo.new(math.max(dist / speed, 0.01), Enum.EasingStyle.Linear)
+
+	if activeTween then
+		pcall(function() activeTween:Cancel() end)
+	end
+	activeTween = TW:Create(root, info, { CFrame = cf })
+	activeTween:Play()
+	return activeTween
+end
+
+function Combat.Kill(enemy, active)
+	if not enemy or not active or not Combat.Alive(enemy) then return end
+	local hrp = enemy:FindFirstChild("HumanoidRootPart")
+	if not hrp then return end
+
+	BringEnemy(enemy)
+	EquipWeapon(_G.SelectWeapon)
+
+	local tool = plr.Character and plr.Character:FindFirstChildOfClass("Tool")
+	local isFruit = tool and tool.ToolTip == "Blox Fruit"
+	local offset = isFruit and CFrame.new(0, 30, 0) * CFrame.Angles(0, math.rad(90), 0)
+		or CFrame.new(0, 10, 0) * CFrame.Angles(0, math.rad(180), 0)
+
+	_tp(hrp.CFrame * offset)
+	if RandomCFrame then
+		local dirs = { Vector3.new(0, 30, 25), Vector3.new(25, 30, 0), Vector3.new(-25, 30, 0) }
+		for _, d in ipairs(dirs) do
+			task.wait(0.25)
+			_tp(CFrame.new(hrp.Position + d))
+		end
+	end
+end
+
+Combat.Kill2 = Combat.Kill
+
+function Combat.Sword(enemy, active)
+	if not enemy or not active or not Combat.Alive(enemy) then return end
+	local hrp = enemy:FindFirstChild("HumanoidRootPart")
+	if not hrp then return end
+	BringEnemy(enemy)
+	weaponSc("Sword")
+	_tp(hrp.CFrame * CFrame.new(0, 30, 0))
+end
+
+function Combat.Mas(enemy, active)
+	if not enemy or not active or not Combat.Alive(enemy) then return end
+	local hrp = enemy:FindFirstChild("HumanoidRootPart")
+	local hum = enemy:FindFirstChildOfClass("Humanoid")
+	if not hrp or not hum then return end
+	BringEnemy(enemy)
+	if hum.Health <= HealthM then
+		_tp(hrp.CFrame * CFrame.new(0, 20, 0))
+		for k, v in pairs(_G.SelectedMasterySkills or { Z = true, X = true, C = true, V = true, F = true }) do
+			if type(k) == "number" then Useskills("Blox Fruit", v)
+			elseif v == true then Useskills("Blox Fruit", k) end
+		end
+	else
+		weaponSc("Melee")
+		_tp(hrp.CFrame * CFrame.new(0, 30, 0))
+	end
+end
+
+function Combat.Masgun(enemy, active)
+	if not enemy or not active or not Combat.Alive(enemy) then return end
+	local hrp = enemy:FindFirstChild("HumanoidRootPart")
+	local hum = enemy:FindFirstChildOfClass("Humanoid")
+	if not hrp or not hum then return end
+	BringEnemy(enemy)
+	if hum.Health <= HealthM then
+		_tp(hrp.CFrame * CFrame.new(0, 35, 8))
+		for k, v in pairs(_G.SelectedMasterySkills or { Z = true, X = true, C = true, V = true, F = true }) do
+			if type(k) == "number" then Useskills("Gun", v)
+			elseif v == true then Useskills("Gun", k) end
+		end
+	else
+		weaponSc("Melee")
+		_tp(hrp.CFrame * CFrame.new(0, 30, 0))
+	end
+end
+
+local function statsSetings(statType, amount)
+	local map = {
+		Melee = "Melee",
+		Defense = "Defense",
+		Sword = "Sword",
+		Gun = "Gun",
+		Devil = "Demon Fruit",
+	}
+	local mapped = map[statType]
+	if mapped and plr:FindFirstChild("Data") and plr.Data.Points.Value > 0 then
+		pcall(function() CommF:InvokeServer("AddPoint", mapped, amount) end)
+	end
+end
+
+local function GetConnectionEnemies(nameOrList)
+	local list = typeof(nameOrList) == "table" and nameOrList or { nameOrList }
+	for _, folder in ipairs({ Enemies, replicated }) do
+		for _, m in ipairs(folder:GetChildren()) do
+			if m:IsA("Model") and table.find(list, m.Name) and Combat.Alive(m) then
+				return m
+			end
+		end
+	end
+	return nil
+end
+
+local function GetBP(name)
+	return plr.Backpack:FindFirstChild(name) or (plr.Character and plr.Character:FindFirstChild(name))
+end
+
+local function GetM(matName)
+	local ok, inv = pcall(function() return CommF:InvokeServer("getInventory") end)
+	if ok and type(inv) == "table" then
+		for _, item in pairs(inv) do
+			if type(item) == "table" and item.Type == "Material" and item.Name == matName then
+				return item.Count or 0
+			end
+		end
+	end
+	return 0
+end
+
+local function GetWP(swordName)
+	if GetBP(swordName) then return true end
+	local ok, inv = pcall(function() return CommF:InvokeServer("getInventory") end)
+	if ok and type(inv) == "table" then
+		for _, item in pairs(inv) do
+			if type(item) == "table" and item.Type == "Sword" and item.Name == swordName then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+local function Hop()
+	pcall(function()
+		local servers = HttpService:JSONDecode(game:HttpGet(
+			"https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100"
+		))
+		for _, srv in ipairs(servers.data or {}) do
+			if srv.playing < srv.maxPlayers and srv.id ~= game.JobId then
+				TeleportService:TeleportToPlaceInstance(game.PlaceId, srv.id, plr)
+				break
+			end
+		end
+	end)
+end
+
+-- NoClip / Highlight guard loop (AutoMagnetToken removed)
+task.spawn(function()
+	while task.wait() do
+		pcall(function()
+			local g = getgenv()
+			local active = _G.Auto_StartRaid or _G.Level or _G.AutoFarm_Bone or g.AutoMaterial
+				or _G.AutoFactory or _G.AutoRaidCastle or _G.AutoFarmRaid or _G.Auto_Cake_Prince
+				or _G.AutoFarmNear or _G.AutoEctoplasm or _G.AutoFarmChest or _G.AutoChestBP
+				or _G.AutoBerry or _G.AutoBerryH or _G.AutoKillMob or _G.AutoFarmIsland
+				or _G.FarmEliteHunt or _G.FarmEliteH or _G.AutoRipIngay or _G.AutoDoughKing
+				or _G.AutoAttackDoughKing or _G.AutoHop_Dough or _G.FarmTyrant or _G.FarmPhaBinh
+				or _G.FarmBoss or _G.AutoFarmAllBoss or _G.FarmMastery_Dev or _G.FarmMastery_G
+				or _G.FarmMastery_S or _G.TravelDres or _G.AutoZou
+
+			local char = plr.Character
+			local root = char and char:FindFirstChild("HumanoidRootPart")
+			if active and root then
+				shouldTween = true
+				if not root:FindFirstChild("BodyClip") then
+					local bv = Instance.new("BodyVelocity")
+					bv.Name = "BodyClip"
+					bv.MaxForce = Vector3.new(1e5, 1e5, 1e5)
+					bv.Velocity = Vector3.zero
+					bv.Parent = root
+				end
+				for _, part in ipairs(char:GetDescendants()) do
+					if part:IsA("BasePart") then
+						part.CanCollide = false
+					end
+				end
+			else
+				shouldTween = false
+				if root and root:FindFirstChild("BodyClip") then
+					root.BodyClip:Destroy()
+				end
+			end
+		end)
+	end
+end)
+-- AtHub (Blox Fruits) - Part 3/6
+local atHub = loadstring(game:HttpGet("https://raw.githubusercontent.com/Lat2937/Lib/refs/heads/main/At%20Hub", true))()
+local win = atHub:Window("AtHub")
+
+local tabs = {
+	Info = win:Tab("Info"),
+	Main = win:Tab("Main"),
+	Settings = win:Tab("Settings"),
+	Stats = win:Tab("Stats"),
+	Fish = win:Tab("Fishing"),
+	Quests = win:Tab("Quests"),
+}
+
+win:Notify("AtHub loaded!", 3)
+
+-- Info Tab
+local timeLbl = tabs.Info:Label("Time: ...")
+local gameTimeLbl = tabs.Info:Label("Game Time: ...")
+local mirageLbl = tabs.Info:Label("Mirage Island: ❌")
+local kitsuneLbl = tabs.Info:Label("Kitsune Island: ❌")
+local cakePrinceLbl = tabs.Info:Label("Cake Prince: ...")
+local ripIndraLbl = tabs.Info:Label("rip_indra: ❌")
+local doughKingLbl = tabs.Info:Label("Dough King: ❌")
+
+task.spawn(function()
+	while task.wait(1) do
+		pcall(function()
+			local t = os.date("*t")
+			timeLbl.Text = string.format("Time: %02d/%02d/%04d %02d:%02d:%02d", t.day, t.month, t.year, t.hour, t.min, t.sec)
+			local gt = math.floor(workspace.DistributedGameTime)
+			gameTimeLbl.Text = string.format("Game Time: %dh %dm %ds", math.floor(gt / 3600), math.floor((gt % 3600) / 60), gt % 60)
+
+			local loc = workspace:FindFirstChild("_WorldOrigin") and workspace._WorldOrigin:FindFirstChild("Locations")
+			mirageLbl.Text = "Mirage Island: " .. (loc and loc:FindFirstChild("Mirage Island") and "✅" or "❌")
+			kitsuneLbl.Text = "Kitsune Island: " .. (workspace:FindFirstChild("Map") and workspace.Map:FindFirstChild("KitsuneIsland") and "✅" or "❌")
+			ripIndraLbl.Text = "rip_indra: " .. (Enemies:FindFirstChild("rip_indra") and "✅" or "❌")
+			doughKingLbl.Text = "Dough King: " .. (Enemies:FindFirstChild("Dough King") and "✅" or "❌")
+
+			local cp = CommF:InvokeServer("CakePrinceSpawner")
+			cakePrinceLbl.Text = "Cake Prince: " .. tostring(cp)
+		end)
+	end
+end)
+
+-- Main Tab: Weapon & Core Farming
+tabs.Main:Dropdown("Select Weapon", { "Melee", "Sword", "Blox Fruit", "Gun" }, function(choice)
+	_G.ChooseWP = choice
+end)
+
+task.spawn(function()
+	while task.wait(0.5) do
+		pcall(function()
+			for _, tool in ipairs(plr.Backpack:GetChildren()) do
+				if tool:IsA("Tool") and tool.ToolTip == _G.ChooseWP then
+					_G.SelectWeapon = tool.Name
+				end
+			end
+		end)
+	end
+end)
+
+tabs.Main:Toggle("Auto Farm Nearest", function(on)
+	_G.AutoFarmNear = on
+end)
+
+task.spawn(function()
+	while task.wait() do
+		if _G.AutoFarmNear then
+			pcall(function()
+				for _, enemy in ipairs(Enemies:GetChildren()) do
+					if not _G.AutoFarmNear then break end
+					if Combat.Alive(enemy) then
+						Combat.Kill(enemy, true)
+					end
+				end
+			end)
+		end
+	end
+end)
+
+tabs.Main:Toggle("Auto Factory Raid", function(on)
+	_G.AutoFactory = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if _G.AutoFactory then
+			pcall(function()
+				EquipWeapon(_G.SelectWeapon)
+				_tp(CFrame.new(448.46756, 199.356781, -441.389252))
+				local core = GetConnectionEnemies("Core")
+				if core then Combat.Kill(core, true) end
+			end)
+		end
+	end
+end)
+
+tabs.Main:Toggle("Auto Pirate Raid", function(on)
+	_G.AutoRaidCastle = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if _G.AutoRaidCastle then
+			pcall(function()
+				local castleCF = CFrame.new(-5496.17432, 313.768921, -2841.53027)
+				_tp(castleCF)
+				for _, enemy in ipairs(Enemies:GetChildren()) do
+					if not _G.AutoRaidCastle then break end
+					if Combat.Alive(enemy) and Combat.Dist(enemy, 2000) then
+						Combat.Kill(enemy, true)
+					end
+				end
+			end)
+		end
+	end
+end)
+
+tabs.Main:Toggle("Auto Farm Ectoplasm", function(on)
+	_G.AutoEctoplasm = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if _G.AutoEctoplasm then
+			pcall(function()
+				local target = GetConnectionEnemies({ "Ship Deckhand", "Ship Engineer", "Ship Steward", "Ship Officer" })
+				if target then
+					Combat.Kill(target, true)
+				else
+					CommF:InvokeServer("requestEntrance", Vector3.new(923.2125, 126.976, 32852.832))
+				end
+			end)
+		end
+	end
+end)
+
+-- Chest & Berry
+tabs.Main:Toggle("Auto Farm Chest", function(on)
+	_G.AutoFarmChest = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if _G.AutoFarmChest then
+			pcall(function()
+				local root = getRoot()
+				if not root then return end
+				local nearest, best = nil, math.huge
+				for _, chest in ipairs(CollectionService:GetTagged("_ChestTagged")) do
+					if not chest:GetAttribute("IsDisabled") then
+						local d = (chest:GetPivot().Position - root.Position).Magnitude
+						if d < best then
+							best = d
+							nearest = chest
+						end
+					end
+				end
+				if nearest then _tp(nearest:GetPivot()) end
+			end)
+		end
+	end
+end)
+
+tabs.Main:Toggle("Stop Chest on Special Items", function(on)
+	_G.StopWhenChalice = on
+end)
+
+tabs.Main:Toggle("Auto Farm Berry + Hop", function(on)
+	_G.AutoBerryH = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if _G.AutoBerryH then
+			pcall(function()
+				local bushes = CollectionService:GetTagged("BerryBush")
+				if #bushes == 0 then
+					Hop()
+					return
+				end
+				for _, bush in ipairs(bushes) do
+					for _, child in ipairs(bush:GetChildren()) do
+						if child:FindFirstChild("ProximityPrompt") then
+							_tp(child.WorldPivot)
+							fireproximityprompt(child.ProximityPrompt, math.huge)
+						end
+					end
+				end
+			end)
+		end
+	end
+end)
+
+-- Farm Mob
+local mobList = World1 and {
+	"Bandit", "Monkey", "Gorilla", "Pirate", "Brute", "Desert Bandit", "Desert Officer",
+	"Snow Bandit", "Snowman", "Chief Petty Officer", "Sky Bandit", "Dark Master",
+	"Military Soldier", "Military Spy", "Fishman Warrior", "Fishman Commando"
+} or World2 and {
+	"Raider", "Mercenary", "Swan Pirate", "Factory Staff", "Marine Lieutenant", "Marine Captain",
+	"Zombie", "Vampire", "Snow Trooper", "Winter Warrior", "Magma Ninja", "Lava Pirate",
+	"Ship Deckhand", "Ship Engineer", "Ship Steward", "Ship Officer", "Water Fighter"
+} or {
+	"Pirate Millionaire", "Dragon Crew Warrior", "Dragon Crew Archer", "Female Islander",
+	"Giant Islander", "Marine Commodore", "Marine Rear Admiral", "Fishman Raider",
+	"Fishman Captain", "Forest Pirate", "Mythological Pirate", "Reborn Skeleton",
+	"Living Zombie", "Demonic Soul", "Peanut Scout", "Ice Cream Chef", "Cookie Crafter"
+}
+
+tabs.Main:Dropdown("Select Mob", mobList, function(choice)
+	getgenv().SelectMob = choice
+end)
+
+tabs.Main:Toggle("Auto Kill Mob", function(on)
+	_G.AutoKillMob = on
+end)
+
+task.spawn(function()
+	while task.wait() do
+		if _G.AutoKillMob and getgenv().SelectMob then
+			pcall(function()
+				local target = GetConnectionEnemies(getgenv().SelectMob)
+				if target then Combat.Kill(target, true) end
+			end)
+		end
+	end
+end)
+-- AtHub (Blox Fruits) - Part 4/6
+local eliteLbl = tabs.Main:Label("Elite Progress: 0")
+
+task.spawn(function()
+	while task.wait(1) do
+		pcall(function()
+			local prog = CommF:InvokeServer("EliteHunter", "Progress")
+			eliteLbl.Text = "Elite Progress: " .. tostring(prog)
+		end)
+	end
+end)
+
+tabs.Main:Toggle("Auto Farm Elite", function(on)
+	_G.FarmEliteHunt = on
+end)
+
+tabs.Main:Toggle("Auto Farm Elite + Hop", function(on)
+	_G.FarmEliteH = on
+end)
+
+task.spawn(function()
+	while task.wait(1) do
+		if _G.FarmEliteHunt or _G.FarmEliteH then
+			pcall(function()
+				local target = GetConnectionEnemies({ "Diablo", "Deandre", "Urban" })
+				if target then
+					Combat.Kill(target, true)
+				else
+					CommF:InvokeServer("EliteHunter")
+					if _G.FarmEliteH then
+						task.wait(5)
+						Hop()
+					end
+				end
+			end)
+		end
+	end
+end)
+
+tabs.Main:Toggle("Auto Attack Rip Indra", function(on)
+	_G.AutoRipIngay = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if _G.AutoRipIngay then
+			pcall(function()
+				local boss = GetConnectionEnemies("rip_indra")
+				if boss then
+					Combat.Kill(boss, true)
+				end
+			end)
+		end
+	end
+end)
+
+-- Cake Prince & Dough King
+local cakeLbl = tabs.Main:Label("Killed: 0")
+
+task.spawn(function()
+	while task.wait(1) do
+		pcall(function()
+			local raw = tostring(CommF:InvokeServer("CakePrinceSpawner"))
+			local num = raw:match("%d+")
+			if num then cakeLbl.Text = "Killed: " .. num end
+		end)
+	end
+end)
+
+tabs.Main:Toggle("Auto Farm Cake Prince", function(on)
+	_G.Auto_Cake_Prince = on
+end)
+
+tabs.Main:Toggle("Auto Summon Cake Prince", function(on)
+	_G.AutoSpawnCP = on
+end)
+
+tabs.Main:Toggle("Auto Dough King [Fully]", function(on)
+	_G.AutoDoughKing = on
+end)
+
+tabs.Main:Toggle("Auto Farm Dough King", function(on)
+	_G.AutoAttackDoughKing = on
+end)
+
+tabs.Main:Toggle("Auto Farm Dough King + Hop", function(on)
+	_G.AutoHop_Dough = on
+end)
+
+task.spawn(function()
+	while task.wait(0.2) do
+		pcall(function()
+			if _G.AutoSpawnCP then
+				CommF:InvokeServer("CakePrinceSpawner", true)
+			end
+			if _G.Auto_Cake_Prince then
+				local cp = GetConnectionEnemies("Cake Prince")
+				if cp then
+					Combat.Kill2(cp, true)
+				else
+					local mob = GetConnectionEnemies({ "Cookie Crafter", "Cake Guard", "Baking Staff", "Head Baker" })
+					if mob then Combat.Kill(mob, true) else _tp(CFrame.new(-2077, 252, -12373)) end
+				end
+			elseif _G.AutoDoughKing or _G.AutoAttackDoughKing or _G.AutoHop_Dough then
+				local dk = GetConnectionEnemies("Dough King")
+				if dk then
+					Combat.Kill(dk, true)
+				else
+					_tp(CFrame.new(-1943.6765, 251.5095, -12337.8809))
+					if _G.AutoHop_Dough then
+						task.wait(2)
+						if not GetConnectionEnemies("Dough King") then Hop() end
+					end
+				end
+			end
+		end)
+	end
+end)
+
+-- Bone
+local boneLbl = tabs.Main:Label("You Have: 0 Bones")
+
+task.spawn(function()
+	while task.wait(1) do
+		pcall(function()
+			local b = CommF:InvokeServer("Bones", "Check")
+			boneLbl.Text = "You Have: " .. tostring(b or 0) .. " Bones"
+		end)
+	end
+end)
+
+tabs.Main:Toggle("Auto Farm Bone", function(on)
+	_G.AutoFarm_Bone = on
+end)
+
+tabs.Main:Toggle("Auto Soul Reaper", function(on)
+	_G.AutoHytHallow = on
+end)
+
+tabs.Main:Toggle("Auto Random Bones", function(on)
+	_G.Auto_Random_Bone = on
+end)
+
+task.spawn(function()
+	while task.wait(0.2) do
+		pcall(function()
+			if _G.AutoFarm_Bone then
+				local m = GetConnectionEnemies({ "Reborn Skeleton", "Living Zombie", "Demonic Soul", "Possessed Mummy" })
+				if m then Combat.Kill(m, true) else _tp(CFrame.new(-9495.68, 453.58, 5977.34)) end
+			end
+			if _G.AutoHytHallow then
+				local sr = GetConnectionEnemies("Soul Reaper")
+				if sr then Combat.Kill(sr, true) end
+			end
+			if _G.Auto_Random_Bone then
+				CommF:InvokeServer("Bones", "Buy", 1, 1)
+			end
+		end)
+	end
+end)
+
+-- Tyrant of the Skies
+local totsLbl = tabs.Main:Label("Tyrant of the Skies: ❌")
+
+task.spawn(function()
+	while task.wait(1) do
+		totsLbl.Text = "Tyrant of the Skies: " .. (Enemies:FindFirstChild("Tyrant of the Skies") and "✅" or "❌")
+	end
+end)
+
+tabs.Main:Toggle("Auto Farm Boss TOTS", function(on)
+	_G.FarmTyrant = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if _G.FarmTyrant then
+			pcall(function()
+				local boss = GetConnectionEnemies("Tyrant of the Skies")
+				if boss then
+					Combat.Kill(boss, true)
+				else
+					local mob = GetConnectionEnemies({ "Serpent Hunter", "Skull Slayer", "Isle Champion", "Sun-kissed Warrior" })
+					if mob then Combat.Kill(mob, true) else _tp(CFrame.new(-16268.287, 152.616, 1390.773)) end
+				end
+			end)
+		end
+	end
+end)
+
+-- Material & Boss
+tabs.Main:Dropdown("Choose Material", MaterialList, function(choice)
+	getgenv().SelectMaterial = choice
+end)
+
+tabs.Main:Toggle("Auto Farm Materials", function(on)
+	getgenv().AutoMaterial = on
+end)
+
+tabs.Main:Dropdown("Select Boss", BossList, function(choice)
+	_G.FindBoss = choice
+end)
+
+tabs.Main:Toggle("Auto Farm Boss", function(on)
+	_G.FarmBoss = on
+end)
+
+tabs.Main:Toggle("Auto Farm All Boss", function(on)
+	_G.AutoFarmAllBoss = on
+end)
+
+task.spawn(function()
+	while task.wait(0.2) do
+		pcall(function()
+			if _G.FarmBoss and _G.FindBoss then
+				local b = GetConnectionEnemies(_G.FindBoss)
+				if b then Combat.Kill(b, true) end
+			elseif _G.AutoFarmAllBoss then
+				local b = GetConnectionEnemies(BossList)
+				if b then Combat.Kill(b, true) end
+			end
+		end)
+	end
+end)
+
+-- Mastery
+_G.SelectedMasterySkills = _G.SelectedMasterySkills or { Z = true, X = true, C = true, V = true, F = true }
+local masteryIsland = "Cake"
+
+tabs.Main:Dropdown("Mastery Island", { "Cake", "Bone" }, function(choice)
+	masteryIsland = choice
+end)
+
+tabs.Main:Slider("NPC Health % Switch to Weapon", 10, 95, function(val)
+	_G.MasteryHealthPct = val
+end, 70)
+
+tabs.Main:Toggle("Auto Mastery Fruits", function(on)
+	_G.FarmMastery_Dev = on
+end)
+
+tabs.Main:Toggle("Auto Mastery Gun", function(on)
+	_G.FarmMastery_G = on
+end)
+
+tabs.Main:Toggle("Auto Mastery All Sword", function(on)
+	_G.FarmMastery_S = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		pcall(function()
+			local pool = masteryIsland == "Bone"
+				and { "Reborn Skeleton", "Living Zombie", "Demonic Soul", "Possessed Mummy" }
+				or { "Cookie Crafter", "Cake Guard", "Baking Staff", "Head Baker" }
+			local target = GetConnectionEnemies(pool)
+			if not target then return end
+			HealthM = target.Humanoid.MaxHealth * ((_G.MasteryHealthPct or 70) / 100)
+			MousePos = target.HumanoidRootPart.Position
+
+			if _G.FarmMastery_Dev then
+				Combat.Mas(target, true)
+			elseif _G.FarmMastery_G then
+				Combat.Masgun(target, true)
+			elseif _G.FarmMastery_S then
+				Combat.Sword(target, true)
+			end
+		end)
+	end
+end)
+-- AtHub (Blox Fruits) - Part 5/6
+tabs.Settings:Toggle("Fast Attack", function(on)
+	_G.Seriality = on
+end)
+
+tabs.Settings:Toggle("Bring Mobs", function(on)
+	_B = on
+end)
+
+tabs.Settings:Toggle("Auto Hop Server with time", function(on)
+	_G.AutoHopServer = on
+	if not on then _G.HopTimer = nil end
+end)
+
+tabs.Settings:Slider("Hop Delay (Minutes)", 5, 120, function(val)
+	_G.HopDelay = val * 60
+end, 30)
+
+task.spawn(function()
+	while task.wait(1) do
+		if _G.AutoHopServer then
+			pcall(function()
+				_G.HopTimer = _G.HopTimer or os.clock()
+				if os.clock() - _G.HopTimer >= (_G.HopDelay or 1800) then
+					_G.HopTimer = os.clock()
+					Hop()
+				end
+			end)
+		end
+	end
+end)
+
+tabs.Settings:Toggle("Auto Set Spawn Point", function(on)
+	getgenv().Set = on
+	if on then
+		pcall(function() CommF:InvokeServer("SetSpawnPoint") end)
+	end
+end)
+
+tabs.Settings:Toggle("Auto Turn on Buso", function(on)
+	Boud = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if Boud and plr.Character and not plr.Character:FindFirstChild("HasBuso") then
+			pcall(function() CommF:InvokeServer("Buso") end)
+		end
+	end
+end)
+
+tabs.Settings:Toggle("Auto Haki Observation", function(on)
+	getgenv().Observation = on
+end)
+
+task.spawn(function()
+	while task.wait() do
+		if getgenv().Observation then
+			pcall(function() replicated.Remotes.CommE:FireServer("Ken", true) end)
+		end
+	end
+end)
+
+tabs.Settings:Toggle("Auto Turn on Race V3", function(on)
+	_G.RaceClickAutov3 = on
+end)
+
+task.spawn(function()
+	while task.wait(0.2) do
+		if _G.RaceClickAutov3 then
+			pcall(function()
+				replicated.Remotes.CommE:FireServer("ActivateAbility")
+			end)
+			task.wait(30)
+		end
+	end
+end)
+
+tabs.Settings:Toggle("Auto Turn on Race V4", function(on)
+	_G.RaceClickAutov4 = on
+end)
+
+task.spawn(function()
+	while task.wait(0.2) do
+		if _G.RaceClickAutov4 and plr.Character then
+			local energy = plr.Character:FindFirstChild("RaceEnergy")
+			if energy and energy.Value == 1 then
+				Useskills("nil", "Y")
+			end
+		end
+	end
+end)
+
+tabs.Settings:Toggle("Auto Turn on Spin XYZ", function(on)
+	RandomCFrame = on
+end)
+
+tabs.Settings:Toggle("Safe Mode", function(on)
+	_G.Safemode = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if _G.Safemode and plr.Character then
+			local hum = plr.Character:FindFirstChildOfClass("Humanoid")
+			local root = getRoot()
+			if hum and root and (hum.Health / math.max(hum.MaxHealth, 1)) * 100 < Num_self then
+				shouldTween = true
+				_tp(root.CFrame * CFrame.new(0, 500, 0))
+			end
+		end
+	end
+end)
+
+local hitVfxNames = { "SlashHit", "CurvedRing", "SwordSlash", "SlashTail" }
+tabs.Settings:Toggle("Remove Hit VFX", function(on)
+	_G.DestroyHit = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if _G.DestroyHit then
+			pcall(function()
+				local wo = workspace:FindFirstChild("_WorldOrigin")
+				if wo then
+					for _, obj in ipairs(wo:GetChildren()) do
+						if table.find(hitVfxNames, obj.Name) then obj:Destroy() end
+					end
+				end
+			end)
+		end
+	end
+end)
+
+tabs.Settings:Toggle("Remove Death & Respawned VFX", function(on)
+	RDeath = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if RDeath then
+			pcall(function()
+				local c = replicated:FindFirstChild("Effect") and replicated.Effect:FindFirstChild("Container")
+				if c then
+					if c:FindFirstChild("Death") then c.Death:Destroy() end
+					if c:FindFirstChild("Respawn") then c.Respawn:Destroy() end
+				end
+			end)
+		end
+	end
+end)
+
+tabs.Settings:Toggle("Disable Notify", function(on)
+	RemoveDamage = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		pcall(function()
+			local dmg = replicated:FindFirstChild("Assets") and replicated.Assets:FindFirstChild("GUI")
+				and replicated.Assets.GUI:FindFirstChild("DamageCounter")
+			if dmg then dmg.Enabled = not RemoveDamage end
+			if plr.PlayerGui:FindFirstChild("Notifications") then
+				plr.PlayerGui.Notifications.Enabled = not RemoveDamage
+			end
+		end)
+	end
+end)
+
+tabs.Settings:Toggle("Anti AFK", function(on)
+	_G.AntiAFK = on
+end)
+
+plr.Idled:Connect(function()
+	if _G.AntiAFK ~= false then
+		vim2:Button2Down(Vector2.zero, workspace.CurrentCamera.CFrame)
+		task.wait(1)
+		vim2:Button2Up(Vector2.zero, workspace.CurrentCamera.CFrame)
+	end
+end)
+
+local admins = {
+	"red_game43", "rip_indra", "Axiore", "Polkster", "wenlocktoad", "Daigrock",
+	"toilamvidamme", "oofficialnoobie", "Uzoth", "Azarth", "arlthmetic",
+	"Death_King", "Lunoven", "TheGreateAced", "rip_fud", "drip_mama", "layandikit12", "Hingoi"
+}
+tabs.Settings:Toggle("Auto Anti - Admin Join Server", function(on)
+	getgenv().HopServerAdmin = on
+end)
+
+task.spawn(function()
+	while task.wait(1) do
+		if getgenv().HopServerAdmin then
+			for _, p in ipairs(Players:GetPlayers()) do
+				if table.find(admins, p.Name) then
+					Hop()
+					break
+				end
+			end
+		end
+	end
+end)
+
+tabs.Settings:Toggle("No Clip", function(on)
+	getgenv().NoClip = on
+end)
+
+RunService.Stepped:Connect(function()
+	if getgenv().NoClip and plr.Character then
+		for _, part in ipairs(plr.Character:GetDescendants()) do
+			if part:IsA("BasePart") then part.CanCollide = false end
+		end
+	end
+end)
+
+-- Stats Tab
+tabs.Stats:Slider("Stats Value", 0, 1000, function(val)
+	pSats = val
+end, 10)
+
+tabs.Stats:Toggle("Auto Melee", function(on) _G.Auto_Melee = on end)
+tabs.Stats:Toggle("Auto Swords", function(on) _G.Auto_Sword = on end)
+tabs.Stats:Toggle("Auto Gun", function(on) _G.Auto_Gun = on end)
+tabs.Stats:Toggle("Auto Blox Fruit", function(on) _G.Auto_DevilFruit = on end)
+tabs.Stats:Toggle("Auto Defense", function(on) _G.Auto_Defense = on end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if _G.Auto_Melee then statsSetings("Melee", pSats) end
+		if _G.Auto_Sword then statsSetings("Sword", pSats) end
+		if _G.Auto_Gun then statsSetings("Gun", pSats) end
+		if _G.Auto_DevilFruit then statsSetings("Devil", pSats) end
+		if _G.Auto_Defense then statsSetings("Defense", pSats) end
+	end
+end)
+-- AtHub (Blox Fruits) - Part 6/6
+_G.SelectedRod = _G.SelectedRod or "Fishing Rod"
+_G.SelectedBait = _G.SelectedBait or "Basic Bait"
+
+tabs.Fish:Dropdown("Select Fishing Rod", {
+	"Fishing Rod", "Gold Rod", "Shark Rod", "Shell Rod", "Treasure Rod"
+}, function(choice)
+	_G.SelectedRod = choice
+end)
+
+tabs.Fish:Dropdown("Select Bait", {
+	"Basic Bait", "Kelp Bait", "Good Bait", "Abyssal Bait", "Frozen Bait", "Epic Bait", "Carnivore Bait"
+}, function(choice)
+	_G.SelectedBait = choice
+	if _G.AutoBuyBait then
+		pcall(function() RFCraft:InvokeServer("Craft", _G.SelectedBait, {}) end)
+	end
+end)
+
+tabs.Fish:Toggle("Auto Buy Bait", function(on)
+	_G.AutoBuyBait = on
+end)
+
+task.spawn(function()
+	while task.wait(2) do
+		if _G.AutoBuyBait and _G.SelectedBait then
+			pcall(function() RFCraft:InvokeServer("Craft", _G.SelectedBait, {}) end)
+		end
+	end
+end)
+
+tabs.Fish:Toggle("Auto Fishing", function(on)
+	_G.AutoFishing = on
+end)
+
+task.spawn(function()
+	local fishFolder = replicated:FindFirstChild("FishReplicated")
+	local fishingReq = fishFolder and fishFolder:FindFirstChild("FishingRequest")
+	while task.wait(0.5) do
+		if _G.AutoFishing and fishingReq then
+			pcall(function()
+				local char = plr.Character
+				local root = getRoot()
+				if not char or not root then return end
+				local rod = char:FindFirstChildOfClass("Tool")
+				if not rod or rod.Name ~= _G.SelectedRod then
+					EquipWeapon(_G.SelectedRod)
+					rod = char:FindFirstChildOfClass("Tool")
+				end
+				if rod then
+					local state = rod:GetAttribute("State")
+					local sState = rod:GetAttribute("ServerState")
+					if state == "ReeledIn" or sState == "ReeledIn" then
+						fishingReq:InvokeServer("StartCasting")
+						task.wait(0.1)
+						fishingReq:InvokeServer("CastLineAtLocation", root.Position + root.CFrame.LookVector * 40, 100, true)
+					elseif sState == "Biting" then
+						fishingReq:InvokeServer("Catching", true)
+						task.wait(0.1)
+						fishingReq:InvokeServer("Catch", 1)
+					end
+				end
+			end)
+		end
+	end
+end)
+
+tabs.Fish:Toggle("Auto Quest Fishing", function(on)
+	_G.AutoFishingQuest = on
+end)
+
+task.spawn(function()
+	while task.wait(1) do
+		if _G.AutoFishingQuest then
+			pcall(function() RFJobsRemoteFunction:InvokeServer("FishingNPC", "Angler", "AskQuest") end)
+		end
+	end
+end)
+
+tabs.Fish:Toggle("Auto Complete Quest", function(on)
+	_G.AutoQuestComplete = on
+end)
+
+task.spawn(function()
+	while task.wait(5) do
+		if _G.AutoQuestComplete then
+			pcall(function() RFJobsRemoteFunction:InvokeServer("FishingNPC", "FinishQuest") end)
+		end
+	end
+end)
+
+tabs.Fish:Toggle("Auto Sell Fish", function(on)
+	_G.AutoSellFish = on
+end)
+
+task.spawn(function()
+	while task.wait(5) do
+		if _G.AutoSellFish then
+			pcall(function() RFJobsRemoteFunction:InvokeServer("FishingNPC", "SellFish") end)
+		end
+	end
+end)
+
+tabs.Fish:Toggle("Auto Spam Skill Z", function(on)
+	_G.AutoSkillZ = on
+end)
+
+task.spawn(function()
+	local jobAbilities = Net:FindFirstChild("RF/JobToolAbilities")
+	while task.wait(0.5) do
+		if _G.AutoSkillZ and jobAbilities then
+			pcall(function() jobAbilities:InvokeServer("Z", true) end)
+		end
+	end
+end)
+
+-- Quests Tab (Sea 2 / Sea 3)
+tabs.Quests:Toggle("Auto Quest Sea 2", function(on)
+	_G.TravelDres = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if _G.TravelDres and plr.Data.Level.Value >= 700 then
+			pcall(function()
+				local door = workspace.Map.Ice.Door
+				if door.CanCollide and door.Transparency == 0 then
+					CommF:InvokeServer("DressrosaQuestProgress", "Detective")
+					EquipWeapon("Key")
+					_tp(CFrame.new(1347.7124, 37.3751602, -1325.6488))
+				elseif door.Transparency == 1 then
+					local admiral = GetConnectionEnemies("Ice Admiral")
+					if admiral then Combat.Kill(admiral, true) else CommF:InvokeServer("TravelDressrosa") end
+				else
+					CommF:InvokeServer("TravelDressrosa")
+				end
+			end)
+		end
+	end
+end)
+
+tabs.Quests:Toggle("Auto Quest Sea 3", function(on)
+	_G.AutoZou = on
+end)
+
+task.spawn(function()
+	while task.wait(Sec) do
+		if _G.AutoZou and plr.Data.Level.Value >= 1500 then
+			pcall(function()
+				local stage = CommF:InvokeServer("BartiloQuestProgress", "Bartilo")
+				if stage == 0 then
+					local swan = GetConnectionEnemies("Swan Pirate")
+					if swan then Combat.Kill(swan, true) else _tp(CFrame.new(-456.28952, 73.0200958, 299.895966)) end
+				elseif stage == 1 then
+					local jeremy = GetConnectionEnemies("Jeremy")
+					if jeremy then Combat.Kill(jeremy, true) else _tp(CFrame.new(2099.88159, 448.931, 648.997375)) end
+				elseif stage == 2 then
+					_tp(CFrame.new(-1836, 11, 1714))
+				elseif stage == 3 then
+					local boss = GetConnectionEnemies("Don Swan") or GetConnectionEnemies("rip_indra")
+					if boss then Combat.Kill(boss, true) else CommF:InvokeServer("F_", "TravelZou") end
+				end
+			end)
+		end
+	end
+end)
