@@ -4391,10 +4391,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Time Zone"
-v15 = v15(v15, v17)
+v15 = v15:AddLeftGroupbox(v17)
 v17 = "AddLabel"
 v17 = ""
-v15 = v15(v15, v17)
+v15 = v15:AddLabel(v17)
 v16 = function()
     local v0 = os.date("*t")
     local v1 = v0.hour % 24
@@ -4449,10 +4449,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Mirage Island"
-v15 = v15(v15, v17)
+v15 = v15:AddLeftGroupbox(v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15(v15, v17)
+v15 = v15:AddLabel(v17)
 v16 = ""
 v17 = spawn
 v18 = function()
@@ -4476,10 +4476,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Kitsune Island"
-v15 = v15(v15, v17)
+v15 = v15:AddLeftGroupbox(v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15(v15, v17)
+v15 = v15:AddLabel(v17)
 v16 = ""
 v17 = spawn
 v18 = function()
@@ -4499,10 +4499,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Prehistoric Island"
-v15 = v15(v15, v17)
+v15 = v15:AddLeftGroupbox(v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15(v15, v17)
+v15 = v15:AddLabel(v17)
 v16 = ""
 v17 = task
 v18 = "spawn"
@@ -4524,10 +4524,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Frozen Dimension"
-v15 = v15(v15, v17)
+v15 = v15:AddLeftGroupbox(v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15(v15, v17)
+v15 = v15:AddLabel(v17)
 v16 = ""
 v17 = spawn
 v18 = function()
@@ -4546,10 +4546,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Cake Prince Status"
-v15 = v15(v15, v17)
+v15 = v15:AddLeftGroupbox(v17)
 v17 = "AddLabel"
 v17 = ""
-v15 = v15(v15, v17)
+v15 = v15:AddLabel(v17)
 v16 = spawn
 v17 = function()
     while wait(1) do
@@ -4569,10 +4569,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Rip Indra"
-v15 = v15(v15, v17)
+v15 = v15:AddLeftGroupbox(v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15(v15, v17)
+v15 = v15:AddLabel(v17)
 v16 = ""
 v17 = spawn
 v18 = function()
@@ -4598,10 +4598,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Dough King"
-v15 = v15(v15, v17)
+v15 = v15:AddLeftGroupbox(v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15(v15, v17)
+v15 = v15:AddLabel(v17)
 v16 = ""
 v17 = spawn
 v18 = function()
@@ -4625,10 +4625,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Full Moon"
-v15 = v15(v15, v17)
+v15 = v15:AddLeftGroupbox(v17)
 v17 = "AddLabel"
 v17 = ""
-v15 = v15(v15, v17)
+v15 = v15:AddLabel(v17)
 v16 = task
 v17 = "spawn"
 v16 = v16[v17]
@@ -4657,10 +4657,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Legendary Sword"
-v15 = v15(v15, v17)
+v15 = v15:AddLeftGroupbox(v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15(v15, v17)
+v15 = v15:AddLabel(v17)
 v16 = spawn
 v17 = function()
     while true do
@@ -4685,14 +4685,14 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Bone"
-v15 = v15(v15, v17)
+v15 = v15:AddLeftGroupbox(v17)
 v17 = "AddLabel"
 v17 = ""
-v15 = v15(v15, v17)
+v15 = v15:AddLabel(v17)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Select Weapon"
-v16 = v16(v16, v18)
+v16 = v16:AddLeftGroupbox(v18)
 GRP_Main_Select_Weapon = v16
 v16 = GRP_Main_Select_Weapon
 v18 = "AddDropdown"
@@ -4716,7 +4716,7 @@ v25 = "Gun"
 v20 = "Default"
 v21 = "Melee"
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddDropdown(v18, v19)
 WeaponDropdown = v16
 -- Custom Float Height slider: vertical offset above the target during auto-farm.
 v16 = GRP_Main_Select_Weapon
@@ -4742,7 +4742,7 @@ v20 = 10
 v19 = "Rounding"
 v20 = 1
 v19 = "Callback"
-FloatHeightSlider = v16(v16, v18)
+FloatHeightSlider = v16:AddSlider(v18)
 v16 = spawn
 v16(function()
     while true do
@@ -4789,7 +4789,7 @@ end)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Farming"
-v16 = v16(v16, v18)
+v16 = v16:AddLeftGroupbox(v18)
 GRP_Main_Farming = v16
 getgenv().FloatHeight = getgenv().FloatHeight or 10
 v16 = GRP_Main_Farming
@@ -4812,7 +4812,7 @@ v21 = "Auto Farm Level"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 FarmLevel = v16
 v16 = false
 v17 = false
@@ -5231,7 +5231,7 @@ v21 = "Auto Farm Ectoplasm"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 Ecto = v16
 v16 = spawn
 v17 = function()
@@ -5262,7 +5262,7 @@ v16(v17)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Chest"
-v16 = v16(v16, v18)
+v16 = v16:AddLeftGroupbox(v18)
 GRP_Main_Chest = v16
 v16 = GRP_Main_Chest
 v18 = "AddToggle"
@@ -5279,7 +5279,7 @@ v21 = "Auto Farm Chest"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 ChestTW = v16
 v16 = spawn
 v16(function()
@@ -5419,7 +5419,7 @@ v21 = "Auto Chest Bypass"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 ChestBP = v16
 v16 = GRP_Main_Chest
 v18 = "AddToggle"
@@ -5436,7 +5436,7 @@ v21 = "Stop Items"
 v20 = "Default"
 v21 = true
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 StopI = v16
 v16 = spawn
 v16(function()
@@ -5477,7 +5477,7 @@ end)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Collect Berry"
-v16 = v16(v16, v18)
+v16 = v16:AddLeftGroupbox(v18)
 GRP_Main_Collect_Berry = v16
 v16 = GRP_Main_Collect_Berry
 v18 = "AddToggle"
@@ -5494,7 +5494,7 @@ v21 = "Auto Farm Berry"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 Berry = v16
 v16 = spawn
 v16(function()
@@ -5525,7 +5525,7 @@ v21 = "Auto Farm Berry + Hop"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 BerryH = v16
 v16 = spawn
 v16(function()
@@ -5586,12 +5586,12 @@ end)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Farm Elite Hunter"
-v16 = v16(v16, v18)
+v16 = v16:AddLeftGroupbox(v18)
 GRP_Main_Farm_Elite_Hunter = v16
 v16 = GRP_Main_Farm_Elite_Hunter
 v18 = "AddLabel"
 v18 = "Elite Progress : 0"
-v16 = v16(v16, v18)
+v16 = v16:AddLabel(v18)
 v17 = spawn
 v18 = function()
     while true do
@@ -5610,7 +5610,7 @@ v17(v18)
 v16 = GRP_Main_Farm_Elite_Hunter
 v18 = "AddLabel"
 v18 = "Status: Not Found"
-v16 = v16(v16, v18)
+v16 = v16:AddLabel(v18)
 v17 = spawn
 v18 = function()
     local v0 = ""
@@ -5654,7 +5654,7 @@ v21 = "Auto Farm Elite"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 EliteQ = v16
 v16 = spawn
 v17 = function()
@@ -5749,7 +5749,7 @@ v21 = "Auto Farm Elite + Hop"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 EliteH = v16
 v16 = function()
     local v2 = "HttpService"
@@ -5874,7 +5874,7 @@ v17(v18)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Farm Rip Indra"
-v16 = v16(v16, v18)
+v16 = v16:AddLeftGroupbox(v18)
 GRP_Main_Farm_Rip_Indra = v16
 v16 = GRP_Main_Farm_Rip_Indra
 v18 = "AddToggle"
@@ -5891,7 +5891,7 @@ v21 = "Auto Attack Rip Indra"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16(v16, v18, v19)
+v16:AddToggle(v18, v19)
 v16 = spawn
 v17 = function()
     while wait(Sec) do
@@ -5940,7 +5940,7 @@ v21 = "Auto Unlocked Haki"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16(v16, v18, v19)
+v16:AddToggle(v18, v19)
 v16 = function(a0)
     local v1 = replicated:WaitForChild("Modules")
     v1 = v1:WaitForChild("Net")
@@ -6060,12 +6060,12 @@ v16(v17)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Farming Cake"
-v16 = v16(v16, v18)
+v16 = v16:AddLeftGroupbox(v18)
 GRP_Main_Farming_Cake = v16
 v16 = GRP_Main_Farming_Cake
 v18 = "AddLabel"
 v18 = ""
-v16 = v16(v16, v18)
+v16 = v16:AddLabel(v18)
 v17 = spawn
 v18 = function()
     while true do
@@ -6103,7 +6103,7 @@ v21 = "Auto Farm Cake Prince"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 Cake = v16
 v16 = spawn
 v17 = function()
@@ -6268,7 +6268,7 @@ v21 = "Auto Summon Cake Prince"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 CakeSM = v16
 v16 = spawn
 v16(function()
@@ -6305,7 +6305,7 @@ v21 = "Auto Dough King [Fully]"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16(v16, v18, v19)
+v16:AddToggle(v18, v19)
 v16 = spawn
 v17 = function()
     while wait() do
@@ -6419,7 +6419,7 @@ v21 = "Auto Farm Dough King"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16(v16, v18, v19)
+v16:AddToggle(v18, v19)
 v16 = spawn
 v17 = function()
     while wait() do
@@ -6469,7 +6469,7 @@ v21 = "Auto Farm Dough King + Hop"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16(v16, v18, v19)
+v16:AddToggle(v18, v19)
 v16 = function()
     pcall(function()
         local v0 = game:GetService("HttpService")
@@ -6535,12 +6535,12 @@ v17(v18)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Farming Bone"
-v16 = v16(v16, v18)
+v16 = v16:AddLeftGroupbox(v18)
 GRP_Main_Farming_Bone = v16
 v16 = GRP_Main_Farming_Bone
 v18 = "AddLabel"
 v18 = ""
-v16 = v16(v16, v18)
+v16 = v16:AddLabel(v18)
 v17 = spawn
 v18 = function()
     while wait(1) do
@@ -6576,7 +6576,7 @@ v21 = "Auto Farm Bone"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16(v16, v18, v19)
+v16:AddToggle(v18, v19)
 v16 = spawn
 v17 = function()
     local v0 = game
@@ -6667,7 +6667,7 @@ v21 = "Auto Soul Reaper"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16(v16, v18, v19)
+v16:AddToggle(v18, v19)
 v16 = spawn
 v17 = function()
     while true do
@@ -6734,7 +6734,7 @@ v21 = "Auto Random Bones"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 RanBone = v16
 v16 = spawn
 v16(function()
@@ -6754,12 +6754,12 @@ end)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Tyrant of the Skies"
-v16 = v16(v16, v18)
+v16 = v16:AddLeftGroupbox(v18)
 GRP_Main_Tyrant_of_the_Skies = v16
 v16 = GRP_Main_Tyrant_of_the_Skies
 v18 = "AddLabel"
 v18 = "Tyrant of the Skies: "
-v16 = v16(v16, v18)
+v16 = v16:AddLabel(v18)
 v17 = spawn
 v18 = function()
     local v1 = function()
@@ -6778,7 +6778,7 @@ v17(v18)
 v16 = GRP_Main_Tyrant_of_the_Skies
 v18 = "AddLabel"
 v18 = "Eyes: 0/4"
-v16 = v16(v16, v18)
+v16 = v16:AddLabel(v18)
 v17 = function()
     local v3 = {
         workspace.Map.TikiOutpost.IslandModel.Eye1,
@@ -6858,7 +6858,7 @@ v21 = "Auto Farm Boss TOTS"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 FarmTyrant = v16
 v16 = spawn
 v17 = function()
@@ -6981,7 +6981,7 @@ v21 = "Auto Summon Boss"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 FarmPhaBinh = v16
 v16 = function(a0)
     local v1 = game:GetService("VirtualInputManager")
@@ -7125,7 +7125,7 @@ v19(v20)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Farm Material"
-v16 = v16(v16, v18)
+v16 = v16:AddLeftGroupbox(v18)
 GRP_Main_Farm_Material = v16
 v16 = GRP_Main_Farm_Material
 v18 = "AddDropdown"
@@ -7145,7 +7145,7 @@ v21 = MaterialList
 v20 = "Default"
 v21 = 1
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddDropdown(v18, v19)
 Test = v16
 v16 = GRP_Main_Farm_Material
 v18 = "AddToggle"
@@ -7162,7 +7162,7 @@ v21 = "Auto Farm Materials"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 Toggle = v16
 v16 = spawn
 v17 = function()
@@ -7251,7 +7251,7 @@ v16[v17] = v18
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Farming Mastery"
-v16 = v16(v16, v18)
+v16 = v16:AddLeftGroupbox(v18)
 v17 = "Cake"
 v20 = "AddDropdown"
 v20 = "Choose_Island"
@@ -7268,7 +7268,7 @@ v22 = "Callback"
 v23 = function(a0)
     v17 = a0
 end
-v18(v16, v20, v21)
+v16:AddDropdown(v20, v21)
 v20 = "AddSlider"
 v20 = {
     [v21] = v22,
@@ -7291,7 +7291,7 @@ v22 = 70
 v21 = "Rounding"
 v22 = 1
 v21 = "Callback"
-v18(v16, v20)
+v16:AddSlider(v20)
 v20 = "AddDropdown"
 v20 = "Select_Skills"
 v21 = {
@@ -7347,7 +7347,7 @@ v25 = true
 v24 = "F"
 v25 = true
 v22 = "Callback"
-v18(v16, v20, v21)
+v16:AddDropdown(v20, v21)
 v20 = "AddToggle"
 v20 = "Auto_Mastery_Fruits"
 v21 = {
@@ -7362,7 +7362,7 @@ v23 = "Auto Mastery Fruits"
 v22 = "Default"
 v23 = false
 v22 = "Callback"
-v18(v16, v20, v21)
+v16:AddToggle(v20, v21)
 v18 = spawn
 v18(function()
     RunSer.RenderStepped:Connect(function()
@@ -7450,7 +7450,7 @@ v23 = "Auto Mastery Gun"
 v22 = "Default"
 v23 = false
 v22 = "Callback"
-v18(v16, v20, v21)
+v16:AddToggle(v20, v21)
 v18 = spawn
 v19 = function()
     while true do
@@ -7608,7 +7608,7 @@ v16 = "Settings"
 v16 = v14[v16]
 v18 = "AddLeftGroupbox"
 v18 = "Settings / Configure"
-v16 = v16(v16, v18)
+v16 = v16:AddLeftGroupbox(v18)
 GRP_Settings_Settings_Configure = v16
 v16 = GRP_Settings_Settings_Configure
 v18 = "AddToggle"
@@ -7625,7 +7625,7 @@ v21 = "Fast Attack"
 v20 = "Default"
 v21 = true
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 Initialize = v16
 v16 = GRP_Settings_Settings_Configure
 v18 = "AddToggle"
@@ -7642,7 +7642,7 @@ v21 = "Bring Mobs"
 v20 = "Default"
 v21 = true
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 Bringmob = v16
 v16 = GRP_Settings_Settings_Configure
 v18 = "AddToggle"
@@ -7663,7 +7663,7 @@ v21 = "Auto Hop Server with time"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16(v16, v18, v19)
+v16:AddToggle(v18, v19)
 v16 = Spawn
 v16(function()
     while Wait(1) do
@@ -7713,7 +7713,7 @@ v20 = 30
 v19 = "Rounding"
 v20 = 0
 v19 = "Callback"
-v16(v16, v18)
+v16:AddSlider(v18)
 v16 = GRP_Settings_Settings_Configure
 v18 = "AddToggle"
 v18 = "Auto_Turn_on_Buso"
@@ -7729,7 +7729,7 @@ v21 = "Auto Turn on Buso"
 v20 = "Default"
 v21 = true
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 BusuAura = v16
 v16 = spawn
 v16(function()
@@ -7760,7 +7760,7 @@ v21 = "Auto Haki Observation"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16(v16, v18, v19)
+v16:AddToggle(v18, v19)
 v16 = spawn
 v16(function()
     while true do
@@ -7788,7 +7788,7 @@ v21 = "Auto Turn on Race V3"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 RaceV3Aura = v16
 v16 = spawn
 v16(function()
@@ -7818,7 +7818,7 @@ v21 = "Auto Turn on Race V4"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 RaceV4Aura = v16
 v16 = spawn
 v16(function()
@@ -7851,7 +7851,7 @@ v21 = "Remove Hit VFX"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 DisableHitVFX = v16
 v16 = { v17, v18, v19, v20 }
 v17 = "SlashHit"
@@ -7891,7 +7891,7 @@ v21 = "Remove Death & Respawned VFX"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 RmvVFX = v16
 v16 = spawn
 v16(function()
@@ -7924,7 +7924,7 @@ v21 = "Disable Notify"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 DisblesNotify = v16
 v16 = spawn
 v16(function()
@@ -7974,7 +7974,7 @@ v21 = "Anti AFK"
 v20 = "Default"
 v21 = true
 v20 = "Callback"
-v16(v16, v18, v19)
+v16:AddToggle(v18, v19)
 v16 = GRP_Settings_Settings_Configure
 v18 = "AddToggle"
 v18 = "Auto_Anti_-_Admin_Join_Server"
@@ -7990,7 +7990,7 @@ v21 = "Auto Anti - Admin Join Server"
 v20 = "Default"
 v21 = true
 v20 = "Callback"
-v16(v16, v18, v19)
+v16:AddToggle(v18, v19)
 v16 = spawn
 v16(function()
     while wait() do
@@ -8042,7 +8042,7 @@ v21 = "No Clip"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16(v16, v18, v19)
+v16:AddToggle(v18, v19)
 v16 = spawn
 v16(function()
     pcall(function()
@@ -8067,7 +8067,7 @@ v16 = "Esp"
 v16 = v14[v16]
 v18 = "AddLeftGroupbox"
 v18 = "Stats Upgrade"
-v16 = v16(v16, v18)
+v16 = v16:AddLeftGroupbox(v18)
 GRP_Esp_Stats_Upgrade = v16
 v16 = GRP_Esp_Stats_Upgrade
 v18 = "AddSlider"
@@ -8092,7 +8092,7 @@ v20 = 10
 v19 = "Rounding"
 v20 = 0
 v19 = "Callback"
-v16 = v16(v16, v18)
+v16 = v16:AddSlider(v18)
 StatusSelect = v16
 v16 = GRP_Esp_Stats_Upgrade
 v18 = "AddToggle"
@@ -8109,7 +8109,7 @@ v21 = "Auto Melee"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 StatsUpg = v16
 v16 = spawn
 v16(function()
@@ -8136,7 +8136,7 @@ v21 = "Auto Swords"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 StatsUpg = v16
 v16 = spawn
 v16(function()
@@ -8164,7 +8164,7 @@ v21 = "Auto Gun"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 StatsUpg = v16
 v16 = spawn
 v16(function()
@@ -8191,7 +8191,7 @@ v21 = "Auto Blox Fruit"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 StatsUpg = v16
 v16 = spawn
 v16(function()
@@ -8219,7 +8219,7 @@ v21 = "Auto Defense"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16(v16, v18, v19)
+v16 = v16:AddToggle(v18, v19)
 StatsUpg = v16
 v16 = spawn
 v16(function()
@@ -8235,7 +8235,7 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Auto Quest Sea 2"
-v17 = v17(v17, v19)
+v17 = v17:AddLeftGroupbox(v19)
 GRP_Quests_Auto_Quest_Sea_2 = v17
 v17 = GRP_Quests_Auto_Quest_Sea_2
 v19 = "AddToggle"
@@ -8252,7 +8252,7 @@ v22 = "Auto Quest Sea 2"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 TravelDress = v17
 v17 = spawn
 v18 = function()
@@ -8330,7 +8330,7 @@ v22 = "Auto Quest Sea 3"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Zou = v17
 v17 = spawn
 v18 = function()
@@ -8623,7 +8623,7 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Tushita + Yama"
-v17 = v17(v17, v19)
+v17 = v17:AddLeftGroupbox(v19)
 GRP_Quests_Tushita_Yama = v17
 v17 = GRP_Quests_Tushita_Yama
 v19 = "AddToggle"
@@ -8640,7 +8640,7 @@ v22 = "Auto Tushita Sword"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -8754,7 +8754,7 @@ v22 = "Auto Yama Sword"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -8799,12 +8799,12 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Skull Guitars / Misc"
-v17 = v17(v17, v19)
+v17 = v17:AddLeftGroupbox(v19)
 GRP_Quests_Skull_Guitars_Misc = v17
 v17 = GRP_Quests_Skull_Guitars_Misc
 v19 = "AddLabel"
 v19 = ""
-v17 = v17(v17, v19)
+v17 = v17:AddLabel(v19)
 v18 = spawn
 v19 = function()
     while wait(0.2) do
@@ -8850,7 +8850,7 @@ v22 = "Auto Skull Guitar"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17(v17, v19, v20)
+v17:AddToggle(v19, v20)
 v17 = task
 v18 = "spawn"
 v17 = v17[v18]
@@ -9192,7 +9192,7 @@ v22 = "Auto Farm Material Skull Guitar"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17(v17, v19, v20)
+v17:AddToggle(v19, v20)
 v17 = spawn
 v18 = function()
     while wait(Sec) do
@@ -9293,12 +9293,12 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Cursed Dual Katana"
-v17 = v17(v17, v19)
+v17 = v17:AddLeftGroupbox(v19)
 GRP_Quests_Cursed_Dual_Katana = v17
 v17 = GRP_Quests_Cursed_Dual_Katana
 v19 = "AddLabel"
 v19 = "Quest Numbers :"
-v17 = v17(v17, v19)
+v17 = v17:AddLabel(v19)
 v18 = spawn
 v19 = function()
     while wait(0.2) do
@@ -9342,7 +9342,7 @@ v22 = "Auto Get CDK [ Last Quest ]"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -9412,7 +9412,7 @@ v22 = "Auto Yama CDK"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -9790,7 +9790,7 @@ v22 = "Auto Tushita CDK"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10097,7 +10097,7 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "True Triple Katana Sword"
-v17 = v17(v17, v19)
+v17 = v17:AddLeftGroupbox(v19)
 GRP_Quests_True_Triple_Katana_Sword = v17
 v17 = GRP_Quests_True_Triple_Katana_Sword
 v19 = "AddButton"
@@ -10113,7 +10113,7 @@ v19 = {
 v20 = "Text"
 v21 = "Buy Legendary Sword"
 v20 = "Func"
-v17(v17, v19)
+v17:AddButton(v19)
 v17 = GRP_Quests_True_Triple_Katana_Sword
 v19 = "AddButton"
 v19 = {
@@ -10125,7 +10125,7 @@ v19 = {
 v20 = "Text"
 v21 = "Buy True Triple Katana Sword"
 v20 = "Func"
-v17(v17, v19)
+v17:AddButton(v19)
 v17 = GRP_Quests_True_Triple_Katana_Sword
 v19 = "AddToggle"
 v19 = "Tween_to_Legendary_Sword_Dealer"
@@ -10141,7 +10141,7 @@ v22 = "Tween to Legendary Sword Dealer"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -10161,7 +10161,7 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Pole / God Enal's"
-v17 = v17(v17, v19)
+v17 = v17:AddLeftGroupbox(v19)
 GRP_Quests_Pole_God_Enal_s = v17
 v17 = GRP_Quests_Pole_God_Enal_s
 v19 = "AddToggle"
@@ -10178,7 +10178,7 @@ v22 = "Auto Pole V1"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10220,7 +10220,7 @@ v22 = "Auto Pole V2 [Beta]"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -10317,7 +10317,7 @@ v22 = "Auto Saber Sword"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10470,7 +10470,7 @@ v22 = "Auto Cybrog"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10513,7 +10513,7 @@ v22 = "Auto Bisento V2"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10552,7 +10552,7 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Rengoku Sword"
-v17 = v17(v17, v19)
+v17 = v17:AddLeftGroupbox(v19)
 GRP_Quests_Rengoku_Sword = v17
 v17 = GRP_Quests_Rengoku_Sword
 v19 = "AddToggle"
@@ -10569,7 +10569,7 @@ v22 = "Auto Rengoku Sword"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10613,7 +10613,7 @@ v22 = "Auto Key Rengoku"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10669,7 +10669,7 @@ v22 = "Auto Dark Blade V3"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -10726,7 +10726,7 @@ v22 = "Auto Unlocked DonSwan"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -10795,7 +10795,7 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Buso/Aura Colours"
-v17 = v17(v17, v19)
+v17 = v17:AddLeftGroupbox(v19)
 GRP_Quests_Buso_Aura_Colours = v17
 v17 = GRP_Quests_Buso_Aura_Colours
 v19 = "AddToggle"
@@ -10812,7 +10812,7 @@ v22 = "Auto Teleport Barista Cousin"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -10840,7 +10840,7 @@ v19 = {
 v20 = "Text"
 v21 = "Buy Buso Colors"
 v20 = "Func"
-v17(v17, v19)
+v17:AddButton(v19)
 v17 = GRP_Quests_Buso_Aura_Colours
 v19 = "AddToggle"
 v19 = "Auto_Rainbow_Colors"
@@ -10856,7 +10856,7 @@ v22 = "Auto Rainbow Colors"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -11014,13 +11014,13 @@ v22 = "Accept Rainbow Quest Faster"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Instinct / Observation"
-v17 = v17(v17, v19)
+v17 = v17:AddLeftGroupbox(v19)
 GRP_Quests_Instinct_Observation = v17
 v17 = GRP_Quests_Instinct_Observation
 v19 = "AddToggle"
@@ -11037,7 +11037,7 @@ v22 = "Auto Farm Observation"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -11196,7 +11196,7 @@ v22 = "Auto Observation V2"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -11381,7 +11381,7 @@ v22 = "Auto Done Bartilo Quest"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 Bartilo = v17
 v17 = spawn
 v18 = function()
@@ -11502,7 +11502,7 @@ v22 = "Auto Done Citizen Quest"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17(v17, v19, v20)
+v17 = v17:AddToggle(v19, v20)
 CitizenQ = v17
 v17 = spawn
 v18 = function()
@@ -11605,7 +11605,7 @@ v17 = "Esp"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Esp"
-v17 = v17(v17, v19)
+v17 = v17:AddLeftGroupbox(v19)
 GRP_Esp_Esp = v17
 v17 = function(a0)
     if a0 ~= nil then
@@ -12275,7 +12275,7 @@ v26 = "Esp Berry"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Player"
@@ -12317,7 +12317,7 @@ v26 = "Esp Player"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Chest"
@@ -12352,7 +12352,7 @@ v26 = "Esp Chest"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Fruit"
@@ -12391,7 +12391,7 @@ v26 = "Esp Fruit"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Island"
@@ -12429,7 +12429,7 @@ v26 = "Esp Island"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Flower"
@@ -12468,7 +12468,7 @@ v26 = "Esp Flower"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Legendary_Sword"
@@ -12498,7 +12498,7 @@ v26 = "Esp Legendary Sword"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Haki_Color"
@@ -12527,7 +12527,7 @@ v26 = "Esp Haki Color"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Gear"
@@ -12564,7 +12564,7 @@ v26 = "Esp Gear"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_SeaEvent_Island"
@@ -12599,7 +12599,7 @@ v26 = "Esp SeaEvent Island"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Advanced_Dealer"
@@ -12628,12 +12628,12 @@ v26 = "Esp Advanced Dealer"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = "Raids"
 v21 = v14[v21]
 v23 = "AddLeftGroupbox"
 v23 = "Fruits Options"
-v21 = v21(v21, v23)
+v21 = v21:AddLeftGroupbox(v23)
 GRP_Raids_Fruits_Options = v21
 v21 = GRP_Raids_Fruits_Options
 v23 = "AddToggle"
@@ -12650,7 +12650,7 @@ v26 = "Auto Random Fruit"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21(v21, v23, v24)
+v21 = v21:AddToggle(v23, v24)
 RandomFF = v21
 v21 = spawn
 v22 = function()
@@ -12679,7 +12679,7 @@ v26 = "Auto Drop Fruit"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21(v21, v23, v24)
+v21 = v21:AddToggle(v23, v24)
 DropF = v21
 v21 = spawn
 v21(function()
@@ -12706,7 +12706,7 @@ v26 = "Auto Store Fruit"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21(v21, v23, v24)
+v21 = v21:AddToggle(v23, v24)
 StoredF = v21
 v21 = spawn
 v21(function()
@@ -12732,7 +12732,7 @@ v26 = "Auto Tween to Fruit"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21(v21, v23, v24)
+v21 = v21:AddToggle(v23, v24)
 TwF = v21
 v21 = spawn
 v21(function()
@@ -12763,7 +12763,7 @@ v26 = "Auto Collect Fruit"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21(v21, v23, v24)
+v21 = v21:AddToggle(v23, v24)
 BringF = v21
 v21 = spawn
 v21(function()
@@ -12844,7 +12844,7 @@ local v38 = "Eagle-Eagle"
 v25 = "Default"
 v26 = 1
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddDropdown(v23, v24)
 v21 = GRP_Raids_Fruits_Options
 v23 = "AddToggle"
 v23 = "Auto_Buy_Fruit_Shop"
@@ -12860,7 +12860,7 @@ v26 = "Auto Buy Fruit Shop"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = spawn
 v21(function()
     pcall(function()
@@ -12882,7 +12882,7 @@ v21 = "Raids"
 v21 = v14[v21]
 v23 = "AddLeftGroupbox"
 v23 = "Dungeon Event / Raiding"
-v21 = v21(v21, v23)
+v21 = v21:AddLeftGroupbox(v23)
 GRP_Raids_Dungeon_Event_Raiding = v21
 v21 = GRP_Raids_Dungeon_Event_Raiding
 v23 = "AddDropdown"
@@ -12912,7 +12912,7 @@ v38 = "Dough"
 v25 = "Default"
 v26 = 1
 v25 = "Callback"
-v21 = v21(v21, v23, v24)
+v21 = v21:AddDropdown(v23, v24)
 Q = v21
 v21 = GRP_Raids_Dungeon_Event_Raiding
 v23 = "AddToggle"
@@ -12929,7 +12929,7 @@ v26 = "Auto Select Dungeon Chip"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21(v21, v23, v24)
+v21 = v21:AddToggle(v23, v24)
 Q = v21
 v21 = GRP_Raids_Dungeon_Event_Raiding
 v23 = "AddToggle"
@@ -12946,7 +12946,7 @@ v26 = "Get Fruit In Inventory Below 1M"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = spawn
 v21(function()
     while true do
@@ -12994,7 +12994,7 @@ v23 = {
 v24 = "Text"
 v25 = "Buy Dungeon Chips [Beli]"
 v24 = "Func"
-v21(v21, v23)
+v21:AddButton(v23)
 v21 = GRP_Raids_Dungeon_Event_Raiding
 v23 = "AddButton"
 v23 = {
@@ -13006,7 +13006,7 @@ v23 = {
 v24 = "Text"
 v25 = "Buy Dungeon Chips [Devil Fruit]"
 v24 = "Func"
-v21(v21, v23)
+v21:AddButton(v23)
 v21 = GRP_Raids_Dungeon_Event_Raiding
 v23 = "AddToggle"
 v23 = "Auto_Buy_Chip_[Beli]"
@@ -13022,7 +13022,7 @@ v26 = "Auto Buy Chip [Beli]"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21(v21, v23, v24)
+v21 = v21:AddToggle(v23, v24)
 AutoChipBeli = v21
 v21 = task
 v22 = "spawn"
@@ -13054,7 +13054,7 @@ v26 = "Auto Buy Chip [Devil Fruit]"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21(v21, v23, v24)
+v21 = v21:AddToggle(v23, v24)
 AutoChipFruit = v21
 v21 = task
 v22 = "spawn"
@@ -13097,7 +13097,7 @@ v26 = "Auto Start Raid"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21(v21, v23, v24)
+v21 = v21:AddToggle(v23, v24)
 StartR = v21
 v21 = task
 v22 = "spawn"
@@ -13141,7 +13141,7 @@ v26 = "Auto Raid + Next Island"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21(v21, v23, v24)
+v21 = v21:AddToggle(v23, v24)
 Raiding = v21
 v21 = spawn
 v22 = function()
@@ -13227,7 +13227,7 @@ v26 = "Auto Awakening"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = spawn
 v22 = function()
     while wait(Sec) do
@@ -13272,12 +13272,12 @@ v26 = "Auto Teleport To Lab"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = "Raids"
 v21 = v14[v21]
 v23 = "AddLeftGroupbox"
 v23 = "Items Law/Order Sword"
-v21 = v21(v21, v23)
+v21 = v21:AddLeftGroupbox(v23)
 GRP_Raids_Items_Law_Order_Sword = v21
 v21 = GRP_Raids_Items_Law_Order_Sword
 v23 = "AddButton"
@@ -13290,7 +13290,7 @@ v23 = {
 v24 = "Text"
 v25 = "Buy Microchip Law"
 v24 = "Func"
-v21(v21, v23)
+v21:AddButton(v23)
 v21 = GRP_Raids_Items_Law_Order_Sword
 v23 = "AddButton"
 v23 = {
@@ -13302,7 +13302,7 @@ v23 = {
 v24 = "Text"
 v25 = "Start Law Raids"
 v24 = "Func"
-v21(v21, v23)
+v21:AddButton(v23)
 v21 = GRP_Raids_Items_Law_Order_Sword
 v23 = "AddToggle"
 v23 = "Auto_Buy_Microchip_Law"
@@ -13318,7 +13318,7 @@ v26 = "Auto Buy Microchip Law"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = spawn
 v21(function()
     while true do
@@ -13346,7 +13346,7 @@ v26 = "Auto Start Law Raids"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = spawn
 v21(function()
     while true do
@@ -13373,7 +13373,7 @@ v26 = "Auto Kill Law"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21(v21, v23, v24)
+v21:AddToggle(v23, v24)
 v21 = spawn
 v22 = function()
     while true do
@@ -13408,12 +13408,12 @@ v22 = "Combat"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Combat / AimBot"
-v22 = v22(v22, v24)
+v22 = v22:AddLeftGroupbox(v24)
 GRP_Combat_Combat_AimBot = v22
 v22 = GRP_Combat_Combat_AimBot
 v24 = "AddLabel"
 v24 = ""
-v22 = v22(v22, v24)
+v22 = v22:AddLabel(v24)
 v23 = spawn
 v24 = function()
     while true do
@@ -13435,7 +13435,7 @@ v23(v24)
 v22 = GRP_Combat_Combat_AimBot
 v24 = "AddLabel"
 v24 = ""
-v22 = v22(v22, v24)
+v22 = v22:AddLabel(v24)
 v23 = function()
     if _G.AimCam then
         return "Aimbot Camera"
@@ -13513,7 +13513,7 @@ v28 = "Values"
 v28 = "Default"
 v29 = 1
 v28 = "Callback"
-v24(v24, v26, v27)
+v24:AddDropdown(v26, v27)
 v22 = GRP_Combat_Combat_AimBot
 v24 = "AddToggle"
 v24 = "Teleport_To_Select_Players"
@@ -13540,7 +13540,7 @@ v27 = "Teleport To Select Players"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22(v22, v24, v25)
+v22:AddToggle(v24, v25)
 v22 = GRP_Combat_Combat_AimBot
 v24 = "AddToggle"
 v24 = "Spectate_Select_Players"
@@ -13568,7 +13568,7 @@ v27 = function(a0)
     end
     spawn(v2)
 end
-v22(v22, v24, v25)
+v22:AddToggle(v24, v25)
 v22 = GRP_Combat_Combat_AimBot
 v24 = "AddDropdown"
 v24 = "Select_Aim_Method"
@@ -13589,7 +13589,7 @@ v29 = "Nearest Aim"
 v26 = "Default"
 v27 = 1
 v26 = "Callback"
-v22(v22, v24, v25)
+v22:AddDropdown(v24, v25)
 v22 = GRP_Combat_Combat_AimBot
 v24 = "AddToggle"
 v24 = "Aimbot_Method_Skills"
@@ -13605,7 +13605,7 @@ v27 = "Aimbot Method Skills"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22(v22, v24, v25)
+v22:AddToggle(v24, v25)
 v22 = spawn
 v23 = function()
     while wait() do
@@ -13678,7 +13678,7 @@ v27 = "Aimbot Camera Closet Players"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22(v22, v24, v25)
+v22:AddToggle(v24, v25)
 v22 = task
 v23 = "spawn"
 v22 = v22[v23]
@@ -13730,7 +13730,7 @@ v22 = "Combat"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Quests Players"
-v22 = v22(v22, v24)
+v22 = v22:AddLeftGroupbox(v24)
 GRP_Combat_Quests_Players = v22
 v22 = GRP_Combat_Quests_Players
 v24 = "AddButton"
@@ -13743,7 +13743,7 @@ v24 = {
 v25 = "Text"
 v26 = "Get player quests"
 v25 = "Func"
-v22(v22, v24)
+v22:AddButton(v24)
 v22 = GRP_Combat_Quests_Players
 v24 = "AddToggle"
 v24 = "Auto_Get_PlayerQuest"
@@ -13759,7 +13759,7 @@ v27 = "Auto Get PlayerQuest"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22(v22, v24, v25)
+v22:AddToggle(v24, v25)
 v22 = spawn
 v22(function()
     while true do
@@ -13794,7 +13794,7 @@ v27 = "Auto Kill Player Quest"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22(v22, v24, v25)
+v22:AddToggle(v24, v25)
 v22 = spawn
 v22(function()
     while true do
@@ -13853,7 +13853,7 @@ v27 = "Auto Enable PvP"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22(v22, v24, v25)
+v22:AddToggle(v24, v25)
 v22 = spawn
 v22(function()
     while true do
@@ -13884,7 +13884,7 @@ v27 = "Auto Safe Mode"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22(v22, v24, v25)
+v22:AddToggle(v24, v25)
 v22 = spawn
 v22(function()
     while true do
@@ -13922,7 +13922,7 @@ v22 = "Combat"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "LocalPlayer Settings"
-v22 = v22(v22, v24)
+v22 = v22:AddLeftGroupbox(v24)
 GRP_Combat_LocalPlayer_Settings = v22
 v22 = GRP_Combat_LocalPlayer_Settings
 v24 = "AddToggle"
@@ -13939,7 +13939,7 @@ v27 = "Ignore Same Teams"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22(v22, v24, v25)
+v22:AddToggle(v24, v25)
 v22 = GRP_Combat_LocalPlayer_Settings
 v24 = "AddToggle"
 v24 = "Accept_Allies"
@@ -13955,7 +13955,7 @@ v27 = "Accept Allies"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22(v22, v24, v25)
+v22:AddToggle(v24, v25)
 v22 = spawn
 v23 = function()
     while wait(Sec) do
@@ -13982,7 +13982,7 @@ v22 = "Travel"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Travel - Worlds"
-v22 = v22(v22, v24)
+v22 = v22:AddLeftGroupbox(v24)
 GRP_Travel_Travel_Worlds = v22
 v22 = GRP_Travel_Travel_Worlds
 v24 = "AddButton"
@@ -13995,7 +13995,7 @@ v24 = {
 v25 = "Text"
 v26 = "Travel East Blue (World 1)"
 v25 = "Func"
-v22(v22, v24)
+v22:AddButton(v24)
 v22 = GRP_Travel_Travel_Worlds
 v24 = "AddButton"
 v24 = {
@@ -14007,7 +14007,7 @@ v24 = {
 v25 = "Text"
 v26 = "Travel Dressrosa (World 2)"
 v25 = "Func"
-v22(v22, v24)
+v22:AddButton(v24)
 v22 = GRP_Travel_Travel_Worlds
 v24 = "AddButton"
 v24 = {
@@ -14019,12 +14019,12 @@ v24 = {
 v25 = "Text"
 v26 = "Travel Zou (World 3)"
 v25 = "Func"
-v22(v22, v24)
+v22:AddButton(v24)
 v22 = "Travel"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Travel - Island"
-v22 = v22(v22, v24)
+v22 = v22:AddLeftGroupbox(v24)
 GRP_Travel_Travel_Island = v22
 v22 = {}
 Location = v22
@@ -14064,7 +14064,7 @@ v27 = Location
 v26 = "Default"
 v27 = 1
 v26 = "Callback"
-v22 = v22(v22, v24, v25)
+v22 = v22:AddDropdown(v24, v25)
 Travelllll = v22
 v22 = GRP_Travel_Travel_Island
 v24 = "AddToggle"
@@ -14101,13 +14101,13 @@ v27 = "Auto Travel"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22 = v22(v22, v24, v25)
+v22 = v22:AddToggle(v24, v25)
 GoIsland = v22
 v22 = "Travel"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Travel - NPCs"
-v22 = v22(v22, v24)
+v22 = v22:AddLeftGroupbox(v24)
 GRP_Travel_Travel_NPCs = v22
 v22 = pairs
 v23 = "NPCs"
@@ -14142,7 +14142,7 @@ v27 = NPCList
 v26 = "Default"
 v27 = 1
 v26 = "Callback"
-v22 = v22(v22, v24, v25)
+v22 = v22:AddDropdown(v24, v25)
 NPCsPos = v22
 v22 = GRP_Travel_Travel_NPCs
 v24 = "AddToggle"
@@ -14159,7 +14159,7 @@ v27 = "Auto Tween to NPC"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22 = v22(v22, v24, v25)
+v22 = v22:AddToggle(v24, v25)
 GoNPCs = v22
 v22 = spawn
 v23 = function()
@@ -14182,7 +14182,7 @@ v22 = "Shop"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Shop Options"
-v22 = v22(v22, v24)
+v22 = v22:AddLeftGroupbox(v24)
 GRP_Shop_Shop_Options = v22
 v22 = GRP_Shop_Shop_Options
 v24 = "AddButton"
@@ -14193,7 +14193,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("BuyHaki", "Buso")
 end
-v22(v22, v24)
+v22:AddButton(v24)
 v22 = GRP_Shop_Shop_Options
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14203,7 +14203,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("BuyHaki", "Geppo")
 end
-v22(v22, v24)
+v22:AddButton(v24)
 v22 = GRP_Shop_Shop_Options
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14213,7 +14213,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("BuyHaki", "Soru")
 end
-v22(v22, v24)
+v22:AddButton(v24)
 v22 = GRP_Shop_Shop_Options
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14223,12 +14223,12 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("KenTalk", "Buy")
 end
-v22(v22, v24)
+v22:AddButton(v24)
 v22 = "Shop"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Fragments shop"
-v22 = v22(v22, v24)
+v22 = v22:AddLeftGroupbox(v24)
 GRP_Shop_Fragments_shop = v22
 v22 = GRP_Shop_Fragments_shop
 v24 = "AddButton"
@@ -14239,7 +14239,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("BlackbeardReward", "Refund", "2")
 end
-v22(v22, v24)
+v22:AddButton(v24)
 v22 = GRP_Shop_Fragments_shop
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14249,7 +14249,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("BlackbeardReward", "Reroll", "2")
 end
-v22(v22, v24)
+v22:AddButton(v24)
 v22 = GRP_Shop_Fragments_shop
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14259,7 +14259,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("Ectoplasm", " Change", 4)
 end
-v22(v22, v24)
+v22:AddButton(v24)
 v22 = GRP_Shop_Fragments_shop
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14269,7 +14269,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("CyborgTrainer", " Buy")
 end
-v22(v22, v24)
+v22:AddButton(v24)
 v22 = GRP_Shop_Fragments_shop
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14294,12 +14294,12 @@ v26 = function()
     end
     task.spawn(v1)
 end
-v22(v22, v24)
+v22:AddButton(v24)
 v22 = "Misc"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Server - Function"
-v22 = v22(v22, v24)
+v22 = v22:AddLeftGroupbox(v24)
 GRP_Misc_Server_Function = v22
 v22 = GRP_Misc_Server_Function
 v24 = "AddButton"
@@ -14382,7 +14382,7 @@ v24 = {
 v25 = "Text"
 v26 = "Redeem All Codes"
 v25 = "Func"
-v22(v22, v24)
+v22:AddButton(v24)
 v23 = GRP_Misc_Server_Function
 v25 = "AddInput"
 v25 = "Input_Job_Id"
@@ -14401,7 +14401,7 @@ v28 = ""
 v27 = "Placeholder"
 v28 = "Job ID"
 v27 = "Callback"
-v23(v23, v25, v26)
+v23:AddInput(v25, v26)
 v23 = GRP_Misc_Server_Function
 v25 = "AddButton"
 v25 = { [v26] = v27, [v26] = v27 }
@@ -14416,7 +14416,7 @@ v27 = function()
         end
     end
 end
-v23(v23, v25)
+v23:AddButton(v25)
 v23 = GRP_Misc_Server_Function
 v25 = "AddButton"
 v25 = {
@@ -14428,12 +14428,12 @@ v25 = {
 v26 = "Text"
 v27 = "Copy JobID"
 v26 = "Func"
-v23(v23, v25)
+v23:AddButton(v25)
 v23 = "Misc"
 v23 = v14[v23]
 v25 = "AddLeftGroupbox"
 v25 = "Player Gui / Others"
-v23 = v23(v23, v25)
+v23 = v23:AddLeftGroupbox(v25)
 GRP_Misc_Player_Gui_Others = v23
 v23 = GRP_Misc_Player_Gui_Others
 v25 = "AddToggle"
@@ -14459,7 +14459,7 @@ v28 = "Disable Chat GUI"
 v27 = "Default"
 v28 = false
 v27 = "Callback"
-v23 = v23(v23, v25, v26)
+v23 = v23:AddToggle(v25, v26)
 DisbleChat = v23
 v23 = GRP_Misc_Player_Gui_Others
 v25 = "AddToggle"
@@ -14485,7 +14485,7 @@ v28 = "Disable Leader Board GUI"
 v27 = "Default"
 v28 = false
 v27 = "Callback"
-v23 = v23(v23, v25, v26)
+v23 = v23:AddToggle(v25, v26)
 DisbleLeaderB = v23
 v23 = GRP_Misc_Player_Gui_Others
 v25 = "AddButton"
@@ -14496,7 +14496,7 @@ v26 = "Func"
 v27 = function()
     v22.Remotes.CommF_:InvokeServer("SetTeam", "Pirates")
 end
-v23(v23, v25)
+v23:AddButton(v25)
 v23 = GRP_Misc_Player_Gui_Others
 v25 = "AddButton"
 v25 = { [v26] = v27, [v26] = v27 }
@@ -14506,12 +14506,12 @@ v26 = "Func"
 v27 = function()
     v22.Remotes.CommF_:InvokeServer("SetTeam", "Marines")
 end
-v23(v23, v25)
+v23:AddButton(v25)
 v23 = "Misc"
 v23 = v14[v23]
 v25 = "AddLeftGroupbox"
 v25 = "Graphics / Haki Stats"
-v23 = v23(v23, v25)
+v23 = v23:AddLeftGroupbox(v25)
 GRP_Misc_Graphics_Haki_Stats = v23
 v23 = { v24, v25, v26, v27, v28, v29 }
 v24 = "State 0"
@@ -14539,7 +14539,7 @@ v28 = HakiSt
 v27 = "Default"
 v28 = 1
 v27 = "Callback"
-v23 = v23(v23, v25, v26)
+v23 = v23:AddDropdown(v25, v26)
 HakiStat = v23
 v23 = GRP_Misc_Graphics_Haki_Stats
 v25 = "AddButton"
@@ -14572,7 +14572,7 @@ v27 = function()
         end
     end
 end
-v23(v23, v25)
+v23:AddButton(v25)
 v23 = GRP_Misc_Graphics_Haki_Stats
 v25 = "AddButton"
 v25 = {
@@ -14584,7 +14584,7 @@ v25 = {
 v26 = "Text"
 v27 = "Turn on Low CPU"
 v26 = "Func"
-v23(v23, v25)
+v23:AddButton(v25)
 v23 = GRP_Misc_Graphics_Haki_Stats
 v25 = "AddButton"
 v25 = {
@@ -14604,12 +14604,12 @@ v25 = {
 v26 = "Text"
 v27 = "Remove Sky Fog"
 v26 = "Func"
-v23(v23, v25)
+v23:AddButton(v25)
 v23 = "Misc"
 v23 = v14[v23]
 v25 = "AddLeftGroupbox"
 v25 = "Configure - God"
-v23 = v23(v23, v25)
+v23 = v23:AddLeftGroupbox(v25)
 GRP_Misc_Configure_God = v23
 v23 = GRP_Misc_Configure_God
 v25 = "AddToggle"
@@ -14626,7 +14626,7 @@ v28 = "Turn on Full Bright"
 v27 = "Default"
 v28 = false
 v27 = "Callback"
-v23 = v23(v23, v25, v26)
+v23 = v23:AddToggle(v25, v26)
 briggt1 = v23
 v23 = GRP_Misc_Configure_God
 v25 = "AddDropdown"
@@ -14648,7 +14648,7 @@ v30 = "Night"
 v27 = "Default"
 v28 = 1
 v27 = "Callback"
-v23 = v23(v23, v25, v26)
+v23 = v23:AddDropdown(v25, v26)
 DayN = v23
 v23 = GRP_Misc_Configure_God
 v25 = "AddToggle"
@@ -14665,7 +14665,7 @@ v28 = "Turn on Time"
 v27 = "Default"
 v28 = false
 v27 = "Callback"
-v23 = v23(v23, v25, v26)
+v23 = v23:AddToggle(v25, v26)
 dayornight = v23
 v23 = task
 v24 = "spawn"
@@ -14703,7 +14703,7 @@ v28 = "Turn on Walk on Water"
 v27 = "Default"
 v28 = true
 v27 = "Callback"
-v23 = v23(v23, v25, v26)
+v23 = v23:AddToggle(v25, v26)
 walkWater = v23
 v23 = game
 v23 = v23.Players
@@ -15220,7 +15220,7 @@ local v41 = function()
         Title = "atHub",
         Description = "Ui Loaded",
         Icon = "",
-        Duration = 3
+        Duration = 5
     }
     v12:Notify(v2)
 end
