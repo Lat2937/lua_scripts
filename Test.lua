@@ -4356,75 +4356,37 @@ QuestNeta = function()
     local v7 = GetQuestPoint()
     return v1
 end
-v12 = loadstring
-v13 = game
-v15 = "HttpGet"
-v15 = "https://raw.githubusercontent.com/bloxfruitsnokey/Banana/refs/heads/main/Banana/ui.luau"
-v12 = v12(v13(v13, v15))
-v12 = v12()
-v15 = "CreateWindow"
-v15 = { [v16] = v17, [v16] = v17, [v16] = v17 }
-v16 = "Title"
-v17 = "Banana Cat Hub"
-v16 = "Subtitle"
-v17 = ":Blox fruit"
-v16 = "Image"
-v17 = "rbxassetid://5009915795"
-v13 = v13(v12, v15)
+-- atHub UI initialization (repaired)
+local uiSource = game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Banana/refs/heads/main/Banana/ui.luau")
+-- Apply cyan accents and remove the hub logo at runtime.
+uiSource = uiSource:gsub("Color3%.fromRGB%(255, 206, 27%)", "Color3.fromRGB(0, 200, 255)")
+uiSource = uiSource:gsub("Color3%.fromRGB%(219, 177, 23%)", "Color3.fromRGB(0, 150, 210)")
+uiSource = uiSource:gsub("Color3%.fromRGB%(194, 156, 20%)", "Color3.fromRGB(0, 165, 220)")
+uiSource = uiSource:gsub('"rbxassetid://5009915795"', '""')
+local uiLoader, uiCompileError = loadstring(uiSource)
+assert(type(uiLoader) == "function", "UI library compile failed: " .. tostring(uiCompileError))
+v12 = uiLoader()
+assert(type(v12) == "table" and type(v12.CreateWindow) == "function", "UI library did not return a valid Library")
+
+v13 = v12:CreateWindow({
+    Title = "atHub",
+    Subtitle = ":BloxFruits",
+    Image = ""
+})
+
 v14 = {
-    [v15] = v16,
-    Main = v15,
-    [v15] = v16,
-    [v15] = v16,
-    [v15] = v16,
-    [v15] = v16,
-    [v15] = v16,
-    [v15] = v16,
-    [v15] = v16,
-    [v15] = v16,
-    [v15] = v16,
-    [v15] = v16,
-    [v15] = v16,
-    [v15] = v16
+    Info = v13:AddTab("Info And Status"),
+    Main = v13:AddTab("Main"),
+    Settings = v13:AddTab("Setting"),
+    Esp = v13:AddTab("Stats And Esp"),
+    Raids = v13:AddTab("Fruit And Raid"),
+    Combat = v13:AddTab("Local Player"),
+    Travel = v13:AddTab("Teleport"),
+    Shop = v13:AddTab("Shop"),
+    Misc = v13:AddTab("Miscellaneous")
 }
-v15 = "Info"
-v18 = "AddTab"
-v18 = "Info And Status"
-v16 = v16(v13, v18)
-v17 = "AddTab"
-v17 = "Main"
-v15 = v15(v13, v17)
-v15 = "Settings"
-v18 = "AddTab"
-v18 = "Setting"
-v16 = v16(v13, v18)
-v15 = "Esp"
-v18 = "AddTab"
-v18 = "Stats And Esp"
-v16 = v16(v13, v18)
-v15 = "Raids"
-v18 = "AddTab"
-v18 = "Fruit And Raid"
-v16 = v16(v13, v18)
-v15 = "Combat"
-v18 = "AddTab"
-v18 = "Local Player"
-v16 = v16(v13, v18)
-v15 = "Travel"
-v18 = "AddTab"
-v18 = "Teleport"
-v16 = v16(v13, v18)
-v15 = "Shop"
-v18 = "AddTab"
-v18 = "Shop"
-v16 = v16(v13, v18)
-v15 = "Misc"
-v18 = "AddTab"
-v18 = "Miscellaneous"
-v16 = v16(v13, v18)
-v15 = "ToggleUI"
-v15 = v12[v15]
-v15()
+
+v12.ToggleUI()
 v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
@@ -15255,10 +15217,10 @@ end
 v40()
 local v41 = function()
     local v2 = {
-        Title = "Banana Cat Hub",
-        Description = "Ui Load Done",
-        Icon = "rbxassetid://5009915795",
-        Duration = 5
+        Title = "atHub",
+        Description = "Ui Loaded",
+        Icon = "",
+        Duration = 3
     }
     v12:Notify(v2)
 end
