@@ -1,3 +1,12 @@
+-- atHub startup diagnostic wrapper
+local function __athub_traceback(err)
+    if debug and type(debug.traceback) == "function" then
+        return debug.traceback(tostring(err), 2)
+    end
+    return tostring(err)
+end
+
+local __athub_ok, __athub_err = xpcall(function()
 -- Deobfuscated from XHider v1.2 (IronBrew 2 VM, 1039 prototypes, 70544 atomic ops)
 -- Note: local variable names are stripped by obfuscation (v0/v1/... = locals, a0/a1/... = parameters)
 
@@ -15217,11 +15226,17 @@ end
 v40()
 local v41 = function()
     local v2 = {
-        Title = "atHub",
-        Description = "Ui Loaded",
-        Icon = "",
+        Title = "Banana Cat Hub",
+        Description = "Ui Load Done",
+        Icon = "rbxassetid://5009915795",
         Duration = 5
     }
     v12:Notify(v2)
 end
 pcall(v41)
+
+end, __athub_traceback)
+
+if not __athub_ok then
+    warn("[atHub startup error]\n" .. tostring(__athub_err))
+end
