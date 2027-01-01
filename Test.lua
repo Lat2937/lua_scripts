@@ -1,12 +1,3 @@
--- atHub startup diagnostic wrapper
-local function __athub_traceback(err)
-    if debug and type(debug.traceback) == "function" then
-        return debug.traceback(tostring(err), 2)
-    end
-    return tostring(err)
-end
-
-local __athub_ok, __athub_err = xpcall(function()
 -- Deobfuscated from XHider v1.2 (IronBrew 2 VM, 1039 prototypes, 70544 atomic ops)
 -- Note: local variable names are stripped by obfuscation (v0/v1/... = locals, a0/a1/... = parameters)
 
@@ -2158,6 +2149,57 @@ GetWP = function(a0)
     return false
 end
 v10 = function(a0, a1)
+    local v2 = Root
+    if not Root then
+        return
+    end
+    if a0 == "Soru" then
+        if not a1 then goto L68 end
+        v2 = next
+        v3, v4 = getgc()
+        for v8, v9 in v2, v3, v4 do
+            if plr.Character.Soru then
+                local v10 = typeof(v9)
+                if v10 == "function" then
+                    v10 = getfenv(v9)
+                    if v10.script == plr.Character.Soru then
+                        v10 = next
+                        v11, v12 = getupvalues(v9)
+                        for v16, v17 in v10, v11, v12 do
+                            local v18 = typeof(v17)
+                            if v18 == "table" then
+                                wait(Sec)
+                                v17.LastUse = 0
+                                if plr.Character.Humanoid.Health > 0 then goto L53 end
+                            end
+                        end
+                        goto L47
+                    end
+                end
+            end
+        end
+        goto L18
+    else
+    ::L68::
+        if a0 == "Energy" then
+            if not a1 then goto L82 end
+            local v4 = function()
+                if a1 then
+                    plr.Character.Energy.Value = Energy
+                end
+            end
+            plr.Character.Energy.Changed:connect(v4)
+        else
+    ::L82::
+            if a0 == "Observation" then
+                if a1 then
+                    plr.VisionRadius.Value = math.huge
+                end
+            end
+        end
+    end
+end
+getInfinity_Ability = function(a0, a1)
     local v2 = Root
     if not Root then
         return
@@ -4365,45 +4407,83 @@ QuestNeta = function()
     local v7 = GetQuestPoint()
     return v1
 end
--- atHub UI initialization (repaired)
-local uiSource = game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Banana/refs/heads/main/Banana/ui.luau")
--- Apply cyan accents and remove the hub logo at runtime.
-uiSource = uiSource:gsub("Color3%.fromRGB%(255, 206, 27%)", "Color3.fromRGB(0, 200, 255)")
-uiSource = uiSource:gsub("Color3%.fromRGB%(219, 177, 23%)", "Color3.fromRGB(0, 150, 210)")
-uiSource = uiSource:gsub("Color3%.fromRGB%(194, 156, 20%)", "Color3.fromRGB(0, 165, 220)")
-uiSource = uiSource:gsub('"rbxassetid://5009915795"', '""')
-local uiLoader, uiCompileError = loadstring(uiSource)
-assert(type(uiLoader) == "function", "UI library compile failed: " .. tostring(uiCompileError))
-v12 = uiLoader()
-assert(type(v12) == "table" and type(v12.CreateWindow) == "function", "UI library did not return a valid Library")
-
-v13 = v12:CreateWindow({
-    Title = "atHub",
-    Subtitle = ":BloxFruits",
-    Image = ""
-})
-
+v12 = loadstring
+v13 = game
+v15 = "HttpGet"
+v15 = "https://raw.githubusercontent.com/bloxfruitsnokey/Banana/refs/heads/main/Banana/ui.luau"
+v12 = v12(v13(v13, v15))
+v12 = v12()
+v15 = "CreateWindow"
+v15 = { [v16] = v17, [v16] = v17, [v16] = v17 }
+v16 = "Title"
+v17 = "Banana Cat Hub"
+v16 = "Subtitle"
+v17 = ":Blox fruit"
+v16 = "Image"
+v17 = "rbxassetid://5009915795"
+v13 = v13(v12, v15)
 v14 = {
-    Info = v13:AddTab("Info And Status"),
-    Main = v13:AddTab("Main"),
-    Settings = v13:AddTab("Setting"),
-    Esp = v13:AddTab("Stats And Esp"),
-    Raids = v13:AddTab("Fruit And Raid"),
-    Combat = v13:AddTab("Local Player"),
-    Travel = v13:AddTab("Teleport"),
-    Shop = v13:AddTab("Shop"),
-    Misc = v13:AddTab("Miscellaneous")
+    [v15] = v16,
+    Main = v15,
+    [v15] = v16,
+    [v15] = v16,
+    [v15] = v16,
+    [v15] = v16,
+    [v15] = v16,
+    [v15] = v16,
+    [v15] = v16,
+    [v15] = v16,
+    [v15] = v16,
+    [v15] = v16,
+    [v15] = v16,
+    [v15] = v16
 }
-
-v12.ToggleUI()
+v15 = "Info"
+v18 = "AddTab"
+v18 = "Info And Status"
+v16 = v16(v13, v18)
+v17 = "AddTab"
+v17 = "Main"
+v15 = v15(v13, v17)
+v15 = "Settings"
+v18 = "AddTab"
+v18 = "Setting"
+v16 = v16(v13, v18)
+v15 = "Esp"
+v18 = "AddTab"
+v18 = "Stats And Esp"
+v16 = v16(v13, v18)
+v15 = "Raids"
+v18 = "AddTab"
+v18 = "Fruit And Raid"
+v16 = v16(v13, v18)
+v15 = "Combat"
+v18 = "AddTab"
+v18 = "Local Player"
+v16 = v16(v13, v18)
+v15 = "Travel"
+v18 = "AddTab"
+v18 = "Teleport"
+v16 = v16(v13, v18)
+v15 = "Shop"
+v18 = "AddTab"
+v18 = "Shop"
+v16 = v16(v13, v18)
+v15 = "Misc"
+v18 = "AddTab"
+v18 = "Miscellaneous"
+v16 = v16(v13, v18)
+v15 = "ToggleUI"
+v15 = v12[v15]
+v15()
 v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Time Zone"
-v15 = v15:AddLeftGroupbox(v17)
+v15 = v15(v15, v17)
 v17 = "AddLabel"
 v17 = ""
-v15 = v15:AddLabel(v17)
+v15 = v15(v15, v17)
 v16 = function()
     local v0 = os.date("*t")
     local v1 = v0.hour % 24
@@ -4457,11 +4537,40 @@ end)
 v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
+v17 = "Game Time"
+v15 = v15(v15, v17)
+v17 = "AddLabel"
+v17 = ""
+v15 = v15(v15, v17)
+v16 = function()
+    local v0 = math.floor(workspace.DistributedGameTime + 0.5)
+    local v1 = v15.SetText
+    local v2 = v15
+    local v3 = math.floor(v0 / 3600)
+    v3 = v3 % 24
+    local v4 = " Hour (h) "
+    local v5 = math.floor(v0 / 60)
+    v5 = v5 % 60
+    local v6 = " Minute (m) "
+    local v7 = math.floor(v0 / 1)
+    v15:SetText(v3 .. v4 .. v5 .. v6 .. v7 % 60 .. " Second (s)")
+end
+UpdateGameTime = v16
+v15 = spawn
+v15(function()
+    while true do
+        UpdateGameTime()
+        wait(1)
+    end
+end)
+v15 = "Info"
+v15 = v14[v15]
+v17 = "AddLeftGroupbox"
 v17 = "Mirage Island"
-v15 = v15:AddLeftGroupbox(v17)
+v15 = v15(v15, v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15:AddLabel(v17)
+v15 = v15(v15, v17)
 v16 = ""
 v17 = spawn
 v18 = function()
@@ -4485,10 +4594,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Kitsune Island"
-v15 = v15:AddLeftGroupbox(v17)
+v15 = v15(v15, v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15:AddLabel(v17)
+v15 = v15(v15, v17)
 v16 = ""
 v17 = spawn
 v18 = function()
@@ -4508,10 +4617,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Prehistoric Island"
-v15 = v15:AddLeftGroupbox(v17)
+v15 = v15(v15, v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15:AddLabel(v17)
+v15 = v15(v15, v17)
 v16 = ""
 v17 = task
 v18 = "spawn"
@@ -4533,10 +4642,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Frozen Dimension"
-v15 = v15:AddLeftGroupbox(v17)
+v15 = v15(v15, v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15:AddLabel(v17)
+v15 = v15(v15, v17)
 v16 = ""
 v17 = spawn
 v18 = function()
@@ -4555,10 +4664,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Cake Prince Status"
-v15 = v15:AddLeftGroupbox(v17)
+v15 = v15(v15, v17)
 v17 = "AddLabel"
 v17 = ""
-v15 = v15:AddLabel(v17)
+v15 = v15(v15, v17)
 v16 = spawn
 v17 = function()
     while wait(1) do
@@ -4578,10 +4687,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Rip Indra"
-v15 = v15:AddLeftGroupbox(v17)
+v15 = v15(v15, v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15:AddLabel(v17)
+v15 = v15(v15, v17)
 v16 = ""
 v17 = spawn
 v18 = function()
@@ -4607,10 +4716,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Dough King"
-v15 = v15:AddLeftGroupbox(v17)
+v15 = v15(v15, v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15:AddLabel(v17)
+v15 = v15(v15, v17)
 v16 = ""
 v17 = spawn
 v18 = function()
@@ -4634,10 +4743,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Full Moon"
-v15 = v15:AddLeftGroupbox(v17)
+v15 = v15(v15, v17)
 v17 = "AddLabel"
 v17 = ""
-v15 = v15:AddLabel(v17)
+v15 = v15(v15, v17)
 v16 = task
 v17 = "spawn"
 v16 = v16[v17]
@@ -4666,10 +4775,10 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Legendary Sword"
-v15 = v15:AddLeftGroupbox(v17)
+v15 = v15(v15, v17)
 v17 = "AddLabel"
 v17 = "Status: "
-v15 = v15:AddLabel(v17)
+v15 = v15(v15, v17)
 v16 = spawn
 v17 = function()
     while true do
@@ -4694,14 +4803,14 @@ v15 = "Info"
 v15 = v14[v15]
 v17 = "AddLeftGroupbox"
 v17 = "Bone"
-v15 = v15:AddLeftGroupbox(v17)
+v15 = v15(v15, v17)
 v17 = "AddLabel"
 v17 = ""
-v15 = v15:AddLabel(v17)
+v15 = v15(v15, v17)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Select Weapon"
-v16 = v16:AddLeftGroupbox(v18)
+v16 = v16(v16, v18)
 GRP_Main_Select_Weapon = v16
 v16 = GRP_Main_Select_Weapon
 v18 = "AddDropdown"
@@ -4725,7 +4834,7 @@ v25 = "Gun"
 v20 = "Default"
 v21 = "Melee"
 v20 = "Callback"
-v16 = v16:AddDropdown(v18, v19)
+v16 = v16(v16, v18, v19)
 WeaponDropdown = v16
 -- Custom Float Height slider: vertical offset above the target during auto-farm.
 v16 = GRP_Main_Select_Weapon
@@ -4751,7 +4860,7 @@ v20 = 10
 v19 = "Rounding"
 v20 = 1
 v19 = "Callback"
-FloatHeightSlider = v16:AddSlider(v18)
+FloatHeightSlider = v16(v16, v18)
 v16 = spawn
 v16(function()
     while true do
@@ -4798,7 +4907,7 @@ end)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Farming"
-v16 = v16:AddLeftGroupbox(v18)
+v16 = v16(v16, v18)
 GRP_Main_Farming = v16
 getgenv().FloatHeight = getgenv().FloatHeight or 10
 v16 = GRP_Main_Farming
@@ -4821,7 +4930,7 @@ v21 = "Auto Farm Level"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 FarmLevel = v16
 v16 = false
 v17 = false
@@ -5227,6 +5336,185 @@ end
 v24(v25)
 v16 = GRP_Main_Farming
 v18 = "AddToggle"
+v18 = "Auto_Farm_Nearest"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        _G.AutoFarmNear = a0
+    end
+}
+v20 = "Text"
+v21 = "Auto Farm Nearest"
+v20 = "Default"
+v21 = false
+v20 = "Callback"
+v16 = v16(v16, v18, v19)
+ClosetMons = v16
+v16 = spawn
+v17 = function()
+    if wait() then
+        local v1 = function()
+            if _G.AutoFarmNear then
+                for v3, v4 in pairs(workspace.Enemies:GetChildren()) do
+                    if not v4:FindFirstChild("Humanoid") then
+                        if not v4:FindFirstChild("HumanoidRootPart") then continue end
+                    else
+                        if 0 < v4.Humanoid.Health then
+                            while true do
+                                wait()
+                                v9.Kill(v4, _G.AutoFarmNear)
+                                if not _G.AutoFarmNear then break end
+                                if not v4.Parent then break end
+                                if not (v4.Humanoid.Health <= 0) then continue end
+                                break
+                                continue
+                                break
+                            end
+                        end
+                    end
+                end
+                goto L12
+            end
+        end
+        pcall(v1)
+        if wait() then goto L5 end
+    end
+end
+v16(v17)
+v16 = GRP_Main_Farming
+v18 = "AddToggle"
+v18 = "Auto_Factory_Raid"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        _G.AutoFactory = a0
+    end
+}
+v20 = "Text"
+v21 = "Auto Factory Raid"
+v20 = "Default"
+v21 = false
+v20 = "Callback"
+v16 = v16(v16, v18, v19)
+FactoryRaids = v16
+v16 = spawn
+v16(function()
+    while true do
+        if not wait(Sec) then break end
+        pcall(function()
+            if _G.AutoFactory then
+                local v0 = GetConnectionEnemies("Core")
+                if v0 then
+                    while true do
+                        wait()
+                        EquipWeapon(_G.SelectWeapon)
+                        _tp(CFrame.new(448.46756, 199.356781, -441.389252))
+                        if v0.Humanoid.Health <= 0 then
+                            goto L47
+                            continue
+                        end
+                        if _G.AutoFactory ~= false then continue end
+                        goto L47
+                    end
+                else
+                    _tp(CFrame.new(448.46756, 199.356781, -441.389252))
+                end
+            end
+        end)
+    end
+end)
+v16 = GRP_Main_Farming
+v18 = "AddToggle"
+v18 = "Auto_Pirate_Raid"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        _G.AutoRaidCastle = a0
+    end
+}
+v20 = "Text"
+v21 = "Auto Pirate Raid"
+v20 = "Default"
+v21 = false
+v20 = "Callback"
+v16 = v16(v16, v18, v19)
+CastleRaids = v16
+v16 = spawn
+v17 = function()
+    while wait(Sec) do
+        if not _G.AutoRaidCastle then continue end
+        local v1 = function()
+            local v0 = CFrame.new(-5496.17432, 313.768921, -2841.53027, 0.924894512, 7.37058015e-09, 0.380223751, 3.5881019e-08, 1, -1.06665446e-07, -0.380223751, 1.12297109e-07, 0.924894512)
+            local v1 = CFrame.new(-5539.3115234375, 313.800537109375, -2972.372314453125)
+            if (v1.Position - Root.Position).Magnitude <= 500 then
+                for v4, v5 in pairs(workspace.Enemies:GetChildren()) do
+                    if v5:FindFirstChild("HumanoidRootPart") then
+                        if v5:FindFirstChild("Humanoid") then
+                            if 0 < v5.Humanoid.Health then
+                                if v5.Name then
+                                    if (v5.HumanoidRootPart.Position - Root.Position).Magnitude <= 2000 then
+                                        while true do
+                                            wait()
+                                            v9.Kill(v5, _G.AutoRaidCastle)
+                                            if not _G.AutoRaidCastle then break end
+                                            if not v5.Parent then break end
+                                            if v5.Humanoid.Health <= 0 then break end
+                                            if workspace.Enemies:FindFirstChild(v5.Name) then continue end
+                                            break
+                                            continue
+                                            break
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+                goto L37
+            else
+                v1 = {
+                    "Galley Pirate",
+                    "Galley Captain",
+                    "Raider",
+                    "Mercenary",
+                    "Vampire",
+                    "Zombie",
+                    "Snow Trooper",
+                    "Winter Warrior",
+                    "Lab Subordinate",
+                    "Horned Warrior",
+                    "Magma Ninja",
+                    "Lava Pirate",
+                    "Ship Deckhand",
+                    "Ship Engineer",
+                    "Ship Steward",
+                    "Ship Officer",
+                    "Arctic Warrior",
+                    "Snow Lurker",
+                    "Sea Soldier",
+                    "Water Fighter"
+                }
+                for v5 = 1, #v1 do
+                    if replicated:FindFirstChild(v1[v5]) then
+                        for v9, v10 in pairs(replicated:GetChildren()) do
+                            if table.find(v1, v10.Name) then
+                                _tp(v0)
+                            end
+                        end
+                        goto L135
+                    end
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v16(v17)
+v16 = GRP_Main_Farming
+v18 = "AddToggle"
 v18 = "Auto_Farm_Ectoplasm"
 v19 = {
     [v20] = v21,
@@ -5240,7 +5528,7 @@ v21 = "Auto Farm Ectoplasm"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 Ecto = v16
 v16 = spawn
 v17 = function()
@@ -5271,7 +5559,7 @@ v16(v17)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Chest"
-v16 = v16:AddLeftGroupbox(v18)
+v16 = v16(v16, v18)
 GRP_Main_Chest = v16
 v16 = GRP_Main_Chest
 v18 = "AddToggle"
@@ -5288,7 +5576,7 @@ v21 = "Auto Farm Chest"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 ChestTW = v16
 v16 = spawn
 v16(function()
@@ -5428,7 +5716,7 @@ v21 = "Auto Chest Bypass"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 ChestBP = v16
 v16 = GRP_Main_Chest
 v18 = "AddToggle"
@@ -5445,7 +5733,7 @@ v21 = "Stop Items"
 v20 = "Default"
 v21 = true
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 StopI = v16
 v16 = spawn
 v16(function()
@@ -5486,7 +5774,7 @@ end)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Collect Berry"
-v16 = v16:AddLeftGroupbox(v18)
+v16 = v16(v16, v18)
 GRP_Main_Collect_Berry = v16
 v16 = GRP_Main_Collect_Berry
 v18 = "AddToggle"
@@ -5503,7 +5791,7 @@ v21 = "Auto Farm Berry"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 Berry = v16
 v16 = spawn
 v16(function()
@@ -5534,7 +5822,7 @@ v21 = "Auto Farm Berry + Hop"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 BerryH = v16
 v16 = spawn
 v16(function()
@@ -5594,13 +5882,890 @@ v16(function()
 end)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
+v18 = "Farm Mob"
+v16 = v16(v16, v18)
+GRP_Main_Farm_Mob = v16
+v16 = World1
+if v16 then
+    v16 = GRP_Main_Farm_Mob
+    v18 = "AddDropdown"
+    v18 = "Select_Mob"
+    v19 = {
+        [v20] = v21,
+        [v20] = v21,
+        [v20] = v21,
+        [v20] = function(a0)
+                getgenv().SelectMob = a0
+            end
+    }
+    v20 = "Text"
+    v21 = "Select Mob"
+    v20 = "Values"
+    v21 = {
+        v22,
+        v23,
+        v24,
+        v25,
+        v26,
+        v27,
+        v28,
+        v29,
+        v30,
+        v31,
+        v32,
+        v33,
+        "Toga Warrior",
+        v35,
+        v36,
+        "Military Spy",
+        v38,
+        "Fishman Commando",
+        "God's Guard",
+        "Shanda",
+        "Royal Squad",
+        "Royal Soldier",
+        "Galley Pirate",
+        "Galley Captain"
+    }
+    v22 = "Bandit"
+    v23 = "Monkey"
+    v24 = "Gorilla"
+    v25 = "Pirate"
+    v26 = "Brute"
+    v27 = "Desert Bandit"
+    local v28 = "Desert Officer"
+    local v29 = "Snow Bandit"
+    local v30 = "Snowman"
+    local v31 = "Chief Petty Officer"
+    local v32 = "Sky Bandit"
+    local v33 = "Dark Master"
+    local v35 = "Gladiator"
+    local v36 = "Military Soldier"
+    local v38 = "Fishman Warrior"
+    v20 = "Default"
+    v21 = 1
+    v20 = "Callback"
+    v16(v16, v18, v19)
+end
+v16 = World2
+if v16 then
+    v16 = GRP_Main_Farm_Mob
+    v18 = "AddDropdown"
+    v18 = "Select_Mob"
+    v19 = {
+        [v20] = v21,
+        [v20] = v21,
+        [v20] = v21,
+        [v20] = function(a0)
+                getgenv().SelectMob = a0
+            end
+    }
+    v20 = "Text"
+    v21 = "Select Mob"
+    v20 = "Values"
+    v21 = {
+        v22,
+        v23,
+        v24,
+        v25,
+        v26,
+        v27,
+        v28,
+        v29,
+        v30,
+        v31,
+        v32,
+        v33,
+        "Magma Ninja",
+        v35,
+        v36,
+        "Ship Engineer",
+        v38,
+        "Ship Officer",
+        "Arctic Warrior",
+        "Snow Lurker",
+        "Sea Soldier",
+        "Water Fighter"
+    }
+    v22 = "Raider"
+    v23 = "Mercenary"
+    v24 = "Swan Pirate"
+    v25 = "Factory Staff"
+    v26 = "Marine Lieutenant"
+    v27 = "Marine Captain"
+    local v28 = "Zombie"
+    local v29 = "Vampire"
+    local v30 = "Snow Trooper"
+    local v31 = "Winter Warrior"
+    local v32 = "Lab Subordinate"
+    local v33 = "Horned Warrior"
+    local v35 = "Lava Pirate"
+    local v36 = "Ship Deckhand"
+    local v38 = "Ship Steward"
+    v20 = "Default"
+    v21 = 1
+    v20 = "Callback"
+    v16(v16, v18, v19)
+end
+v16 = World3
+if v16 then
+    v16 = GRP_Main_Farm_Mob
+    v18 = "AddDropdown"
+    v18 = "Select_Mob"
+    v19 = {
+        [v20] = v21,
+        [v20] = v21,
+        [v20] = v21,
+        [v20] = function(a0)
+                getgenv().SelectMob = a0
+            end
+    }
+    v20 = "Text"
+    v21 = "Select Mob"
+    v20 = "Values"
+    v21 = {
+        v22,
+        v23,
+        v24,
+        v25,
+        v26,
+        v27,
+        v28,
+        v29,
+        v30,
+        v31,
+        v32,
+        v33,
+        "Musketeer Pirate",
+        v35,
+        v36,
+        "Demonic Soul",
+        v38,
+        "Peanut Scout",
+        "Peanut President",
+        "Ice Cream Chef",
+        "Ice Cream Commander",
+        "Cookie Crafter",
+        "Cake Guard",
+        "Baking Staff",
+        "Head Baker",
+        "Cocoa Warrior",
+        "Chocolate Bar Battler",
+        "Sweet Thief",
+        "Candy Rebel",
+        "Candy Pirate",
+        "Snow Demon",
+        "Isle Outlaw",
+        "Island Boy",
+        "Sun-kissed Warrior",
+        "Isle Champion"
+    }
+    v22 = "Pirate Millionaire"
+    v23 = "Dragon Crew Warrior"
+    v24 = "Dragon Crew Archer"
+    v25 = "Female Islander"
+    v26 = "Giant Islander"
+    v27 = "Marine Commodore"
+    local v28 = "Marine Rear Admiral"
+    local v29 = "Fishman Raider"
+    local v30 = "Fishman Captain"
+    local v31 = "Forest Pirate"
+    local v32 = "Mythological Pirate"
+    local v33 = "Jungle Pirate"
+    local v35 = "Reborn Skeleton"
+    local v36 = "Living Zombie"
+    local v38 = "Posessed Mummy"
+    v20 = "Default"
+    v21 = 1
+    v20 = "Callback"
+    v16(v16, v18, v19)
+end
+v16 = GRP_Main_Farm_Mob
+v18 = "AddToggle"
+v18 = "Auto_Kill_Mob"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        _G.AutoKillMob = a0
+    end
+}
+v20 = "Text"
+v21 = "Auto Kill Mob"
+v20 = "Default"
+v21 = false
+v20 = "Callback"
+v16(v16, v18, v19)
+v16 = spawn
+v17 = function()
+    while true do
+        if not wait() then break end
+        if not _G.AutoKillMob then continue end
+        local v1 = function()
+            local v0 = game:GetService("Workspace")
+            v0 = v0.Enemies.FindFirstChild
+            local v1 = v0.Enemies
+            local v2 = getgenv()
+            if v0.Enemies:FindFirstChild(v2.SelectMob) then
+                v0 = pairs
+                v1 = game:GetService("Workspace")
+                for v3, v4 in v0(v1.Enemies:GetChildren()) do
+                    local v5 = v4.Name
+                    local v6 = getgenv()
+                    if v5 == v6.SelectMob then
+                        if v4:FindFirstChild("Humanoid") then
+                            if v4:FindFirstChild("HumanoidRootPart") then
+                                if 0 < v4.Humanoid.Health then
+                                    while true do
+                                        v5 = game:GetService("RunService")
+                                        v5.Heartbeat:Wait()
+                                        v9.Kill(v4, _G.AutoKillMob)
+                                        if not _G.AutoKillMob then break end
+                                        if not v4.Parent then break end
+                                        if not (v4.Humanoid.Health <= 0) then continue end
+                                        break
+                                        continue
+                                        break
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+                goto L23
+            end
+        end
+        pcall(v1)
+    end
+end
+v16(v17)
+v16 = v14.Main
+v18 = "AddLeftGroupbox"
+v18 = "Farm All Island"
+v16 = v16(v16, v18)
+GRP_Main_Farm_All_Island = v16
+v16 = {
+    Pirates = v17,
+    [v17] = v18,
+    [v17] = v18,
+    [v17] = v18,
+    [v17] = v18,
+    [v17] = v18,
+    [v17] = v18,
+    [v17] = v18,
+    [v17] = v18,
+    [v17] = v18,
+    [v17] = v18,
+    [v17] = v18,
+    [v17] = v18
+}
+v17 = { CFrame = v18, [v18] = v19 }
+v18 = CFrame
+v18 = v18.new
+v19 = -2709.67944
+v20 = 24.5206585
+v21 = 2104.24585
+v22 = -0.744724929
+v23 = -3.97967455e-08
+v24 = -0.667371571
+v25 = 4.32403588e-08
+v26 = 1
+v27 = -1.07884304e-07
+local v28 = 0.667371571
+local v29 = -1.09201515e-07
+local v30 = -0.744724929
+v18 = v18(v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30)
+v18 = "Mobs"
+v19 = { v20 }
+v20 = "Bandit"
+v17 = "Marine"
+v18 = { CFrame = v19, [v19] = v20 }
+v19 = CFrame
+v19 = v19.new
+v20 = -2709.67944
+v21 = 24.5206585
+v22 = 2104.24585
+v23 = -0.744724929
+v24 = -3.97967455e-08
+v25 = -0.667371571
+v26 = 4.32403588e-08
+v27 = 1
+v28 = -1.07884304e-07
+v29 = 0.667371571
+v30 = -1.09201515e-07
+local v31 = -0.744724929
+v19 = v19(v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31)
+v19 = "Mobs"
+v20 = { v21 }
+v21 = "Trainee"
+v17 = "Jungle"
+v18 = { CFrame = v19, [v19] = v20 }
+v19 = CFrame
+v19 = v19.new
+v20 = -1600
+v21 = 36
+v22 = 150
+v19 = v19(v20, v21, v22)
+v19 = "Mobs"
+v20 = { v21, v22 }
+v21 = "Monkey"
+v22 = "Gorilla"
+v17 = "Pirate Village"
+v18 = { CFrame = v19, [v19] = v20 }
+v19 = CFrame
+v19 = v19.new
+v20 = -1100
+v21 = 4
+v22 = 3850
+v19 = v19(v20, v21, v22)
+v19 = "Mobs"
+v20 = { v21, v22 }
+v21 = "Pirate"
+v22 = "Brute"
+v17 = "Desert"
+v18 = { CFrame = v19, [v19] = v20 }
+v19 = CFrame
+v19 = v19.new
+v20 = 1090
+v21 = 7
+v22 = 4370
+v19 = v19(v20, v21, v22)
+v19 = "Mobs"
+v20 = { v21, v22 }
+v21 = "Desert Bandit"
+v22 = "Desert Officer"
+v17 = "Frozen Village"
+v18 = { CFrame = v19, [v19] = v20 }
+v19 = CFrame
+v19 = v19.new
+v20 = 1200
+v21 = 28
+v22 = -1500
+v19 = v19(v20, v21, v22)
+v19 = "Mobs"
+v20 = { v21, v22 }
+v21 = "Snow Bandit"
+v22 = "Snowman"
+v17 = "Marine Fortress"
+v18 = { CFrame = v19, [v19] = v20 }
+v19 = CFrame
+v19 = v19.new
+v20 = -4500
+v21 = 20
+v22 = 4250
+v19 = v19(v20, v21, v22)
+v19 = "Mobs"
+v20 = { v21 }
+v21 = "Chief Petty Officer"
+v17 = "Skylands Lower"
+v18 = { CFrame = v19, [v19] = v20 }
+v19 = CFrame
+v19 = v19.new
+v20 = -5000
+v21 = 700
+v22 = -2500
+v19 = v19(v20, v21, v22)
+v19 = "Mobs"
+v20 = { v21, v22 }
+v21 = "Sky Bandit"
+v22 = "Dark Master"
+v17 = "Prison"
+v18 = { CFrame = v19, [v19] = v20 }
+v19 = CFrame
+v19 = v19.new
+v20 = 4875
+v21 = 6
+v22 = 735
+v19 = v19(v20, v21, v22)
+v19 = "Mobs"
+v20 = { v21, v22 }
+v21 = "Prisoner"
+v22 = "Dangerous Prisoner"
+v17 = "Colosseum"
+v18 = { CFrame = v19, [v19] = v20 }
+v19 = CFrame
+v19 = v19.new
+v20 = -1500
+v21 = 60
+v22 = -290
+v19 = v19(v20, v21, v22)
+v19 = "Mobs"
+v20 = { v21, v22 }
+v21 = "Toga Warrior"
+v22 = "Gladiator"
+v17 = "Magma Village"
+v18 = { CFrame = v19, [v19] = v20 }
+v19 = CFrame
+v19 = v19.new
+v20 = -5200
+v21 = 8
+v22 = 8400
+v19 = v19(v20, v21, v22)
+v19 = "Mobs"
+v20 = { v21, v22 }
+v21 = "Military Soldier"
+v22 = "Military Spy"
+v17 = "Underwater City"
+v18 = { CFrame = v19, [v19] = v20 }
+v19 = CFrame
+v19 = v19.new
+v20 = 61160
+v21 = 5
+v22 = 1819
+v19 = v19(v20, v21, v22)
+v19 = "Mobs"
+v20 = { v21, v22 }
+v21 = "Fishman Warrior"
+v22 = "Fishman Commando"
+v17 = "Skylands Upper"
+v18 = { CFrame = v19, [v19] = v20 }
+v19 = CFrame
+v19 = v19.new
+v20 = -7880
+v21 = 5545
+v22 = -380
+v19 = v19(v20, v21, v22)
+v19 = "Mobs"
+v20 = { v21, v22, v23 }
+v21 = "Shanda"
+v22 = "Royal Squad"
+v23 = "Royal Soldier"
+v17 = {
+    [v18] = v19,
+    [v18] = v19,
+    [v18] = v19,
+    [v18] = v19,
+    [v18] = v19,
+    [v18] = v19,
+    [v18] = v19,
+    [v18] = v19,
+    [v18] = v19
+}
+v18 = "Kingdom of Rose"
+v19 = { CFrame = v20, [v20] = v21 }
+v20 = CFrame
+v20 = v20.new
+v21 = -321
+v22 = 73
+v23 = 297
+v20 = v20(v21, v22, v23)
+v20 = "Mobs"
+v21 = { v22, v23, v24, v25 }
+v22 = "Raider"
+v23 = "Mercenary"
+v24 = "Swan Pirate"
+v25 = "Factory Staff"
+v18 = "Green Zone"
+v19 = { CFrame = v20, [v20] = v21 }
+v20 = CFrame
+v20 = v20.new
+v21 = -2447
+v22 = 73
+v23 = -3211
+v20 = v20(v21, v22, v23)
+v20 = "Mobs"
+v21 = { v22, v23 }
+v22 = "Marine Lieutenant"
+v23 = "Marine Captain"
+v18 = "Graveyard Island"
+v19 = { CFrame = v20, [v20] = v21 }
+v20 = CFrame
+v20 = v20.new
+v21 = -9515
+v22 = 142
+v23 = 5536
+v20 = v20(v21, v22, v23)
+v20 = "Mobs"
+v21 = { v22, v23 }
+v22 = "Zombie"
+v23 = "Vampire"
+v18 = "Snow Mountain"
+v19 = { CFrame = v20, [v20] = v21 }
+v20 = CFrame
+v20 = v20.new
+v21 = 561
+v22 = 401
+v23 = -5306
+v20 = v20(v21, v22, v23)
+v20 = "Mobs"
+v21 = { v22, v23 }
+v22 = "Snow Trooper"
+v23 = "Winter Warrior"
+v18 = "Hot and Cold (Cold)"
+v19 = { CFrame = v20, [v20] = v21 }
+v20 = CFrame
+v20 = v20.new
+v21 = -6026
+v22 = 15
+v23 = -5062
+v20 = v20(v21, v22, v23)
+v20 = "Mobs"
+v21 = { v22, v23 }
+v22 = "Lab Subordinate"
+v23 = "Horned Warrior"
+v18 = "Hot and Cold (Hot)"
+v19 = { CFrame = v20, [v20] = v21 }
+v20 = CFrame
+v20 = v20.new
+v21 = -5478
+v22 = 15
+v23 = -5240
+v20 = v20(v21, v22, v23)
+v20 = "Mobs"
+v21 = { v22, v23 }
+v22 = "Magma Ninja"
+v23 = "Lava Pirate"
+v18 = "Cursed Ship"
+v19 = { CFrame = v20, [v20] = v21 }
+v20 = CFrame
+v20 = v20.new
+v21 = 902
+v22 = 126
+v23 = 33071
+v20 = v20(v21, v22, v23)
+v20 = "Mobs"
+v21 = { v22, v23, v24, v25 }
+v22 = "Ship Deckhand"
+v23 = "Ship Engineer"
+v24 = "Ship Steward"
+v25 = "Ship Officer"
+v18 = "Ice Castle"
+v19 = { CFrame = v20, [v20] = v21 }
+v20 = CFrame
+v20 = v20.new
+v21 = 6137
+v22 = 294
+v23 = -6747
+v20 = v20(v21, v22, v23)
+v20 = "Mobs"
+v21 = { v22, v23 }
+v22 = "Arctic Warrior"
+v23 = "Snow Lurker"
+v18 = "Forgotten Island"
+v19 = { CFrame = v20, [v20] = v21 }
+v20 = CFrame
+v20 = v20.new
+v21 = -3043
+v22 = 238
+v23 = -10191
+v20 = v20(v21, v22, v23)
+v20 = "Mobs"
+v21 = { v22, v23 }
+v22 = "Sea Soldier"
+v23 = "Water Fighter"
+v18 = {
+    [v19] = v20,
+    [v19] = v20,
+    [v19] = v20,
+    [v19] = v20,
+    [v19] = v20,
+    [v19] = v20,
+    [v19] = v20,
+    [v19] = v20
+}
+v19 = "Port Town"
+v20 = { CFrame = v21, [v21] = v22 }
+v21 = CFrame
+v21 = v21.new
+v22 = -290
+v23 = 44
+v24 = 5450
+v21 = v21(v22, v23, v24)
+v21 = "Mobs"
+v22 = { v23, v24 }
+v23 = "Pirate Millionaire"
+v24 = "Pistol Billionaire"
+v19 = "Hydra Island"
+v20 = { CFrame = v21, [v21] = v22 }
+v21 = CFrame
+v21 = v21.new
+v22 = 5228
+v23 = 604
+v24 = 345
+v21 = v21(v22, v23, v24)
+v21 = "Mobs"
+v22 = { v23, v24, v25, v26, v27 }
+v23 = "Dragon Crew Warrior"
+v24 = "Dragon Crew Archer"
+v25 = "Female Islander"
+v26 = "Giant Islander"
+v27 = "Training Dummy"
+v19 = "Great Tree"
+v20 = { CFrame = v21, [v21] = v22 }
+v21 = CFrame
+v21 = v21.new
+v22 = 2682
+v23 = 1682
+v24 = -7190
+v21 = v21(v22, v23, v24)
+v21 = "Mobs"
+v22 = { v23, v24 }
+v23 = "Marine Commodore"
+v24 = "Marine Rear Admiral"
+v19 = "Floating Turtle"
+v20 = { CFrame = v21, [v21] = v22 }
+v21 = CFrame
+v21 = v21.new
+v22 = -12000
+v23 = 331
+v24 = -8500
+v21 = v21(v22, v23, v24)
+v21 = "Mobs"
+v22 = { v23, v24, v25, v26, v27, v28 }
+v23 = "Forest Pirate"
+v24 = "Mythological Pirate"
+v25 = "Jungle Pirate"
+v26 = "Musketeer Pirate"
+v27 = "Fishman Raider"
+v28 = "Fishman Captain"
+v19 = "Haunted Castle"
+v20 = { CFrame = v21, [v21] = v22 }
+v21 = CFrame
+v21 = v21.new
+v22 = -9515
+v23 = 142
+v24 = 5536
+v21 = v21(v22, v23, v24)
+v21 = "Mobs"
+v22 = { v23, v24, v25, v26 }
+v23 = "Reborn Skeleton"
+v24 = "Living Zombie"
+v25 = "Demonic Soul"
+v26 = "Posessed Mummy"
+v19 = "Sea of Treats"
+v20 = { CFrame = v21, [v21] = v22 }
+v21 = CFrame
+v21 = v21.new
+v22 = -1145
+v23 = 13
+v24 = -14450
+v21 = v21(v22, v23, v24)
+v21 = "Mobs"
+v22 = { v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33 }
+v23 = "Peanut Scout"
+v24 = "Peanut President"
+v25 = "Ice Cream Commander"
+v26 = "Cookie Crafter"
+v27 = "Cake Guard"
+v28 = "Baking Staff"
+v29 = "Head Baker"
+v30 = "Cocoa Warrior"
+v31 = "Chocolate Bar Battler"
+local v32 = "Sweet Thief"
+local v33 = "Candy Rebel"
+v19 = "Tiki Outpost"
+v20 = { CFrame = v21, [v21] = v22 }
+v21 = CFrame
+v21 = v21.new
+v22 = -16200
+v23 = 90
+v24 = -17300
+v21 = v21(v22, v23, v24)
+v21 = "Mobs"
+v22 = { v23, v24, v25, v26 }
+v23 = "Isle Outlaw"
+v24 = "Island Boy"
+v25 = "Sun-kissed Warrior"
+v26 = "Isle Champion"
+v19 = "Submerged Island"
+v20 = { CFrame = v21, [v21] = v22 }
+v21 = CFrame
+v21 = v21.new
+v22 = -3200
+v23 = -10
+v24 = -10000
+v21 = v21(v22, v23, v24)
+v21 = "Mobs"
+v22 = { v23, v24, v25, v26, v27, v28 }
+v23 = "Reef Bandit"
+v24 = "Coral Pirate"
+v25 = "Sea Chanter"
+v26 = "Ocean Prophet"
+v27 = "High Disciple"
+v28 = "Grand Devotee"
+v19 = World1
+if v19 then
+    v19 = GRP_Main_Farm_All_Island
+    v21 = "AddDropdown"
+    v21 = "Select_Island"
+    v22 = {
+        [v23] = v24,
+        [v23] = v24,
+        [v23] = v24,
+        [v23] = function(a0)
+                _G.SelectIsland = a0
+            end
+    }
+    v23 = "Text"
+    v24 = "Select Island"
+    v23 = "Values"
+    v24 = { v25, v26, v27, v28, v29, v30, v31, v32, v33, "Colosseum", v35, v36, "Skylands Upper" }
+    v25 = "Pirates"
+    v26 = "Marine"
+    v27 = "Jungle"
+    v28 = "Pirate Village"
+    v29 = "Desert"
+    v30 = "Frozen Village"
+    v31 = "Marine Fortress"
+    v32 = "Skylands Lower"
+    v33 = "Prison"
+    local v35 = "Magma Village"
+    local v36 = "Underwater City"
+    v23 = "Default"
+    v24 = 1
+    v23 = "Callback"
+    v19(v19, v21, v22)
+end
+v19 = World2
+if v19 then
+    v19 = GRP_Main_Farm_All_Island
+    v21 = "AddDropdown"
+    v21 = "Select_Island"
+    v22 = {
+        [v23] = v24,
+        [v23] = v24,
+        [v23] = v24,
+        [v23] = function(a0)
+                _G.SelectIsland = a0
+            end
+    }
+    v23 = "Text"
+    v24 = "Select Island"
+    v23 = "Values"
+    v24 = { v25, v26, v27, v28, v29, v30, v31, v32, v33 }
+    v25 = "Kingdom of Rose"
+    v26 = "Green Zone"
+    v27 = "Graveyard Island"
+    v28 = "Snow Mountain"
+    v29 = "Hot and Cold (Cold)"
+    v30 = "Hot and Cold (Hot)"
+    v31 = "Cursed Ship"
+    v32 = "Ice Castle"
+    v33 = "Forgotten Island"
+    v23 = "Default"
+    v24 = 1
+    v23 = "Callback"
+    v19(v19, v21, v22)
+end
+v19 = World3
+if v19 then
+    v19 = GRP_Main_Farm_All_Island
+    v21 = "AddDropdown"
+    v21 = "Select_Island"
+    v22 = {
+        [v23] = v24,
+        [v23] = v24,
+        [v23] = v24,
+        [v23] = function(a0)
+                _G.SelectIsland = a0
+            end
+    }
+    v23 = "Text"
+    v24 = "Select Island"
+    v23 = "Values"
+    v24 = { v25, v26, v27, v28, v29, v30, v31, v32 }
+    v25 = "Port Town"
+    v26 = "Hydra Island"
+    v27 = "Great Tree"
+    v28 = "Floating Turtle"
+    v29 = "Haunted Castle"
+    v30 = "Sea of Treats"
+    v31 = "Tiki Outpost"
+    v32 = "Submerged Island"
+    v23 = "Default"
+    v24 = 1
+    v23 = "Callback"
+    v19(v19, v21, v22)
+end
+v19 = nil
+v20 = World1
+if v20 then
+    v19 = v16
+else
+    v20 = World2
+    if v20 then
+        v19 = v17
+    else
+        v20 = World3
+        if v20 then
+            v19 = v18
+        end
+    end
+end
+v20 = GRP_Main_Farm_All_Island
+v22 = "AddToggle"
+v22 = "Auto_Farm_All_Island"
+v23 = {
+    [v24] = v25,
+    [v24] = v25,
+    [v24] = function(a0)
+        _G.AutoFarmIsland = a0
+    end
+}
+v24 = "Text"
+v25 = "Auto Farm All Island"
+v24 = "Default"
+v25 = false
+v24 = "Callback"
+v20(v20, v22, v23)
+v20 = task
+v21 = "spawn"
+v20 = v20[v21]
+v21 = function()
+    while task.wait(0.2) do
+        if not _G.AutoFarmIsland then continue end
+        if not _G.SelectIsland then continue end
+        if not v19 then continue end
+        local v0 = v19[_G.SelectIsland]
+        if not v19[_G.SelectIsland] then continue end
+        local v2 = {}
+        for v6, v7 in ipairs(v0.Mobs) do
+    ::L33::
+            v2[v7] = true
+        end
+        goto L33
+        local v3 = false
+        for v7, v8 in pairs(workspace.Enemies:GetChildren()) do
+            if v2[v8.Name] then
+                if v8:FindFirstChild("Humanoid") then
+                    if v8:FindFirstChild("HumanoidRootPart") then
+                        if 0 < v8.Humanoid.Health then
+                            v3 = true
+                            while true do
+                                task.wait()
+                                local v9 = _tp
+                                local v10 = v8.HumanoidRootPart.CFrame
+                                local v11 = CFrame.new(0, 10, 0)
+                                v9(v10 * v11)
+                                v9.Kill(v8, true)
+                                if not _G.AutoFarmIsland then
+                                    break
+                                end
+                                if not v8.Parent then break end
+                                if v8.Humanoid.Health <= 0 then break end
+                                continue
+                                break
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        goto L44
+        if v3 then continue end
+        _tp(v1)
+    end
+end
+v20(v21)
+v16 = v14.Main
+v18 = "AddLeftGroupbox"
 v18 = "Farm Elite Hunter"
-v16 = v16:AddLeftGroupbox(v18)
+v16 = v16(v16, v18)
 GRP_Main_Farm_Elite_Hunter = v16
 v16 = GRP_Main_Farm_Elite_Hunter
 v18 = "AddLabel"
 v18 = "Elite Progress : 0"
-v16 = v16:AddLabel(v18)
+v16 = v16(v16, v18)
 v17 = spawn
 v18 = function()
     while true do
@@ -5619,7 +6784,7 @@ v17(v18)
 v16 = GRP_Main_Farm_Elite_Hunter
 v18 = "AddLabel"
 v18 = "Status: Not Found"
-v16 = v16:AddLabel(v18)
+v16 = v16(v16, v18)
 v17 = spawn
 v18 = function()
     local v0 = ""
@@ -5663,7 +6828,7 @@ v21 = "Auto Farm Elite"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 EliteQ = v16
 v16 = spawn
 v17 = function()
@@ -5758,7 +6923,7 @@ v21 = "Auto Farm Elite + Hop"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 EliteH = v16
 v16 = function()
     local v2 = "HttpService"
@@ -5883,7 +7048,7 @@ v17(v18)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Farm Rip Indra"
-v16 = v16:AddLeftGroupbox(v18)
+v16 = v16(v16, v18)
 GRP_Main_Farm_Rip_Indra = v16
 v16 = GRP_Main_Farm_Rip_Indra
 v18 = "AddToggle"
@@ -5900,7 +7065,7 @@ v21 = "Auto Attack Rip Indra"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16:AddToggle(v18, v19)
+v16(v16, v18, v19)
 v16 = spawn
 v17 = function()
     while wait(Sec) do
@@ -5949,7 +7114,7 @@ v21 = "Auto Unlocked Haki"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16:AddToggle(v18, v19)
+v16(v16, v18, v19)
 v16 = function(a0)
     local v1 = replicated:WaitForChild("Modules")
     v1 = v1:WaitForChild("Net")
@@ -6069,12 +7234,12 @@ v16(v17)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Farming Cake"
-v16 = v16:AddLeftGroupbox(v18)
+v16 = v16(v16, v18)
 GRP_Main_Farming_Cake = v16
 v16 = GRP_Main_Farming_Cake
 v18 = "AddLabel"
 v18 = ""
-v16 = v16:AddLabel(v18)
+v16 = v16(v16, v18)
 v17 = spawn
 v18 = function()
     while true do
@@ -6112,7 +7277,7 @@ v21 = "Auto Farm Cake Prince"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 Cake = v16
 v16 = spawn
 v17 = function()
@@ -6264,6 +7429,23 @@ end
 v16(v17)
 v16 = GRP_Main_Farming_Cake
 v18 = "AddToggle"
+v18 = "Accept_Quests"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        _G.AcceptQuestBoss = a0
+    end
+}
+v20 = "Text"
+v21 = "Accept Quests"
+v20 = "Default"
+v21 = false
+v20 = "Callback"
+v16 = v16(v16, v18, v19)
+CakeQ = v16
+v16 = GRP_Main_Farming_Cake
+v18 = "AddToggle"
 v18 = "Auto_Summon_Cake_Prince"
 v19 = {
     [v20] = v21,
@@ -6277,7 +7459,7 @@ v21 = "Auto Summon Cake Prince"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 CakeSM = v16
 v16 = spawn
 v16(function()
@@ -6314,7 +7496,7 @@ v21 = "Auto Dough King [Fully]"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16:AddToggle(v18, v19)
+v16(v16, v18, v19)
 v16 = spawn
 v17 = function()
     while wait() do
@@ -6428,7 +7610,7 @@ v21 = "Auto Farm Dough King"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16:AddToggle(v18, v19)
+v16(v16, v18, v19)
 v16 = spawn
 v17 = function()
     while wait() do
@@ -6478,7 +7660,7 @@ v21 = "Auto Farm Dough King + Hop"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16:AddToggle(v18, v19)
+v16(v16, v18, v19)
 v16 = function()
     pcall(function()
         local v0 = game:GetService("HttpService")
@@ -6544,12 +7726,12 @@ v17(v18)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Farming Bone"
-v16 = v16:AddLeftGroupbox(v18)
+v16 = v16(v16, v18)
 GRP_Main_Farming_Bone = v16
 v16 = GRP_Main_Farming_Bone
 v18 = "AddLabel"
 v18 = ""
-v16 = v16:AddLabel(v18)
+v16 = v16(v16, v18)
 v17 = spawn
 v18 = function()
     while wait(1) do
@@ -6585,7 +7767,7 @@ v21 = "Auto Farm Bone"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16:AddToggle(v18, v19)
+v16(v16, v18, v19)
 v16 = spawn
 v17 = function()
     local v0 = game
@@ -6663,6 +7845,23 @@ end
 v16(v17)
 v16 = GRP_Main_Farming_Bone
 v18 = "AddToggle"
+v18 = "Accept_Quests"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        _G.AcceptQuestBoss = a0
+    end
+}
+v20 = "Text"
+v21 = "Accept Quests"
+v20 = "Default"
+v21 = false
+v20 = "Callback"
+v16 = v16(v16, v18, v19)
+BoneQ = v16
+v16 = GRP_Main_Farming_Bone
+v18 = "AddToggle"
 v18 = "Auto_Soul_Reaper"
 v19 = {
     [v20] = v21,
@@ -6676,7 +7875,7 @@ v21 = "Auto Soul Reaper"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16:AddToggle(v18, v19)
+v16(v16, v18, v19)
 v16 = spawn
 v17 = function()
     while true do
@@ -6743,7 +7942,7 @@ v21 = "Auto Random Bones"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 RanBone = v16
 v16 = spawn
 v16(function()
@@ -6760,15 +7959,89 @@ v16(function()
         end
     end
 end)
+v16 = GRP_Main_Farming_Bone
+v18 = "AddToggle"
+v18 = "Auto_Try_Luck_Gravestone"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        _G.TryLucky = a0
+    end
+}
+v20 = "Text"
+v21 = "Auto Try Luck Gravestone"
+v20 = "Default"
+v21 = false
+v20 = "Callback"
+v16 = v16(v16, v18, v19)
+Lucky = v16
+v16 = spawn
+v16(function()
+    while true do
+        if not wait(Sec) then break end
+        if not _G.TryLucky then continue end
+        local v0 = CFrame.new(-8761.3154296875, 164.85829162598, 6161.1567382813)
+        if plr.Character.HumanoidRootPart.CFrame ~= v0 then
+            _tp(CFrame.new(-8761.3154296875, 164.85829162598, 6161.1567382813))
+            continue
+        end
+        if plr.Character.HumanoidRootPart.CFrame ~= v0 then continue end
+        replicated.Remotes.CommF_:InvokeServer("gravestoneEvent", 1)
+    end
+end)
+v16 = GRP_Main_Farming_Bone
+v18 = "AddToggle"
+v18 = "Auto_Pray_Gravestone"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        _G.Praying = a0
+    end
+}
+v20 = "Text"
+v21 = "Auto Pray Gravestone"
+v20 = "Default"
+v21 = false
+v20 = "Callback"
+v16 = v16(v16, v18, v19)
+Pray = v16
+v16 = spawn
+v16(function()
+    while wait(Sec) do
+        if not _G.Praying then continue end
+        local v0 = CFrame.new(-8761.3154296875, 164.85829162598, 6161.1567382813)
+        if plr.Character.HumanoidRootPart.CFrame ~= v0 then
+            _tp(CFrame.new(-8761.3154296875, 164.85829162598, 6161.1567382813))
+            local v1 = nil
+            while wait(Sec) do
+                if not _G.Praying then continue end
+                local v2 = CFrame.new(-8761.3154296875, 164.85829162598, 6161.1567382813)
+                if plr.Character.HumanoidRootPart.CFrame ~= v2 then
+                    break
+                    continue
+                end
+                if plr.Character.HumanoidRootPart.CFrame ~= v2 then continue end
+                replicated.Remotes.CommF_:InvokeServer("gravestoneEvent", 2)
+            end
+            if v1 == 1 then goto L25 end
+            return
+            continue
+        end
+        if plr.Character.HumanoidRootPart.CFrame ~= v0 then continue end
+        replicated.Remotes.CommF_:InvokeServer("gravestoneEvent", 2)
+    end
+end)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Tyrant of the Skies"
-v16 = v16:AddLeftGroupbox(v18)
+v16 = v16(v16, v18)
 GRP_Main_Tyrant_of_the_Skies = v16
 v16 = GRP_Main_Tyrant_of_the_Skies
 v18 = "AddLabel"
 v18 = "Tyrant of the Skies: "
-v16 = v16:AddLabel(v18)
+v16 = v16(v16, v18)
 v17 = spawn
 v18 = function()
     local v1 = function()
@@ -6787,7 +8060,7 @@ v17(v18)
 v16 = GRP_Main_Tyrant_of_the_Skies
 v18 = "AddLabel"
 v18 = "Eyes: 0/4"
-v16 = v16:AddLabel(v18)
+v16 = v16(v16, v18)
 v17 = function()
     local v3 = {
         workspace.Map.TikiOutpost.IslandModel.Eye1,
@@ -6867,7 +8140,7 @@ v21 = "Auto Farm Boss TOTS"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 FarmTyrant = v16
 v16 = spawn
 v17 = function()
@@ -6990,7 +8263,7 @@ v21 = "Auto Summon Boss"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 FarmPhaBinh = v16
 v16 = function(a0)
     local v1 = game:GetService("VirtualInputManager")
@@ -7134,7 +8407,7 @@ v19(v20)
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Farm Material"
-v16 = v16:AddLeftGroupbox(v18)
+v16 = v16(v16, v18)
 GRP_Main_Farm_Material = v16
 v16 = GRP_Main_Farm_Material
 v18 = "AddDropdown"
@@ -7154,7 +8427,7 @@ v21 = MaterialList
 v20 = "Default"
 v21 = 1
 v20 = "Callback"
-v16 = v16:AddDropdown(v18, v19)
+v16 = v16(v16, v18, v19)
 Test = v16
 v16 = GRP_Main_Farm_Material
 v18 = "AddToggle"
@@ -7171,7 +8444,7 @@ v21 = "Auto Farm Materials"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 Toggle = v16
 v16 = spawn
 v17 = function()
@@ -7239,6 +8512,288 @@ v17 = function()
     end
 end
 v16(v17)
+v16 = v14.Main
+v18 = "AddLeftGroupbox"
+v18 = "Farm Boss"
+v16 = v16(v16, v18)
+GRP_Main_Farm_Boss = v16
+v16 = GRP_Main_Farm_Boss
+v18 = "AddDropdown"
+v18 = "Select_Boss"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        _G.FindBoss = a0
+    end
+}
+v20 = "Text"
+v21 = "Select Boss"
+v20 = "Values"
+v21 = BossList
+v20 = "Default"
+v21 = 1
+v20 = "Callback"
+v16 = v16(v16, v18, v19)
+BossDropdown = v16
+v16 = GRP_Main_Farm_Boss
+v18 = "AddToggle"
+v18 = "Auto_Farm_Boss"
+v19 = { [v20] = v21, [v20] = v21, [v20] = v21 }
+v20 = "Text"
+v21 = "Auto Farm Boss"
+v20 = "Default"
+v21 = false
+v20 = "Callback"
+v21 = function(a0)
+    _G.FarmBoss = a0
+    local v2 = function()
+        while wait(Sec) do
+            if not _G.FarmBoss then continue end
+            while true do
+                local v2 = function()
+                    local v0 = QuestBeta()
+                    if v0[2] == nil then
+                        v0 = false
+                    end
+                    v0 = true
+                    if true then
+                        local v1 = QuestBeta()
+                        if v1[3] == nil then
+                            v0 = false
+                        end
+                    end
+                    local v1 = plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text
+                    local v2 = _G.AcceptQuestBoss
+                    if _G.AcceptQuestBoss then
+                        if not v0 then goto L203 end
+                        v2 = string.find
+                        local v3 = v1
+                        local v4 = QuestBeta()
+                        if not v2(v3, v4[0]) then
+                            replicated.Remotes.CommF_:InvokeServer("AbandonQuest")
+                        end
+                        if plr.PlayerGui.Main.Quest.Visible == false then
+                            v2 = _tp
+                            v3 = QuestBeta()
+                            v2(v3[5])
+                            v2 = Root.Position
+                            v3 = QuestBeta()
+                            if (v2 - v3[5].Position).Magnitude > 5 then goto L291 end
+                            v2 = replicated.Remotes.CommF_.InvokeServer
+                            v3 = replicated.Remotes.CommF_
+                            v4 = "StartQuest"
+                            local v5 = QuestBeta()
+                            v5 = v5[3]
+                            local v6 = QuestBeta()
+                            replicated.Remotes.CommF_:InvokeServer(v4, v5, v6[2])
+                            goto L291
+                        end
+                        if plr.PlayerGui.Main.Quest.Visible ~= true then goto L291 end
+                        v2 = workspace.Enemies.FindFirstChild
+                        v3 = workspace.Enemies
+                        v4 = QuestBeta()
+                        if workspace.Enemies:FindFirstChild(v4[1]) then
+                            for v5, v6 in pairs(workspace.Enemies:GetChildren()) do
+                                if v9.Alive(v6) then
+                                    local v7 = v6.Name
+                                    local v8 = QuestBeta()
+                                    if v7 == v8[1] then
+                                        v7 = string.find
+                                        v8 = v1
+                                        local v9 = QuestBeta()
+                                        if v7(v8, v9[0]) then
+                                            while true do
+                                                wait()
+                                                v9.Kill(v6, _G.FarmBoss)
+                                                if not _G.FarmBoss or v6.Humanoid.Health <= 0 or not v6.Parent then goto L168 end
+                                                if plr.PlayerGui.Main.Quest.Visible ~= false then continue end
+                                                goto L168
+                                                continue
+                                                goto L168
+                                            end
+                                        else
+                                            replicated.Remotes.CommF_:InvokeServer("AbandonQuest")
+                                        end
+                                    end
+                                end
+                            end
+                            goto L106
+                            goto L291
+                        end
+                        v2 = _tp
+                        v3 = QuestBeta()
+                        v2(v3[4])
+                        v2 = replicated.FindFirstChild
+                        v3 = replicated
+                        v4 = QuestBeta()
+                        if not replicated:FindFirstChild(v4[1]) then goto L291 end
+                        v2 = _tp
+                        v3 = replicated.FindFirstChild
+                        v4 = replicated
+                        local v5 = QuestBeta()
+                        v3 = replicated:FindFirstChild(v5[1])
+                        v3 = v3.HumanoidRootPart.CFrame
+                        v4 = CFrame.new(0, 30, 0)
+                        v2(v3 * v4)
+                    else
+                        v2 = workspace.Enemies.FindFirstChild
+                        local v3 = workspace.Enemies
+                        local v4 = QuestBeta()
+                        if workspace.Enemies:FindFirstChild(v4[1]) then
+                            for v5, v6 in pairs(workspace.Enemies:GetChildren()) do
+                                if v9.Alive(v6) then
+                                    local v7 = v6.Name
+                                    local v8 = QuestBeta()
+                                    if v7 == v8[1] then
+                                        while true do
+                                            wait()
+                                            v9.Kill(v6, _G.FarmBoss)
+                                            if not _G.FarmBoss then break end
+                                            if v6.Humanoid.Health <= 0 then break end
+                                            if v6.Parent then continue end
+                                            break
+                                            continue
+                                            break
+                                        end
+                                    end
+                                end
+                            end
+                            goto L220
+                        else
+                            v2 = _tp
+                            v3 = QuestBeta()
+                            v2(v3[4])
+                            v2 = replicated.FindFirstChild
+                            v3 = replicated
+                            v4 = QuestBeta()
+                            if replicated:FindFirstChild(v4[1]) then
+                                v2 = _tp
+                                v3 = replicated.FindFirstChild
+                                v4 = replicated
+                                local v5 = QuestBeta()
+                                v3 = replicated:FindFirstChild(v5[1])
+                                v3 = v3.HumanoidRootPart.CFrame
+                                v4 = CFrame.new(0, 30, 0)
+                                v2(v3 * v4)
+                            end
+                        end
+                    end
+                end
+                pcall(v2)
+                local v0 = nil
+                while wait(Sec) do
+                    if not _G.FarmBoss then continue end
+                    break
+                end
+                if v0 ~= 1 then break end
+            end
+            return
+        end
+    end
+    spawn(v2)
+end
+v16 = v16(v16, v18, v19)
+FarmBoss = v16
+v16 = GRP_Main_Farm_Boss
+v18 = "AddToggle"
+v18 = "Accept_Quests"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        _G.AcceptQuestBoss = a0
+    end
+}
+v20 = "Text"
+v21 = "Accept Quests"
+v20 = "Default"
+v21 = true
+v20 = "Callback"
+v16 = v16(v16, v18, v19)
+BossQ = v16
+v16 = GRP_Main_Farm_Boss
+v18 = "AddToggle"
+v18 = "Auto_Farm_All_Boss"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        _G.AutoFarmAllBoss = a0
+    end
+}
+v20 = "Text"
+v21 = "Auto Farm All Boss"
+v20 = "Default"
+v21 = false
+v20 = "Callback"
+v16 = v16(v16, v18, v19)
+FarmAllBoss = v16
+v16 = task
+v17 = "spawn"
+v16 = v16[v17]
+v17 = function()
+    while task.wait(0.3) do
+        if not _G.AutoFarmAllBoss then continue end
+        local v1 = function()
+            if game.Players.LocalPlayer.Character then
+                if v0.Character:FindFirstChild("HumanoidRootPart") then
+                    local v1 = v0.Character.HumanoidRootPart
+                    local v2 = nil
+                    local v3 = math.huge
+                    for v7, v8 in pairs(workspace.Enemies:GetChildren()) do
+                        if v8:FindFirstChild("HumanoidRootPart") then
+                            if v8:FindFirstChild("Humanoid") then
+                                if 0 < v8.Humanoid.Health then
+                                    if table.find(BossList, v8.Name) then
+                                        local v9 = (v1.Position - v8.HumanoidRootPart.Position).Magnitude
+                                        if (v1.Position - v8.HumanoidRootPart.Position).Magnitude < v3 then
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end
+                    goto L27
+                    if v2 then
+                        if v2:FindFirstChild("HumanoidRootPart") then
+                            local v4 = v2.HumanoidRootPart
+                            local v5 = v2.Humanoid
+                            while true do
+                                task.wait(0.1)
+                                if not _G.AutoFarmAllBoss then break end
+                                local v6 = v4.CFrame
+                                local v7 = CFrame.new(0, 5, 0)
+                                v6 = v6 * v7
+                                if 100 < (v1.Position - (v6 * v7).Position).Magnitude then
+                                    v0.Character:PivotTo(v6)
+                                else
+                                    _tp(v6)
+                                end
+                                if v9 then
+                                    v7 = typeof(v9.Kill)
+                                    if v7 == "function" then
+                                        v9.Kill(v2, true)
+                                    end
+                                end
+                                if not v2.Parent then break end
+                                if not (v5.Health > 0) then break end
+                                if _G.AutoFarmAllBoss then continue end
+                                break
+                                continue
+                                break
+                            end
+                        end
+                    end
+                    return
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v16(v17)
 v16 = _G
 v17 = "MasteryHealthPct"
 v18 = 70
@@ -7260,7 +8815,7 @@ v16[v17] = v18
 v16 = v14.Main
 v18 = "AddLeftGroupbox"
 v18 = "Farming Mastery"
-v16 = v16:AddLeftGroupbox(v18)
+v16 = v16(v16, v18)
 v17 = "Cake"
 v20 = "AddDropdown"
 v20 = "Choose_Island"
@@ -7277,7 +8832,7 @@ v22 = "Callback"
 v23 = function(a0)
     v17 = a0
 end
-v16:AddDropdown(v20, v21)
+v18(v16, v20, v21)
 v20 = "AddSlider"
 v20 = {
     [v21] = v22,
@@ -7300,7 +8855,7 @@ v22 = 70
 v21 = "Rounding"
 v22 = 1
 v21 = "Callback"
-v16:AddSlider(v20)
+v18(v16, v20)
 v20 = "AddDropdown"
 v20 = "Select_Skills"
 v21 = {
@@ -7356,7 +8911,7 @@ v25 = true
 v24 = "F"
 v25 = true
 v22 = "Callback"
-v16:AddDropdown(v20, v21)
+v18(v16, v20, v21)
 v20 = "AddToggle"
 v20 = "Auto_Mastery_Fruits"
 v21 = {
@@ -7371,7 +8926,7 @@ v23 = "Auto Mastery Fruits"
 v22 = "Default"
 v23 = false
 v22 = "Callback"
-v16:AddToggle(v20, v21)
+v18(v16, v20, v21)
 v18 = spawn
 v18(function()
     RunSer.RenderStepped:Connect(function()
@@ -7459,7 +9014,7 @@ v23 = "Auto Mastery Gun"
 v22 = "Default"
 v23 = false
 v22 = "Callback"
-v16:AddToggle(v20, v21)
+v18(v16, v20, v21)
 v18 = spawn
 v19 = function()
     while true do
@@ -7613,11 +9168,666 @@ v19 = function()
     end
 end
 v18(v19)
+v20 = "AddToggle"
+v20 = "Auto_Mastery_All_Sword"
+v21 = {
+    [v22] = v23,
+    [v22] = v23,
+    [v22] = function(a0)
+        _G.FarmMastery_S = a0
+    end
+}
+v22 = "Text"
+v23 = "Auto Mastery All Sword"
+v22 = "Default"
+v23 = false
+v22 = "Callback"
+v18(v16, v20, v21)
+v18 = spawn
+v19 = function()
+    while wait(Sec) do
+        local v1 = function()
+            if not _G.FarmMastery_S then
+                return
+            end
+            if v17 == "Cake" then
+                local v0 = next
+                v1, v2 = replicated.Remotes.CommF_:InvokeServer("getInventory")
+                local v3 = nil
+                local v4 = nil
+                for v8, v9 in v0, v1, v2 do
+                    local v10 = type(v9)
+                    if v10 == "table" then
+                        if v9.Type == "Sword" then goto L37 end
+                    end
+                end
+                goto L22
+            ::L37::
+                if v3 ~= 1 then goto L246 end
+                SwordName = v4.Name
+                local v5 = tonumber(v4.Mastery)
+                if 1 > v5 then
+                    v5 = tonumber(v4.Mastery)
+                    if v5 > 599 then goto L105 end
+                else
+                    v5 = GetConnectionEnemies(v5)
+                    local v6 = GetBP(SwordName)
+                    if not v6 then
+                        replicated.Remotes.CommF_:InvokeServer("LoadItem", SwordName)
+                        return
+                    end
+                    if v5 then
+                        while true do
+                            wait()
+                            v9.Sword(v5, _G.FarmMastery_S)
+                            if _G.FarmMastery_S == false then
+                                goto L103
+                                continue
+                            end
+                            if not v5.Parent then goto L103 end
+                            if v5.Humanoid.Health > 0 then continue end
+                            goto L103
+                        end
+                    else
+                        _tp(CFrame.new(-1943.676513671875, 251.5095672607422, -12337.880859375))
+                    end
+            ::L103::
+                    return
+                    goto L246
+                end
+                v5 = tonumber(v4.Mastery)
+                if 600 > v5 then goto L246 end
+                if GetBP(SwordName) then
+                    return nil
+                end
+                replicated.Remotes.CommF_:InvokeServer("LoadItem", SwordName)
+            else
+                if v17 ~= "Bone" then
+                    return
+                end
+                local v0 = next
+                v1, v2 = replicated.Remotes.CommF_:InvokeServer("getInventory")
+                local v3 = nil
+                local v4 = nil
+                for v8, v9 in v0, v1, v2 do
+                    local v10 = type(v9)
+                    if v10 == "table" then
+                        if v9.Type == "Sword" then goto L155 end
+                    end
+                end
+                goto L141
+            ::L155::
+                if v3 == 1 then
+                    SwordName = v4.Name
+                    local v5 = tonumber(v4.Mastery)
+                    if 1 > v5 then
+                        v5 = tonumber(v4.Mastery)
+                        if v5 <= 599 then goto L171 end
+                    else
+                        v5 = GetConnectionEnemies(v6)
+                        local v6 = GetBP(SwordName)
+                        if not GetBP(SwordName) then
+                            replicated.Remotes.CommF_:InvokeServer("LoadItem", SwordName)
+                            return
+                        end
+                        if v5 then
+                            while true do
+                                wait()
+                                v9.Sword(v5, _G.FarmMastery_S)
+                                if _G.FarmMastery_S == false then
+                                    break
+                                    continue
+                                end
+                                if not v5.Parent then break end
+                                if v5.Humanoid.Health > 0 then continue end
+                                break
+                            end
+                            return
+                        end
+                        _tp(CFrame.new(-9495.6806640625, 453.58624267578125, 5977.3486328125))
+                        return
+                    end
+                    v5 = tonumber(v4.Mastery)
+                    if 600 <= v5 then
+                        if GetBP(SwordName) then
+                            return nil
+                        end
+                        replicated.Remotes.CommF_:InvokeServer("LoadItem", SwordName)
+                    end
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v18(v19)
+v16 = require
+v17 = game
+v17 = v17.ReplicatedStorage
+v18 = "EventConfig"
+v17 = v17[v18]
+v18 = "MagnetEvent26"
+v17 = v17[v18]
+v16 = v16(v17)
+v17 = function()
+    local v0 = workspace:GetServerTimeNow()
+    local v1 = v16.START_AT._Value
+    local v2 = v16.ENABLED
+    if v16.ENABLED then
+        if v1 <= v0 then
+            if v0 < v16.NO_MORE_GAMEPLAY_AT._Value then goto L20 end
+        else
+            v2 = false
+        end
+    end
+    return v2
+end
+v16 = v14.Main
+v18 = "AddLeftGroupbox"
+v18 = "Update 30 / Magnet Token"
+v16 = v16(v16, v18)
+GRP_Main_Update_30_Magnet_Token = v16
+v16 = GRP_Main_Update_30_Magnet_Token
+v18 = "AddLabel"
+v18 = "Loading..."
+v16 = v16(v16, v18)
+v17 = GRP_Main_Update_30_Magnet_Token
+v19 = "AddLabel"
+v19 = "Idle"
+v17 = v17(v17, v19)
+v18 = function(a0)
+    v17:SetText(a0)
+end
+v19 = task
+v20 = "spawn"
+v19 = v19[v20]
+v20 = function()
+    while task.wait(1) do
+        local v1 = function()
+            local v0 = os.time()
+            local v1 = os.date("*t", v0)
+            if 0 <= v1.min then
+                if v2 < 10 then goto L17 end
+            else
+                local v4 = false
+            end
+            local v4 = true
+            local v5 = false
+            for v9, v10 in pairs(workspace.Enemies:GetChildren()) do
+                if v10:IsA("Model") then
+                    local v11 = v10:GetAttribute("MagnetEnemy")
+                    if v11 ~= true then
+                        v11 = string.find
+                        local v12 = string.lower(v10.Name)
+                        if v11(v12, "magnetized") then goto L48 end
+                    else
+                        goto L52
+                    end
+                end
+            end
+            goto L26
+            local v6 = "🔴"
+            local v7 = nil
+            if v5 then
+                local v8 = "🟢"
+                local v9 = (10 - v2) * 60 - v3
+                if (10 - v2) * 60 - v3 < 0 then
+                end
+                local v10 = string.format
+                local v11 = "%s ACTIVE - Time Left: %02d:%02d (✅ Enemies Found)"
+                local v12 = v8
+                local v13 = math.floor(v9 / 60)
+                v10 = v10(v11, v12, v13, v9 % 60)
+            else
+                if v4 then
+                    local v8 = "🟢"
+                    if (10 - v2) * 60 - v3 < 0 then
+                    end
+                    local v10 = string.format
+                    local v11 = "%s ACTIVE - Time Left: %02d:%02d"
+                    local v12 = v8
+                    local v13 = math.floor(v9 / 60)
+                    v10 = v10(v11, v12, v13, v9 % 60)
+                else
+                    local v8 = (60 - v2) * 60 - v3
+                    if (60 - v2) * 60 - v3 <= 0 then
+                    end
+                    local v9 = string.format
+                    local v10 = "%s INACTIVE - Next Event: %02d:%02d"
+                    local v11 = v6
+                    local v12 = math.floor(v8 / 60)
+                    v9 = v9(v10, v11, v12, v8 % 60)
+                end
+            end
+            v16:SetText(v7)
+        end
+        pcall(v1)
+    end
+end
+v19(v20)
+v19 = _G
+v20 = "MagnetEventSpawnIndex"
+v21 = _G
+v22 = "MagnetEventSpawnIndex"
+v21 = v21[v22]
+if not v21 then
+    v21 = 1
+end
+v19[v20] = v21
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = v21
+}
+v20 = "sky"
+v21 = true
+v20 = "skyarea2"
+v21 = true
+v20 = "uppersky"
+v21 = true
+v20 = "upper sky"
+v21 = true
+v20 = "underwater city"
+v21 = true
+v20 = "fishman island"
+v21 = true
+v20 = "sewers"
+v21 = true
+v20 = "sewer gangs"
+v21 = true
+v20 = {}
+v21 = function(a0)
+    if not a0 then
+        return
+    end
+    if a0:IsA("BasePart") then
+        return a0.Position
+    end
+    local v2 = function()
+        return a0:GetPivot()
+        return v0
+    end
+    v1, v2 = pcall(v2)
+    if v1 then
+        local v3 = typeof(v2)
+        if v3 ~= "CFrame" or not v2.Position then goto L28 end
+    else
+    end
+    return v3
+end
+v22 = function(a0)
+    local v1 = workspace:FindFirstChild("_WorldOrigin")
+    if v1 then
+        v1 = workspace._WorldOrigin:FindFirstChild("Locations")
+    end
+    if not v1 then
+        return "unknown"
+    end
+    local v2 = nil
+    local v3 = nil
+    for v7, v8 in ipairs(v1:GetChildren()) do
+        if v8:IsA("BasePart") then
+            local v9 = (v8.Position - a0).Magnitude
+            if v2 then
+                if v9 < v3 then goto L37 end
+            else
+            end
+        end
+    end
+    goto L23
+    if v2 then
+        if not string.lower(v2) then goto L50 end
+    else
+    end
+    return v4
+end
+v23 = function(a0, a1)
+    local v2 = string.lower
+    local v3 = tostring
+    if a1 then v4 = a1; goto L7 end
+    v2 = v2(v3(""))
+    v3 = string.lower
+    local v4 = tostring
+    if not a0.Name then
+    end
+    v3 = v3(v4(v5))
+    v4 = string.lower
+    local v5 = tostring
+    local v6 = a0:GetAttribute("DisplayName")
+    if not v6 then
+    end
+    v4 = v4(v5(v6))
+    v5 = v3 .. " " .. v4
+    if not v19[v2] then
+        if v2:find("fishman", 1, true) or v2:find("underwater", 1, true) or v2:find("sewer", 1, true) or v5:find("boss", 1, true) then goto L68 end
+    else
+        return true
+    end
+    if not v20[v3] then
+    end
+    return v6
+end
+v24 = function()
+    local v0 = {}
+    local v1 = {}
+    local v2 = workspace:FindFirstChild("_WorldOrigin")
+    if not v2 then v3 = v2; goto L12 end
+    ::L12::
+    local v3 = v2:FindFirstChild("EnemySpawns")
+    if not v2:FindFirstChild("EnemySpawns") then
+        return v0
+    end
+    for v7, v8 in ipairs(v3:GetChildren()) do
+        local v9 = v21(v8)
+        if v21(v8) then
+            local v10 = v22(v9)
+            local v11 = tostring
+            local v12 = v8:GetAttribute("DisplayName")
+            if not v8:GetAttribute("DisplayName") then
+                if not v8.Name then
+                end
+            end
+            v11 = v11(v12)
+            if v11 ~= "" then
+                if not v23(v8, v10) then
+                    v12 = v1[v10]
+                    if not v1[v10] then
+                        v12 = {}
+                    end
+                    v1[v10] = v12
+                    v12 = v1[v10]
+                    local v13 = v1[v10][v11]
+                    if not v1[v10][v11] then
+                        v13 = {}
+                    end
+                    v12[v11] = v13
+                    v1[v10][v11][#v1[v10][v11] + 1] = v9
+                end
+            end
+        end
+    end
+    goto L21
+    local v4 = {}
+    for v8 in pairs(v1) do
+        v4[#v4 + 1] = v8
+    end
+    goto L79
+    table.sort(v4)
+    for v8, v9 in ipairs(v4) do
+        local v11 = {}
+        v12, v13, v14 = pairs(v1[v9])
+        for v18 in v12, v13, v14 do
+            v11[#v11 + 1] = v18
+        end
+        goto L101
+        table.sort(v11)
+        local v15 = nil
+        if not v2 then v16 = v2; goto L116 end
+    ::L116::
+        local v16 = v2:FindFirstChild("Locations")
+        if v2:FindFirstChild("Locations") then
+            v17, v18, v19 = ipairs(v16:GetChildren())
+            local v20 = v0(v17, v18, v19)
+            while true do
+                local v21 = table.pack(v20())
+                if not v21[1] then
+                    break
+                end
+                local v22 = v21[3]
+                if not v21[3]:IsA("BasePart") then continue end
+                local v23 = string.lower(v22.Name)
+                if v23 ~= v9 then continue end
+                break
+            end
+        end
+        v17, v18, v19 = ipairs(v11)
+        for v23, v24 in v17, v18, v19 do
+            local v25 = v10[v24][1]
+            if 1 < #v11 then
+                local v27 = { Island = v9, Name = v24, CFrame = v28(v25 + v29) }
+                local v26 = #v0 + 1
+                local v28 = CFrame.new
+                local v29 = Vector3.new(0, 40, 0)
+                v0[v26] = v27
+            else
+                local v26 = Vector3.new(1, 0, 0)
+                if v15 then
+                    local v31 = v15.Z
+                    local v27 = Vector3.new(v25.X - v15.X, 0, v25.Z - v15.Z)
+                    if 0.01 < v27.Magnitude then
+                    end
+                end
+                local v28 = { Island = v9, Name = v24, CFrame = v29(v30 + v31) }
+                local v27 = #v0 + 1
+                local v29 = CFrame.new
+                local v30 = v25 + v26 * 60
+                local v31 = Vector3.new(0, 40, 0)
+                v0[v27] = v28
+                v28 = { Island = v9, Name = v24, CFrame = v29(v30 + v31) }
+                v27 = #v0 + 1
+                v29 = CFrame.new
+                v30 = v25 - v26 * 60
+                v31 = Vector3.new(0, 40, 0)
+                v0[v27] = v28
+            end
+        end
+        goto L159
+    end
+    goto L92
+    return v0
+end
+v25 = function()
+    local v0 = workspace:FindFirstChild("Enemies")
+    if not v0 then
+        return
+    end
+    if not game.Players.LocalPlayer.Character then v2 = game.Players.LocalPlayer.Character; goto L17 end
+    local v2 = v1:FindFirstChild("HumanoidRootPart")
+    local v3 = nil
+    local v4 = nil
+    for v8, v9 in ipairs(v0:GetChildren()) do
+        if v9:IsA("Model") then
+            local v10 = v9:GetAttribute("MagnetEnemy")
+            if v10 ~= true then
+                v10 = string.find
+                local v11 = string.lower(v9.Name)
+                if v10(v11, "magnetized") then goto L45 end
+            else
+                if v9:FindFirstChild("Humanoid") then
+                    if 0 < v9.Humanoid.Health then
+                        v10 = v9:FindFirstChild("HumanoidRootPart")
+                        if v9:FindFirstChild("HumanoidRootPart") then
+                            if v2 then
+                                if not (v9.HumanoidRootPart.Position - v2.Position).Magnitude then goto L72 end
+                            else
+                            end
+                            if v3 then
+                                if v10 >= v4 then continue end
+                            else
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    goto L23
+    return v3
+end
+v26 = function(a0)
+    if a0 then
+        local v1 = typeof(a0.CFrame)
+        if v1 == "CFrame" then goto L10 end
+    else
+        return false
+    end
+    local v1 = game.Players.LocalPlayer
+    if not game.Players.LocalPlayer.Character then v3 = game.Players.LocalPlayer.Character; goto L19 end
+    ::L19::
+    local v3 = v2:FindFirstChild("HumanoidRootPart")
+    if not v2:FindFirstChild("HumanoidRootPart") then
+        return false
+    end
+    local v4 = v18
+    local v5 = "Patrolling - "
+    local v6 = tostring(a0.Island)
+    v4(v5 .. v6)
+    v5 = function()
+        _tp(a0.CFrame)
+    end
+    pcall(v5)
+    v4 = tick()
+    v5 = nil
+    v6 = nil
+    while true do
+        if not _G.AutoMagnetToken then
+            break
+        end
+        local v7 = v25()
+        v6 = v7
+        if v7 then
+            break
+        end
+        if not v1.Character then v8 = v1.Character; goto L59 end
+        local v8 = v7:FindFirstChild("HumanoidRootPart")
+    ::L59::
+        if not v8 then break end
+        if (a0.CFrame.Position - v8.Position).Magnitude > 15 then
+            local v9 = tick()
+            if 10 >= v9 - v4 then
+                task.wait(0.1)
+                continue
+            end
+        end
+        break
+        break
+    end
+    if v5 ~= 1 then
+        if v5 == 2 then
+            return v6
+        end
+        return false
+    end
+    if not _G.AutoMagnetToken then
+        return false
+    end
+    local v7 = v18
+    local v8 = "Searching - "
+    local v9 = tostring(a0.Island)
+    v7(v8 .. v9)
+    v7 = tick()
+    while _G.AutoMagnetToken do
+        v8 = tick()
+        if v8 - v7 >= 1 then break end
+        v8 = v25()
+        if v8 then
+            return v8
+        end
+        task.wait(0.05)
+    end
+    v8 = v25()
+    if not v25() then
+    end
+    return v8
+end
+v27 = GRP_Main_Update_30_Magnet_Token
+v29 = "AddToggle"
+v29 = "Auto_Farm_Magnet_Token"
+v30 = { [v31] = v32, [v31] = v32, [v31] = v32 }
+v31 = "Text"
+v32 = "Auto Farm Magnet Token"
+v31 = "Default"
+v32 = false
+v31 = "Callback"
+v32 = function(a0)
+    _G.AutoMagnetToken = a0
+    local v1 = v18
+    if a0 then
+        if not "Starting..." then goto L10 end
+    else
+    end
+    v1(v2)
+    if not a0 then
+        _G.MagnetEventSpawnIndex = 1
+    end
+end
+v27(v27, v29, v30)
+v27 = task
+v28 = "spawn"
+v27 = v27[v28]
+v28 = function()
+    local v0 = {}
+    local v1 = 1
+    local v2 = true
+    while task.wait() do
+        local v3 = _G.AutoMagnetToken
+        if _G.AutoMagnetToken then
+            if not v2 then
+                if #v0 ~= 0 then goto L44 end
+            else
+                v3 = v24()
+                v0 = v3
+                if #v3 == 0 then
+                    task.wait(5)
+                    continue
+                end
+                if _G.MagnetEventSpawnIndex then v1 = _G.MagnetEventSpawnIndex; goto L37 end
+                if #v0 < 1 then
+                end
+                _G.MagnetEventSpawnRoute = v0
+            end
+            v3 = v0[v1]
+            if not v0[v1] then
+            end
+            local v4 = v26(v3)
+            if v4 then
+                local v5 = v18
+                local v6 = "Farming - "
+                local v7 = tostring(v4.Name)
+                v5(v6 .. v7)
+                while true do
+                    task.wait(0.1)
+                    if not v4.Parent then break end
+                    if not v4:FindFirstChild("HumanoidRootPart") then break end
+                    v5 = _tp
+                    v6 = v4.HumanoidRootPart.CFrame
+                    v7 = CFrame.new(0, 30, 0)
+                    v5(v6 * v7)
+                    v9.Kill(v4, _G.AutoMagnetToken)
+                    if not _G.AutoMagnetToken then break end
+                    if v4.Humanoid.Health <= 0 then break end
+                    if v4.Parent then continue end
+                    break
+                    continue
+                    break
+                end
+                if #v0 < v1 + 1 then
+                end
+                _G.MagnetEventSpawnIndex = v1
+                continue
+            end
+            if #v0 < v1 + 1 then
+            end
+            _G.MagnetEventSpawnIndex = v1
+            task.wait(0.2)
+            continue
+        end
+        v18("Idle")
+        _G.MagnetEventSpawnIndex = v1
+        task.wait(1)
+    end
+end
+v27(v28)
 v16 = "Settings"
 v16 = v14[v16]
 v18 = "AddLeftGroupbox"
 v18 = "Settings / Configure"
-v16 = v16:AddLeftGroupbox(v18)
+v16 = v16(v16, v18)
 GRP_Settings_Settings_Configure = v16
 v16 = GRP_Settings_Settings_Configure
 v18 = "AddToggle"
@@ -7634,7 +9844,7 @@ v21 = "Fast Attack"
 v20 = "Default"
 v21 = true
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 Initialize = v16
 v16 = GRP_Settings_Settings_Configure
 v18 = "AddToggle"
@@ -7651,7 +9861,7 @@ v21 = "Bring Mobs"
 v20 = "Default"
 v21 = true
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 Bringmob = v16
 v16 = GRP_Settings_Settings_Configure
 v18 = "AddToggle"
@@ -7672,7 +9882,7 @@ v21 = "Auto Hop Server with time"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16:AddToggle(v18, v19)
+v16(v16, v18, v19)
 v16 = Spawn
 v16(function()
     while Wait(1) do
@@ -7722,7 +9932,30 @@ v20 = 30
 v19 = "Rounding"
 v20 = 0
 v19 = "Callback"
-v16:AddSlider(v18)
+v16(v16, v18)
+v16 = GRP_Settings_Settings_Configure
+v18 = "AddToggle"
+v18 = "Auto_Set_Spawn_Point"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        local v1 = getgenv()
+        v1.Set = a0
+        if a0 then
+            pcall(function()
+                local v0 = game:GetService("ReplicatedStorage")
+                v0.Remotes.CommF_:InvokeServer("SetSpawnPoint")
+            end)
+        end
+    end
+}
+v20 = "Text"
+v21 = "Auto Set Spawn Point"
+v20 = "Default"
+v21 = false
+v20 = "Callback"
+v16(v16, v18, v19)
 v16 = GRP_Settings_Settings_Configure
 v18 = "AddToggle"
 v18 = "Auto_Turn_on_Buso"
@@ -7738,7 +9971,7 @@ v21 = "Auto Turn on Buso"
 v20 = "Default"
 v21 = true
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 BusuAura = v16
 v16 = spawn
 v16(function()
@@ -7769,7 +10002,7 @@ v21 = "Auto Haki Observation"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16:AddToggle(v18, v19)
+v16(v16, v18, v19)
 v16 = spawn
 v16(function()
     while true do
@@ -7797,7 +10030,7 @@ v21 = "Auto Turn on Race V3"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 RaceV3Aura = v16
 v16 = spawn
 v16(function()
@@ -7827,7 +10060,7 @@ v21 = "Auto Turn on Race V4"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 RaceV4Aura = v16
 v16 = spawn
 v16(function()
@@ -7840,6 +10073,58 @@ v16(function()
                     if v0.Value == 1 then
                         Useskills("nil", "Y")
                     end
+                end
+            end
+        end)
+    end
+end)
+v16 = GRP_Settings_Settings_Configure
+v18 = "AddToggle"
+v18 = "Auto_Turn_on_Spin__xyz"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        RandomCFrame = a0
+    end
+}
+v20 = "Text"
+v21 = "Auto Turn on Spin  xyz"
+v20 = "Default"
+v21 = false
+v20 = "Callback"
+v16 = v16(v16, v18, v19)
+RandomAround = v16
+v16 = GRP_Settings_Settings_Configure
+v18 = "AddToggle"
+v18 = "Safe_Mode"
+v19 = {
+    [v20] = v21,
+    [v20] = v21,
+    [v20] = function(a0)
+        _G.Safemode = a0
+    end
+}
+v20 = "Text"
+v21 = "Safe Mode"
+v20 = "Default"
+v21 = false
+v20 = "Callback"
+v16 = v16(v16, v18, v19)
+SafeModes = v16
+v16 = spawn
+v16(function()
+    while task.wait(Sec) do
+        pcall(function()
+            if _G.Safemode then
+                if plr.Character.Humanoid.Health / plr.Character.Humanoid.MaxHealth * 100 < Num_self then
+                    shouldTween = true
+                    local v0 = _tp
+                    local v1 = Root.CFrame
+                    local v2 = CFrame.new(0, 500, 0)
+                    v0(v1 * v2)
+                else
+                    shouldTween = false
                 end
             end
         end)
@@ -7860,7 +10145,7 @@ v21 = "Remove Hit VFX"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 DisableHitVFX = v16
 v16 = { v17, v18, v19, v20 }
 v17 = "SlashHit"
@@ -7900,7 +10185,7 @@ v21 = "Remove Death & Respawned VFX"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 RmvVFX = v16
 v16 = spawn
 v16(function()
@@ -7933,7 +10218,7 @@ v21 = "Disable Notify"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 DisblesNotify = v16
 v16 = spawn
 v16(function()
@@ -7983,7 +10268,7 @@ v21 = "Anti AFK"
 v20 = "Default"
 v21 = true
 v20 = "Callback"
-v16:AddToggle(v18, v19)
+v16(v16, v18, v19)
 v16 = GRP_Settings_Settings_Configure
 v18 = "AddToggle"
 v18 = "Auto_Anti_-_Admin_Join_Server"
@@ -7999,7 +10284,7 @@ v21 = "Auto Anti - Admin Join Server"
 v20 = "Default"
 v21 = true
 v20 = "Callback"
-v16:AddToggle(v18, v19)
+v16(v16, v18, v19)
 v16 = spawn
 v16(function()
     while wait() do
@@ -8051,7 +10336,7 @@ v21 = "No Clip"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16:AddToggle(v18, v19)
+v16(v16, v18, v19)
 v16 = spawn
 v16(function()
     pcall(function()
@@ -8076,7 +10361,7 @@ v16 = "Esp"
 v16 = v14[v16]
 v18 = "AddLeftGroupbox"
 v18 = "Stats Upgrade"
-v16 = v16:AddLeftGroupbox(v18)
+v16 = v16(v16, v18)
 GRP_Esp_Stats_Upgrade = v16
 v16 = GRP_Esp_Stats_Upgrade
 v18 = "AddSlider"
@@ -8101,7 +10386,7 @@ v20 = 10
 v19 = "Rounding"
 v20 = 0
 v19 = "Callback"
-v16 = v16:AddSlider(v18)
+v16 = v16(v16, v18)
 StatusSelect = v16
 v16 = GRP_Esp_Stats_Upgrade
 v18 = "AddToggle"
@@ -8118,7 +10403,7 @@ v21 = "Auto Melee"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 StatsUpg = v16
 v16 = spawn
 v16(function()
@@ -8145,7 +10430,7 @@ v21 = "Auto Swords"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 StatsUpg = v16
 v16 = spawn
 v16(function()
@@ -8173,7 +10458,7 @@ v21 = "Auto Gun"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 StatsUpg = v16
 v16 = spawn
 v16(function()
@@ -8200,7 +10485,7 @@ v21 = "Auto Blox Fruit"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 StatsUpg = v16
 v16 = spawn
 v16(function()
@@ -8228,7 +10513,7 @@ v21 = "Auto Defense"
 v20 = "Default"
 v21 = false
 v20 = "Callback"
-v16 = v16:AddToggle(v18, v19)
+v16 = v16(v16, v18, v19)
 StatsUpg = v16
 v16 = spawn
 v16(function()
@@ -8244,7 +10529,7 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Auto Quest Sea 2"
-v17 = v17:AddLeftGroupbox(v19)
+v17 = v17(v17, v19)
 GRP_Quests_Auto_Quest_Sea_2 = v17
 v17 = GRP_Quests_Auto_Quest_Sea_2
 v19 = "AddToggle"
@@ -8261,7 +10546,7 @@ v22 = "Auto Quest Sea 2"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 TravelDress = v17
 v17 = spawn
 v18 = function()
@@ -8339,7 +10624,7 @@ v22 = "Auto Quest Sea 3"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Zou = v17
 v17 = spawn
 v18 = function()
@@ -8632,7 +10917,7 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Tushita + Yama"
-v17 = v17:AddLeftGroupbox(v19)
+v17 = v17(v17, v19)
 GRP_Quests_Tushita_Yama = v17
 v17 = GRP_Quests_Tushita_Yama
 v19 = "AddToggle"
@@ -8649,7 +10934,7 @@ v22 = "Auto Tushita Sword"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -8763,7 +11048,7 @@ v22 = "Auto Yama Sword"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -8808,12 +11093,12 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Skull Guitars / Misc"
-v17 = v17:AddLeftGroupbox(v19)
+v17 = v17(v17, v19)
 GRP_Quests_Skull_Guitars_Misc = v17
 v17 = GRP_Quests_Skull_Guitars_Misc
 v19 = "AddLabel"
 v19 = ""
-v17 = v17:AddLabel(v19)
+v17 = v17(v17, v19)
 v18 = spawn
 v19 = function()
     while wait(0.2) do
@@ -8859,7 +11144,7 @@ v22 = "Auto Skull Guitar"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17:AddToggle(v19, v20)
+v17(v17, v19, v20)
 v17 = task
 v18 = "spawn"
 v17 = v17[v18]
@@ -9201,7 +11486,7 @@ v22 = "Auto Farm Material Skull Guitar"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17:AddToggle(v19, v20)
+v17(v17, v19, v20)
 v17 = spawn
 v18 = function()
     while wait(Sec) do
@@ -9302,12 +11587,12 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Cursed Dual Katana"
-v17 = v17:AddLeftGroupbox(v19)
+v17 = v17(v17, v19)
 GRP_Quests_Cursed_Dual_Katana = v17
 v17 = GRP_Quests_Cursed_Dual_Katana
 v19 = "AddLabel"
 v19 = "Quest Numbers :"
-v17 = v17:AddLabel(v19)
+v17 = v17(v17, v19)
 v18 = spawn
 v19 = function()
     while wait(0.2) do
@@ -9351,7 +11636,7 @@ v22 = "Auto Get CDK [ Last Quest ]"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -9421,7 +11706,7 @@ v22 = "Auto Yama CDK"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -9799,7 +12084,7 @@ v22 = "Auto Tushita CDK"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10106,7 +12391,7 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "True Triple Katana Sword"
-v17 = v17:AddLeftGroupbox(v19)
+v17 = v17(v17, v19)
 GRP_Quests_True_Triple_Katana_Sword = v17
 v17 = GRP_Quests_True_Triple_Katana_Sword
 v19 = "AddButton"
@@ -10122,7 +12407,7 @@ v19 = {
 v20 = "Text"
 v21 = "Buy Legendary Sword"
 v20 = "Func"
-v17:AddButton(v19)
+v17(v17, v19)
 v17 = GRP_Quests_True_Triple_Katana_Sword
 v19 = "AddButton"
 v19 = {
@@ -10134,7 +12419,7 @@ v19 = {
 v20 = "Text"
 v21 = "Buy True Triple Katana Sword"
 v20 = "Func"
-v17:AddButton(v19)
+v17(v17, v19)
 v17 = GRP_Quests_True_Triple_Katana_Sword
 v19 = "AddToggle"
 v19 = "Tween_to_Legendary_Sword_Dealer"
@@ -10150,7 +12435,7 @@ v22 = "Tween to Legendary Sword Dealer"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -10170,7 +12455,7 @@ v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Pole / God Enal's"
-v17 = v17:AddLeftGroupbox(v19)
+v17 = v17(v17, v19)
 GRP_Quests_Pole_God_Enal_s = v17
 v17 = GRP_Quests_Pole_God_Enal_s
 v19 = "AddToggle"
@@ -10187,7 +12472,7 @@ v22 = "Auto Pole V1"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10229,7 +12514,7 @@ v22 = "Auto Pole V2 [Beta]"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -10313,6 +12598,49 @@ v17(function()
 end)
 v17 = GRP_Quests_Pole_God_Enal_s
 v19 = "AddToggle"
+v19 = "Auto_Saw_Sword"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.AutoSaw = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Saw Sword"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17(v17, v19, v20)
+v17 = spawn
+v18 = function()
+    while true do
+        if not wait(0.2) then break end
+        local v1 = function()
+            if _G.AutoSaw then
+                local v0 = GetConnectionEnemies("The Saw")
+                if v0 then
+                    while true do
+                        task.wait()
+                        v9.Kill(v0, _G.AutoSaw)
+                        if _G.AutoSaw == false then
+                            goto L42
+                            continue
+                        end
+                        if v0.Humanoid.Health > 0 then continue end
+                        goto L42
+                    end
+                else
+                    _tp(CFrame.new(-784.89715576172, 72.427383422852, 1603.5822753906))
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Pole_God_Enal_s
+v19 = "AddToggle"
 v19 = "Auto_Saber_Sword"
 v20 = {
     [v21] = v22,
@@ -10326,7 +12654,7 @@ v22 = "Auto Saber Sword"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10479,7 +12807,7 @@ v22 = "Auto Cybrog"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10509,6 +12837,62 @@ end
 v17(v18)
 v17 = GRP_Quests_Pole_God_Enal_s
 v19 = "AddToggle"
+v19 = "Auto_Usoap's_Hat"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.AutoGetUsoap = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Usoap's Hat"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v17(function()
+    while task.wait(Sec) do
+        pcall(function()
+            if _G.AutoGetUsoap then
+                for v3, v4 in pairs(workspace.Characters:GetChildren()) do
+                    if v4.Name ~= plr.Name then
+                        if 0 < v4.Humanoid.Health then
+                            if v4:FindFirstChild("HumanoidRootPart") then
+                                if v4.Parent then
+                                    if (Root.Position - v4.HumanoidRootPart.Position).Magnitude <= 230 then
+                                        while true do
+                                            task.wait()
+                                            EquipWeapon(_G.SelectWeapon)
+                                            local v5 = _tp
+                                            local v6 = v4.HumanoidRootPart.CFrame
+                                            local v7 = CFrame.new(1, 1, 2)
+                                            v5(v6 * v7)
+                                            if _G.AutoGetUsoap == false then
+                                                break
+                                                continue
+                                            end
+                                            if v4.Humanoid.Health <= 0 then break end
+                                            if not v4.Parent then break end
+                                            if not v4:FindFirstChild("HumanoidRootPart") then break end
+                                            if v4:FindFirstChild("Humanoid") then continue end
+                                            break
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+                goto L13
+            end
+        end)
+    end
+end)
+v17 = GRP_Quests_Pole_God_Enal_s
+v19 = "AddToggle"
 v19 = "Auto_Bisento_V2"
 v20 = {
     [v21] = v22,
@@ -10522,7 +12906,7 @@ v22 = "Auto Bisento V2"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10557,11 +12941,141 @@ v18 = function()
     end
 end
 v17(v18)
+v17 = GRP_Quests_Pole_God_Enal_s
+v19 = "AddToggle"
+v19 = "Auto_Warden_Sword"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.WardenBoss = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Warden Sword"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while wait(0.1) do
+        if not _G.WardenBoss then continue end
+        local v1 = function()
+            local v0 = GetConnectionEnemies("Chief Warden")
+            if GetConnectionEnemies("Chief Warden") then
+                while true do
+                    wait()
+                    v9.Kill(v0, _G.WardenBoss)
+                    if _G.WardenBoss == false then
+                        goto L50
+                        continue
+                    end
+                    if not v0.Parent then goto L50 end
+                    if not (v0.Humanoid.Health <= 0) then continue end
+                    goto L50
+                end
+            else
+                _tp(CFrame.new(5206.92578, 0.997753382, 814.976746, 0.342041343, -0.00062915677, 0.939684749, 0.00191645394, 0.999998152, -2.80422337e-05, -0.939682961, 0.00181045406, 0.342041939))
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Pole_God_Enal_s
+v19 = "AddToggle"
+v19 = "Auto_Marine_Coat"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.MarinesCoat = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Marine Coat"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while wait(0.1) do
+        if not _G.MarinesCoat then continue end
+        local v1 = function()
+            local v0 = GetConnectionEnemies("Vice Admiral")
+            if v0 then
+                while true do
+                    wait()
+                    v9.Kill(v0, _G.MarinesCoat)
+                    if _G.MarinesCoat == false then
+                        goto L41
+                        continue
+                    end
+                    if not v0.Parent then goto L41 end
+                    if not (v0.Humanoid.Health <= 0) then continue end
+                    goto L41
+                end
+            else
+                _tp(CFrame.new(-5006.5454101563, 88.032081604004, 4353.162109375))
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Pole_God_Enal_s
+v19 = "AddToggle"
+v19 = "Auto_Swan_Coat"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.SwanCoat = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Swan Coat"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while true do
+        if not wait(0.1) then break end
+        if not _G.SwanCoat then continue end
+        local v1 = function()
+            local v0 = GetConnectionEnemies("Swan")
+            if v0 then
+                while true do
+                    wait()
+                    v9.Kill(v0, _G.SwanCoat)
+                    if _G.SwanCoat == false then
+                        goto L49
+                        continue
+                    end
+                    if not v0.Parent then goto L49 end
+                    if v0.Humanoid.Health > 0 then continue end
+                    goto L49
+                end
+            else
+                _tp(CFrame.new(5325.09619, 7.03906584, 719.570679, -0.309060812, 0, 0.951042235, 0, 1, 0, -0.951042235, 0, -0.309060812))
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
 v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Rengoku Sword"
-v17 = v17:AddLeftGroupbox(v19)
+v17 = v17(v17, v19)
 GRP_Quests_Rengoku_Sword = v17
 v17 = GRP_Quests_Rengoku_Sword
 v19 = "AddToggle"
@@ -10578,7 +13092,7 @@ v22 = "Auto Rengoku Sword"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10622,7 +13136,7 @@ v22 = "Auto Key Rengoku"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -10665,6 +13179,139 @@ end
 v17(v18)
 v17 = GRP_Quests_Rengoku_Sword
 v19 = "AddToggle"
+v19 = "Auto_Dragon_Trident"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.AutoTridentW2 = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Dragon Trident"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while true do
+        if not wait(0.1) then break end
+        local v1 = function()
+            if _G.AutoTridentW2 then
+                local v0 = GetConnectionEnemies("Tide Keeper")
+                if v0 then
+                    while true do
+                        task.wait()
+                        v9.Kill(v0, _G.AutoTridentW2)
+                        if _G.AutoTridentW2 == false then
+                            goto L46
+                            continue
+                        end
+                        if not v0.Parent then goto L46 end
+                        if v0.Humanoid.Health > 0 then continue end
+                        goto L46
+                    end
+                else
+                    _tp(CFrame.new(-3795.6423339844, 105.88877105713, -11421.307617188))
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Rengoku_Sword
+v19 = "AddToggle"
+v19 = "Auto_Long_Sword"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.LongsWord = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Long Sword"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while true do
+        if not wait(0.1) then break end
+        local v1 = function()
+            if _G.LongsWord then
+                local v0 = GetConnectionEnemies("Diamond")
+                if GetConnectionEnemies("Diamond") then
+                    while true do
+                        task.wait()
+                        v9.Kill(v0, _G.LongsWord)
+                        if _G.LongsWord == false then
+                            goto L43
+                            continue
+                        end
+                        if not v0.Parent then goto L43 end
+                        if v0.Humanoid.Health > 0 then continue end
+                        goto L43
+                    end
+                else
+                    _tp(CFrame.new(-1576.7166748047, 198.59265136719, 13.724286079407))
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Rengoku_Sword
+v19 = "AddToggle"
+v19 = "Auto_Black_Spikey"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.BlackSpikey = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Black Spikey"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while wait(0.1) do
+        if not _G.BlackSpikey then continue end
+        local v1 = function()
+            local v0 = GetConnectionEnemies("Jeremy")
+            if v0 then
+                while true do
+                    wait()
+                    v9.Kill(v0, _G.BlackSpikey)
+                    if _G.BlackSpikey == false then
+                        goto L40
+                        continue
+                    end
+                    if not v0.Parent then goto L40 end
+                    if v0.Humanoid.Health > 0 then continue end
+                    goto L40
+                end
+            else
+                _tp(CFrame.new(2006.9261474609, 448.95666503906, 853.98284912109))
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Rengoku_Sword
+v19 = "AddToggle"
 v19 = "Auto_Dark_Blade_V3"
 v20 = {
     [v21] = v22,
@@ -10678,7 +13325,7 @@ v22 = "Auto Dark Blade V3"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -10722,6 +13369,124 @@ v17(function()
 end)
 v17 = GRP_Quests_Rengoku_Sword
 v19 = "AddToggle"
+v19 = "Auto_Midnight_Blade"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.AutoEcBoss = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Midnight Blade"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while wait(Sec) do
+        local v1 = function()
+            if _G.AutoEcBoss then
+                local v0 = GetM("Ectoplasm")
+                if 99 <= v0 then
+                    replicated.Remotes.CommF_:InvokeServer("Ectoplasm", "Buy", 3)
+                else
+                    v0 = GetM("Ectoplasm")
+                    if v0 <= 99 then
+                        v0 = GetConnectionEnemies("Cursed Captain")
+                        if v0 then
+                            while true do
+                                wait()
+                                v9.Kill(v0, _G.AutoEcBoss)
+                                if not _G.AutoEcBoss or not v0.Parent then goto L81 end
+                                if v0.Humanoid.Health > 0 then continue end
+                                goto L81
+                                continue
+                                goto L81
+                            end
+                        else
+                            replicated.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(923.21252441406, 126.9760055542, 32852.83203125))
+                            wait(0.5)
+                            _tp(CFrame.new(916.928589, 181.092773, 33422))
+                        end
+                    end
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Rengoku_Sword
+v19 = "AddToggle"
+v19 = "Auto_Darkbeard"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.Auto_Def_DarkCoat = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Darkbeard"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while wait(0.1) do
+        if not _G.Auto_Def_DarkCoat then continue end
+        local v1 = function()
+            local v0 = GetBP("Fist of Darkness")
+            if v0 then
+                local v1 = workspace.Enemies:FindFirstChild("Darkbeard")
+            end
+            if not v0 then
+                _tp(CFrame.new(3677.08203125, 62.751937866211, -3144.8332519531))
+            else
+                if GetConnectionEnemies("Darkbeard") then
+                    local v1 = GetConnectionEnemies("Darkbeard")
+                    if not GetConnectionEnemies("Darkbeard") then goto L99 end
+                    while true do
+                        wait()
+                        v9.Kill(v1, _G.Auto_Def_DarkCoat)
+                        if _G.Auto_Def_DarkCoat == false then
+                            goto L99
+                            continue
+                        end
+                        if not v1.Parent then goto L99 end
+                        if not (v1.Humanoid.Helath <= 0) then continue end
+                        goto L99
+                    end
+                else
+                    if not GetBP("Fist of Darkness") then
+                        if not GetConnectionEnemies("Darkbeard") then
+                            while true do
+                                wait(0.1)
+                                _G.AutoFarmChest = true
+                                if not _G.Auto_Def_DarkCoat then break end
+                                if GetBP("Fist of Darkness") then break end
+                                if not GetConnectionEnemies("Darkbeard") then continue end
+                                break
+                                continue
+                                break
+                            end
+                            _G.AutoFarmChest = false
+                        end
+                    end
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Rengoku_Sword
+v19 = "AddToggle"
 v19 = "Auto_Unlocked_DonSwan"
 v20 = {
     [v21] = v22,
@@ -10735,7 +13500,7 @@ v22 = "Auto Unlocked DonSwan"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -10800,11 +13565,270 @@ v17(function()
         end)
     end
 end)
+v17 = GRP_Quests_Rengoku_Sword
+v19 = "AddToggle"
+v19 = "Auto_Swan_Glasses"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.Auto_SwanGG = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Swan Glasses"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while true do
+        if not wait(0.2) then break end
+        if not _G.Auto_SwanGG then continue end
+        local v1 = function()
+            local v0 = GetConnectionEnemies("Don Swan")
+            if v0 then
+                while true do
+                    wait()
+                    v9.Kill(v0, _G.Auto_SwanGG)
+                    if _G.Auto_SwanGG == false then
+                        goto L40
+                        continue
+                    end
+                    if not v0.Parent then goto L40 end
+                    if v0.Humanoid.Health > 0 then continue end
+                    goto L40
+                end
+            else
+                _tp(CFrame.new(2286.2004394531, 15.177839279175, 863.8388671875))
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = "Quests"
+v17 = v14[v17]
+v19 = "AddLeftGroupbox"
+v19 = "Cavender + Twin Hooks + Bigmom"
+v17 = v17(v17, v19)
+GRP_Quests_Cavender_Twin_Hooks_Bigmom = v17
+v17 = GRP_Quests_Cavender_Twin_Hooks_Bigmom
+v19 = "AddToggle"
+v19 = "Auto_Bigmom"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.AutoBigmom = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Bigmom"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while true do
+        if not wait(Sec) then break end
+        if not _G.AutoBigmom then continue end
+        local v1 = function()
+            local v0 = GetConnectionEnemies("Cake Queen")
+            if GetConnectionEnemies("Cake Queen") then
+                while true do
+                    task.wait()
+                    v9.Kill(v0, _G.AutoBigmom)
+                    if not _G.AutoBigmom or not v0.Parent then goto L40 end
+                    if v0.Humanoid.Health > 0 then continue end
+                    goto L40
+                    continue
+                    goto L40
+                end
+            else
+                _tp(CFrame.new(-709.3132934570312, 381.6005859375, -11011.396484375))
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Cavender_Twin_Hooks_Bigmom
+v19 = "AddToggle"
+v19 = "Auto_Canvendish_Sword"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.Auto_Cavender = a0
+        ender = v
+    end
+}
+v21 = "Text"
+v22 = "Auto Canvendish Sword"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while wait(Sec) do
+        local v1 = function()
+            if _G.Auto_Cavender then
+                local v0 = GetConnectionEnemies("Beautiful Pirate")
+                if GetConnectionEnemies("Beautiful Pirate") then
+                    while true do
+                        wait()
+                        v9.Kill(v0, _G.Auto_Cavender)
+                        if not _G.Auto_Cavender then goto L41 end
+                        if not (v0.Humanoid.Health <= 0) then continue end
+                        goto L41
+                        continue
+                        goto L41
+                    end
+                else
+                    _tp(CFrame.new(5283.609375, 22.56223487854, -110.78285217285))
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Cavender_Twin_Hooks_Bigmom
+v19 = "AddToggle"
+v19 = "Auto_Twin_Hooks"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.TwinHook = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Twin Hooks"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while wait(Sec) do
+        local v1 = function()
+            if _G.TwinHook then
+                local v0 = GetConnectionEnemies("Captain Elephant")
+                if v0 then
+                    while true do
+                        wait()
+                        v9.Kill(v0, _G.TwinHook)
+                        if not _G.TwinHook then goto L57 end
+                        if not (v0.Humanoid.Health <= 0) then continue end
+                        goto L57
+                        continue
+                        goto L57
+                    end
+                else
+                    replicated.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(-12471.169921875, 374.94024658203, -7551.677734375))
+                    wait(0.2)
+                    _tp(CFrame.new(-13376.7578125, 433.28689575195, -8071.392578125))
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Cavender_Twin_Hooks_Bigmom
+v19 = "AddToggle"
+v19 = "Auto_Serpent_Bow"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.AutoSerpentBow = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Serpent Bow"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    ::L1::
+    while wait(Sec) do
+        if not _G.AutoSerpentBow then continue end
+        local v0 = GetConnectionEnemies("Hydra Leader")
+        if GetConnectionEnemies("Hydra Leader") then
+            while true do
+                wait()
+                v9.Kill(v0, _G.AutoSerpentBow)
+                if not _G.AutoSerpentBow or not v0.Parent then goto L1 end
+                if v0.Humanoid.Health > 0 then continue end
+                goto L1
+                continue
+                goto L1
+            end
+            continue
+        end
+        _tp(CFrame.new(5821.89794921875, 1019.0950927734375, -73.71923065185547))
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Cavender_Twin_Hooks_Bigmom
+v19 = "AddToggle"
+v19 = "Auto_Lei_Accessory"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.AutoKilo = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Lei Accessory"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while wait(0.2) do
+        if not _G.AutoKilo then continue end
+        local v1 = function()
+            local v0 = GetConnectionEnemies("Kilo Admiral")
+            if v0 then
+                while true do
+                    task.wait()
+                    v9.Kill(v0, _G.AutoKilo)
+                    if not _G.AutoKilo or not v0.Parent then goto L42 end
+                    if not (v0.Humanoid.Health <= 0) then continue end
+                    goto L42
+                    continue
+                    goto L42
+                end
+            else
+                _tp(CFrame.new(2764.2233886719, 432.46154785156, -7144.4580078125))
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
 v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Buso/Aura Colours"
-v17 = v17:AddLeftGroupbox(v19)
+v17 = v17(v17, v19)
 GRP_Quests_Buso_Aura_Colours = v17
 v17 = GRP_Quests_Buso_Aura_Colours
 v19 = "AddToggle"
@@ -10821,7 +13845,7 @@ v22 = "Auto Teleport Barista Cousin"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -10849,7 +13873,7 @@ v19 = {
 v20 = "Text"
 v21 = "Buy Buso Colors"
 v20 = "Func"
-v17:AddButton(v19)
+v17(v17, v19)
 v17 = GRP_Quests_Buso_Aura_Colours
 v19 = "AddToggle"
 v19 = "Auto_Rainbow_Colors"
@@ -10865,7 +13889,7 @@ v22 = "Auto Rainbow Colors"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -11023,13 +14047,13 @@ v22 = "Accept Rainbow Quest Faster"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = "Quests"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Instinct / Observation"
-v17 = v17:AddLeftGroupbox(v19)
+v17 = v17(v17, v19)
 GRP_Quests_Instinct_Observation = v17
 v17 = GRP_Quests_Instinct_Observation
 v19 = "AddToggle"
@@ -11046,7 +14070,7 @@ v22 = "Auto Farm Observation"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v17(function()
@@ -11205,7 +14229,7 @@ v22 = "Auto Observation V2"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Q = v17
 v17 = spawn
 v18 = function()
@@ -11390,7 +14414,7 @@ v22 = "Auto Done Bartilo Quest"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 Bartilo = v17
 v17 = spawn
 v18 = function()
@@ -11511,7 +14535,7 @@ v22 = "Auto Done Citizen Quest"
 v21 = "Default"
 v22 = false
 v21 = "Callback"
-v17 = v17:AddToggle(v19, v20)
+v17 = v17(v17, v19, v20)
 CitizenQ = v17
 v17 = spawn
 v18 = function()
@@ -11610,11 +14634,655 @@ v18 = function()
     end
 end
 v17(v18)
+v17 = GRP_Quests_Instinct_Observation
+v19 = "AddToggle"
+v19 = "Auto_Training_Dummy"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.DummyMan = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Training Dummy"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Q = v17
+v17 = spawn
+v18 = function()
+    while true do
+        if not wait(Sec) then break end
+        if not _G.DummyMan then continue end
+        local v1 = function()
+            if plr.PlayerGui.Main.Quest.Visible == false then
+                local v0 = replicated:WaitForChild("Remotes")
+                v0 = v0:WaitForChild("CommF_")
+                local v3 = { "ArenaTrainer" }
+                v0:InvokeServer(unpack(v3))
+            else
+                local v0 = GetConnectionEnemies("Training Dummy")
+                if v0 then
+                    while true do
+                        wait()
+                        v9.Kill(v0, _G.DummyMan)
+                        if not _G.DummyMan or not v0.Parent then goto L62 end
+                        if v0.Humanoid.Health > 0 then continue end
+                        goto L62
+                        continue
+                        goto L62
+                    end
+                else
+                    _tp(CFrame.new(3688.005126953125, 12.746943473815918, 170.20953369140625))
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = "Quests"
+v17 = v14[v17]
+v19 = "AddLeftGroupbox"
+v19 = "Fighting Melee Styles"
+v17 = v17(v17, v19)
+GRP_Quests_Fighting_Melee_Styles = v17
+v17 = GRP_Quests_Fighting_Melee_Styles
+v19 = "AddToggle"
+v19 = "Auto_Superhuman"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.Auto_SuperHuman = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Superhuman"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+SuperHuman = v17
+v17 = spawn
+v17(function()
+    while wait(Sec) do
+        pcall(function()
+            if _G.Auto_SuperHuman then
+                if plr:FindFirstChild("WeaponAssetCache") then
+                    if not GetBP("Superhuman") then
+                        local v2 = GetBP("Black Leg")
+                        if v2 then
+                            if GetBP("Black Leg") then
+                                v2 = GetBP("Black Leg")
+                                if v2.Level.Value < 299 then
+                                    _G.Level = true
+                                    goto L71
+                                end
+                            end
+                            if not GetBP("Black Leg") then goto L71 end
+                            v2 = GetBP("Black Leg")
+                            if 300 > v2.Level.Value then goto L71 end
+                            _G.Level = false
+                        else
+                            if 150000 <= v0 then
+                                replicated.Remotes.CommF_:InvokeServer("BuyBlackLeg")
+                            end
+                        end
+                        v2 = GetBP("Electro")
+                        if v2 then
+                            if GetBP("Electro") then
+                                v2 = GetBP("Electro")
+                                if v2.Level.Value < 299 then
+                                    _G.Level = true
+                                    goto L115
+                                end
+                            end
+                            if not GetBP("Electro") then goto L115 end
+                            v2 = GetBP("Electro")
+                            if 300 > v2.Level.Value then goto L115 end
+                            _G.Level = false
+                        else
+                            if 500000 <= v0 then
+                                replicated.Remotes.CommF_:InvokeServer("BuyElectro")
+                            end
+                        end
+                        v2 = GetBP("Fishman Karate")
+                        if v2 then
+                            if GetBP("Fishman Karate") then
+                                v2 = GetBP("Fishman Karate")
+                                if v2.Level.Value < 299 then
+                                    _G.Level = true
+                                    goto L161
+                                end
+                            end
+                            if not GetBP("Fishman Karate") then goto L161 end
+                            v2 = GetBP("Fishman Karate")
+                            if 300 > v2.Level.Value then goto L161 end
+                            _G.Level = false
+                        else
+                            if 750000 <= v0 then
+                                replicated.Remotes.CommF_:InvokeServer("BuyFishmanKarate")
+                            end
+                        end
+                        v2 = GetBP("Dragon Claw")
+                        if v2 then
+                            if GetBP("Dragon Claw") then
+                                v2 = GetBP("Dragon Claw")
+                                if v2.Level.Value < 299 then
+                                    _G.Level = true
+                                    goto L207
+                                end
+                            end
+                            if not GetBP("Dragon Claw") then goto L207 end
+                            v2 = GetBP("Dragon Claw")
+                            if 300 > v2.Level.Value then goto L207 end
+                            _G.Level = false
+                        else
+                            if 1500 <= v1 then
+                                replicated.Remotes.CommF_:InvokeServer("BlackbeardReward", "DragonClaw", "2")
+                            end
+                        end
+                        replicated.Remotes.CommF_:InvokeServer("BuySuperhuman")
+                    end
+                end
+            end
+        end)
+    end
+end)
+v17 = GRP_Quests_Fighting_Melee_Styles
+v19 = "AddToggle"
+v19 = "Auto_DeathStep"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.AutoDeathStep = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto DeathStep"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+DeathStep = v17
+v17 = spawn
+v18 = function()
+    while true do
+        if not wait(Sec) then break end
+        if not _G.AutoDeathStep then continue end
+        local v1 = function()
+            if plr:FindFirstChild("WeaponAssetCache") then
+                if not GetBP("Death Step") then
+                    if not GetBP("Black Leg") then
+                        replicated.Remotes.CommF_:InvokeServer("BuyBlackLeg")
+                    end
+                    if GetBP("Black Leg") then
+                        local v0 = GetBP("Black Leg")
+                        if 400 > v0.Level.Value then goto L44 end
+                        replicated.Remotes.CommF_:InvokeServer("BuyDeathStep")
+                        _G.Level = false
+                    else
+                        if GetBP("Black Leg") then
+                            local v0 = GetBP("Black Leg")
+                            if v0.Level.Value < 399 then
+                                _G.Level = true
+                            end
+                        end
+                    end
+                    if not GetBP("Black Leg") then
+                        local v0 = GetBP("Black Leg")
+                        if 400 <= v0.Level.Value then goto L73 end
+                    else
+                        if workspace.Map.IceCastle.Hall.LibraryDoor.PhoeyuDoor.Transparency == 0 then
+                            if GetBP("Library Key") then
+                                while true do
+                                    wait()
+                                    _tp(CFrame.new(6371.2001953125, 296.63433837890625, -6841.18115234375))
+                                    if not _G.AutoDeathStep then break end
+                                    local v0 = Root.Position
+                                    local v1 = CFrame.new(6371.2001953125, 296.63433837890625, -6841.18115234375)
+                                    if v0 ~= v1.Position then continue end
+                                    break
+                                    continue
+                                    break
+                                end
+                                local v0 = Root.CFrame
+                                local v1 = CFrame.new(6371.2001953125, 296.63433837890625, -6841.18115234375)
+                                if v0 ~= v1 then goto L190 end
+                                replicated.Remotes.CommF_:InvokeServer("BuyDeathStep")
+                            else
+                                if not GetBP("Library Key") then
+                                    local v0 = GetConnectionEnemies("Awakened Ice Admiral")
+                                    if GetConnectionEnemies("Awakened Ice Admiral") then
+                                        while true do
+                                            wait()
+                                            v9.Kill(v0, _G.AutoDeathStep)
+                                            if not v0.Parent or v0.Humanoid.Health <= 0 or _G.AutoDeathStep == false or GetBP("Library Key") then goto L190 end
+                                            if not GetBP("Death Step") then continue end
+                                            goto L190
+                                            continue
+                                            goto L190
+                                        end
+                                    else
+                                        _tp(CFrame.new(5668.9780273438, 28.519989013672, -6483.3520507813))
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Fighting_Melee_Styles
+v19 = "AddToggle"
+v19 = "Auto_Sharkman_Karate"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.Auto_SharkMan_Karate = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Sharkman Karate"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+SharkManV2 = v17
+v17 = spawn
+v18 = function()
+    while wait(Sec) do
+        if not _G.Auto_SharkMan_Karate then continue end
+        local v1 = function()
+            if plr:FindFirstChild("WeaponAssetCache") then
+                if not GetBP("Sharkman Karate") then
+                    if not GetBP("Fishman Karate") then
+                        replicated.Remotes.CommF_:InvokeServer("BuyFishmanKarate")
+                    end
+                    if GetBP("Fishman Karate") then
+                        local v0 = GetBP("Fishman Karate")
+                        if 400 > v0.Level.Value then goto L45 end
+                        replicated.Remotes.CommF_:InvokeServer("BuySharkmanKarate")
+                        _G.Level = false
+                    else
+                        if GetBP("Fishman Karate") then
+                            local v0 = GetBP("Fishman Karate")
+                            if v0.Level.Value < 399 then
+                                _G.Level = true
+                            end
+                        end
+                    end
+                    if not GetBP("Fishman Karate") then
+                        local v0 = GetBP("Fishman Karate")
+                        if 400 <= v0.Level.Value then goto L73 end
+                    else
+                        if GetBP("Water Key") then
+                            local v0 = string.find
+                            local v1 = replicated.Remotes.CommF_:InvokeServer("BuySharkmanKarate")
+                            if not v0(v1, "keys") or not GetBP("Water Key") then goto L208 end
+                            while true do
+                                wait()
+                                _tp(CFrame.new(-2604.6958, 239.432526, -10315.1982, 0.0425701365, 0, -0.999093413, 0, 1, 0, 0.999093413, 0, 0.0425701365))
+                                if not _G.Auto_SharkMan_Karate then break end
+                                v0 = Root.Position
+                                v1 = CFrame.new(-2604.6958, 239.432526, -10315.1982, 0.0425701365, 0, -0.999093413, 0, 1, 0, 0.999093413, 0, 0.0425701365)
+                                if v0 ~= v1.Position then continue end
+                                break
+                                continue
+                                break
+                            end
+                            replicated.Remotes.CommF_:InvokeServer("BuySharkmanKarate")
+                        else
+                            if not GetBP("Water Key") then
+                                local v0 = GetConnectionEnemies("Tide Keeper")
+                                if GetConnectionEnemies("Tide Keeper") then
+                                    while true do
+                                        wait()
+                                        v9.Kill(v0, _G.Auto_SharkMan_Karate)
+                                        if not v0.Parent or v0.Humanoid.Health <= 0 or _G.Auto_SharkMan_Karate == false or GetBP("Water Key") then goto L208 end
+                                        if not GetBP("Sharkman Karate") then continue end
+                                        goto L208
+                                        continue
+                                        goto L208
+                                    end
+                                else
+                                    _tp(CFrame.new(-3053.9814453125, 237.18954467773, -10145.0390625))
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
+v17 = GRP_Quests_Fighting_Melee_Styles
+v19 = "AddToggle"
+v19 = "Auto_ElectricClaw"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.Auto_Electric_Claw = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto ElectricClaw"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+ElectricClaw = v17
+v17 = spawn
+v17(function()
+    while wait(Sec) do
+        if not _G.Auto_Electric_Claw then continue end
+        pcall(function()
+            if plr:FindFirstChild("WeaponAssetCache") then
+                if not GetBP("Electro") then
+                    replicated.Remotes.CommF_:InvokeServer("BuyElectro")
+                end
+                if GetBP("Electro") then
+                    local v0 = GetBP("Electro")
+                    if 400 > v0.Level.Value then goto L56 end
+                    v0 = replicated.Remotes.CommF_:InvokeServer("BuyElectricClaw", "Start")
+                    if v0 == nil then
+                        notween(CFrame.new(-12548, 337, -7481))
+                    end
+                    replicated.Remotes.CommF_:InvokeServer("BuyElectricClaw")
+                else
+                    if GetBP("Electro") then
+                        local v0 = GetBP("Electro")
+                        if v0.Level.Value < 400 then
+                            while true do
+                                _G.AutoFarm_Bone = true
+                                wait()
+                                if not _G.Auto_Electric_Claw then break end
+                                if not GetBP("Electric Claw") then continue end
+                                break
+                                continue
+                                break
+                            end
+                            _G.AutoFarm_Bone = false
+                        end
+                    end
+                end
+            end
+        end)
+    end
+end)
+v17 = GRP_Quests_Fighting_Melee_Styles
+v19 = "AddToggle"
+v19 = "Auto_DragonTalon"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.AutoDragonTalon = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto DragonTalon"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+DragonTalon = v17
+v17 = spawn
+v17(function()
+    while true do
+        if not wait(Sec) then break end
+        if not _G.AutoDragonTalon then continue end
+        pcall(function()
+            if plr:FindFirstChild("WeaponAssetCache") then
+                if not GetBP("Dragon Claw") then
+                    replicated.Remotes.CommF_:InvokeServer("BlackbeardReward", "DragonClaw", "2")
+                end
+                if GetBP("Dragon Claw") then
+                    local v0 = GetBP("Dragon Claw")
+                    if 400 > v0.Level.Value then goto L51 end
+                    replicated.Remotes.CommF_:InvokeServer("Bones", "Buy", 1, 1)
+                    replicated.Remotes.CommF_:InvokeServer("BuyDragonTalon")
+                else
+                    if GetBP("Dragon Claw") then
+                        local v0 = GetBP("Dragon Claw")
+                        if v0.Level.Value < 400 then
+                            while true do
+                                _G.AutoFarm_Bone = true
+                                wait()
+                                if not _G.AutoDragonTalon then break end
+                                if not GetBP("Dragon Talon") then continue end
+                                break
+                                continue
+                                break
+                            end
+                            _G.AutoFarm_Bone = false
+                        end
+                    end
+                end
+            end
+        end)
+    end
+end)
+v17 = GRP_Quests_Fighting_Melee_Styles
+v19 = "AddToggle"
+v19 = "Auto_Godhuman"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.Auto_God_Human = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto Godhuman"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+Godhuman = v17
+v17 = spawn
+v17(function()
+    while wait() do
+        pcall(function()
+            if _G.Auto_God_Human then
+                local v0 = replicated.Remotes.CommF_:InvokeServer("BuyGodhuman", true)
+                if v0 ~= "Bring me 20 Fish Tails, 20 Magma Ore, 10 Dragon Scales and 10 Mystic Droplets." then
+                    v0 = replicated.Remotes.CommF_:InvokeServer("BuyGodhuman", true)
+                    if v0 == 3 then
+                        return nil
+                    end
+                    replicated.Remotes.CommF_:InvokeServer("BuyGodhuman")
+                else
+                    v0 = GetM("Dragon Scale")
+                    if v0 ~= false then
+                        v0 = GetM("Dragon Scale")
+                        if v0 < 10 then goto L123 end
+                        v0 = GetM("Fish Tail")
+                        if v0 ~= false then
+                            v0 = GetM("Fish Tail")
+                            if v0 >= 20 then
+                                v0 = GetM("Mystic Droplet")
+                                if v0 ~= false then
+                                    v0 = GetM("Mystic Droplet")
+                                    if v0 >= 10 then
+                                        v0 = GetM("Magma Ore")
+                                        if v0 ~= false then
+                                            v0 = GetM("Magma Ore")
+                                            if v0 >= 20 then goto L138 end
+                                        end
+                                        if World2 then
+                                            Lv = 1175
+                                            _G.Level = true
+                                            goto L138
+                                        end
+                                        replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
+                                        goto L138
+                                    end
+                                end
+                                if World2 then
+                                    Lv = 1425
+                                    _G.Level = true
+                                    goto L138
+                                end
+                                replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
+                                goto L138
+                            end
+                        end
+                        if World3 then
+                            Lv = 1775
+                            _G.Level = true
+                            goto L138
+                        end
+                        replicated.Remotes.CommF_:InvokeServer("TravelZou")
+                    else
+                        if World3 then
+                            Lv = 1575
+                            _G.Level = true
+                        else
+                            replicated.Remotes.CommF_:InvokeServer("TravelZou")
+                        end
+                    end
+                end
+            end
+        end)
+    end
+end)
+v17 = GRP_Quests_Fighting_Melee_Styles
+v19 = "AddToggle"
+v19 = "Auto_SanguineArt"
+v20 = {
+    [v21] = v22,
+    [v21] = v22,
+    [v21] = function(a0)
+        _G.Snaguine = a0
+    end
+}
+v21 = "Text"
+v22 = "Auto SanguineArt"
+v21 = "Default"
+v22 = false
+v21 = "Callback"
+v17 = v17(v17, v19, v20)
+SanguineArt = v17
+v17 = spawn
+v18 = function()
+    while true do
+        if not wait(Sec) then break end
+        if not _G.Snaguine then continue end
+        local v1 = function()
+            if not GetBP("Sanguine Art") then
+                replicated.Remotes.CommF_:InvokeServer("Sanguine Art")
+            end
+            if GetBP("Sanguine Art") then
+                replicated.Remotes.CommF_:InvokeServer("BuySanguineArt")
+            else
+                local v0 = GetM("Leviathan Heart")
+                if 1 <= v0 then
+                    print("Completed!!")
+                else
+                    if World3 then
+                        _G.DangerSc = "Lv Infinite"
+                        _G.SailBoats = true
+                    else
+                        _G.SailBoats = false
+                    end
+                end
+                v0 = GetM("Vampire Fang")
+                if v0 <= 19 then
+                    if World2 then
+                        v0 = GetConnectionEnemies("Vampire")
+                        if GetConnectionEnemies("Vampire") then
+                            while true do
+                                task.wait()
+                                v9.Kill(v0, _G.Snaguine)
+                                if not _G.Snaguine or v0.Humanoid.Health <= 0 then goto L99 end
+                                if v0.Parent then continue end
+                                goto L99
+                                continue
+                                goto L99
+                            end
+                            goto L99
+                        end
+                        _tp(CFrame.new(-6041.29248046875, 6.402710914611816, -1304.63330078125))
+                    else
+                        replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
+                    end
+                end
+                v0 = GetM("Vampire Fang")
+                if 20 <= v0 then
+                    v0 = GetM("Demonic Wisp")
+                    if v0 <= 19 then
+                        if World3 then
+                            v0 = GetConnectionEnemies("Demonic Soul")
+                            if GetConnectionEnemies("Demonic Soul") then
+                                while true do
+                                    task.wait()
+                                    v9.Kill(v0, _G.Snaguine)
+                                    if not _G.Snaguine or v0.Humanoid.Health <= 0 then goto L160 end
+                                    if v0.Parent then continue end
+                                    goto L160
+                                    continue
+                                    goto L160
+                                end
+                                goto L160
+                            end
+                            _tp(CFrame.new(-9495.6806640625, 453.58624267578125, 5977.3486328125))
+                        else
+                            replicated.Remotes.CommF_:InvokeServer("TravelZou")
+                        end
+                    end
+                end
+                v0 = GetM("Vampire Fang")
+                if 20 <= v0 then
+                    v0 = GetM("Demonic Wisp")
+                    if 20 <= v0 then
+                        v0 = GetM("Dark Fragment")
+                        if v0 <= 1 then
+                            if World2 then
+                                if GetConnectionEnemies("Darkbeard") then
+                                    while true do
+                                        task.wait()
+                                        v9.Kill(black, _G.Snaguine)
+                                        if _G.Snaguine then
+                                            goto L228
+                                            continue
+                                        end
+                                        if black.Humanoid.Health <= 0 then goto L228 end
+                                        if black.Parent then continue end
+                                        goto L228
+                                    end
+                                    goto L228
+                                end
+                                _tp(CFrame.new(3798.4575195313, 13.826690673828, -3399.806640625))
+                            else
+                                replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v17(v18)
 v17 = "Esp"
 v17 = v14[v17]
 v19 = "AddLeftGroupbox"
 v19 = "Esp"
-v17 = v17:AddLeftGroupbox(v19)
+v17 = v17(v17, v19)
 GRP_Esp_Esp = v17
 v17 = function(a0)
     if a0 ~= nil then
@@ -12284,7 +15952,7 @@ v26 = "Esp Berry"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Player"
@@ -12326,7 +15994,7 @@ v26 = "Esp Player"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Chest"
@@ -12361,7 +16029,7 @@ v26 = "Esp Chest"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Fruit"
@@ -12400,7 +16068,7 @@ v26 = "Esp Fruit"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Island"
@@ -12438,7 +16106,7 @@ v26 = "Esp Island"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Flower"
@@ -12477,7 +16145,7 @@ v26 = "Esp Flower"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Legendary_Sword"
@@ -12507,7 +16175,7 @@ v26 = "Esp Legendary Sword"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Haki_Color"
@@ -12536,7 +16204,7 @@ v26 = "Esp Haki Color"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Gear"
@@ -12573,7 +16241,7 @@ v26 = "Esp Gear"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_SeaEvent_Island"
@@ -12608,7 +16276,7 @@ v26 = "Esp SeaEvent Island"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = GRP_Esp_Esp
 v23 = "AddToggle"
 v23 = "Esp_Advanced_Dealer"
@@ -12637,13 +16305,90 @@ v26 = "Esp Advanced Dealer"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = "Raids"
 v21 = v14[v21]
 v23 = "AddLeftGroupbox"
 v23 = "Fruits Options"
-v21 = v21:AddLeftGroupbox(v23)
+v21 = v21(v21, v23)
 GRP_Raids_Fruits_Options = v21
+v21 = function(a0)
+    local v1 = tostring(a0)
+    v3, v4 = v1:gsub("^(-?%d+)(%d%d%d)", "%1,%2")
+    v1 = v3
+    if v4 ~= 0 then goto L5 end
+    return v1
+end
+v22 = function()
+    local v2 = function()
+        local v0 = game:GetService("ReplicatedStorage")
+        return v0.Remotes.CommF_:InvokeServer("GetFruits", true)
+        return v0
+    end
+    local v0 = "Advance Fruit Stock\n"
+    v1, v2 = pcall(v2)
+    if v1 then
+        if not v2 then goto L34 end
+        local v3 = false
+        for v7, v8 in pairs(v2) do
+            if v8.OnSale then
+                local v9 = v0
+                local v10 = v8.Name
+                local v11 = " - $"
+                local v12 = v21(v8.Price)
+            end
+        end
+        goto L14
+        if v3 then goto L37 end
+    else
+    end
+    local v5 = function()
+        local v0 = game:GetService("ReplicatedStorage")
+        return v0.Remotes.CommF_:InvokeServer("GetFruits")
+        return v0
+    end
+    local v3 = v0 .. "\nNormal Fruit Stock\n"
+    v4, v5 = pcall(v5)
+    if v4 then
+        if not v5 then goto L73 end
+        local v6 = false
+        for v10, v11 in pairs(v5) do
+            if v11.OnSale then
+                local v12 = v3
+                local v13 = v11.Name
+                local v14 = " - $"
+                local v15 = v21(v11.Price)
+            end
+        end
+        goto L52
+        if v6 then goto L76 end
+    else
+    end
+    ::L76::
+    return v3
+end
+v23 = GRP_Raids_Fruits_Options
+v25 = "AddLabel"
+v25 = "Loading..."
+v23 = v23(v23, v25)
+v24 = task
+v25 = "spawn"
+v24 = v24[v25]
+v25 = function()
+    while true do
+        if not task.wait(60) then break end
+        local v1 = function()
+            v23:SetText(v22())
+        end
+        pcall(v1)
+    end
+end
+v24(v25)
+v24 = pcall
+v25 = function()
+    v23:SetText(v22())
+end
+v24(v25)
 v21 = GRP_Raids_Fruits_Options
 v23 = "AddToggle"
 v23 = "Auto_Random_Fruit"
@@ -12659,7 +16404,7 @@ v26 = "Auto Random Fruit"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21:AddToggle(v23, v24)
+v21 = v21(v21, v23, v24)
 RandomFF = v21
 v21 = spawn
 v22 = function()
@@ -12688,7 +16433,7 @@ v26 = "Auto Drop Fruit"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21:AddToggle(v23, v24)
+v21 = v21(v21, v23, v24)
 DropF = v21
 v21 = spawn
 v21(function()
@@ -12715,7 +16460,7 @@ v26 = "Auto Store Fruit"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21:AddToggle(v23, v24)
+v21 = v21(v21, v23, v24)
 StoredF = v21
 v21 = spawn
 v21(function()
@@ -12741,7 +16486,7 @@ v26 = "Auto Tween to Fruit"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21:AddToggle(v23, v24)
+v21 = v21(v21, v23, v24)
 TwF = v21
 v21 = spawn
 v21(function()
@@ -12772,7 +16517,7 @@ v26 = "Auto Collect Fruit"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21:AddToggle(v23, v24)
+v21 = v21(v21, v23, v24)
 BringF = v21
 v21 = spawn
 v21(function()
@@ -12853,7 +16598,7 @@ local v38 = "Eagle-Eagle"
 v25 = "Default"
 v26 = 1
 v25 = "Callback"
-v21:AddDropdown(v23, v24)
+v21(v21, v23, v24)
 v21 = GRP_Raids_Fruits_Options
 v23 = "AddToggle"
 v23 = "Auto_Buy_Fruit_Shop"
@@ -12869,7 +16614,7 @@ v26 = "Auto Buy Fruit Shop"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = spawn
 v21(function()
     pcall(function()
@@ -12891,7 +16636,7 @@ v21 = "Raids"
 v21 = v14[v21]
 v23 = "AddLeftGroupbox"
 v23 = "Dungeon Event / Raiding"
-v21 = v21:AddLeftGroupbox(v23)
+v21 = v21(v21, v23)
 GRP_Raids_Dungeon_Event_Raiding = v21
 v21 = GRP_Raids_Dungeon_Event_Raiding
 v23 = "AddDropdown"
@@ -12921,7 +16666,7 @@ v38 = "Dough"
 v25 = "Default"
 v26 = 1
 v25 = "Callback"
-v21 = v21:AddDropdown(v23, v24)
+v21 = v21(v21, v23, v24)
 Q = v21
 v21 = GRP_Raids_Dungeon_Event_Raiding
 v23 = "AddToggle"
@@ -12938,7 +16683,7 @@ v26 = "Auto Select Dungeon Chip"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21:AddToggle(v23, v24)
+v21 = v21(v21, v23, v24)
 Q = v21
 v21 = GRP_Raids_Dungeon_Event_Raiding
 v23 = "AddToggle"
@@ -12955,7 +16700,7 @@ v26 = "Get Fruit In Inventory Below 1M"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = spawn
 v21(function()
     while true do
@@ -13003,7 +16748,7 @@ v23 = {
 v24 = "Text"
 v25 = "Buy Dungeon Chips [Beli]"
 v24 = "Func"
-v21:AddButton(v23)
+v21(v21, v23)
 v21 = GRP_Raids_Dungeon_Event_Raiding
 v23 = "AddButton"
 v23 = {
@@ -13015,7 +16760,7 @@ v23 = {
 v24 = "Text"
 v25 = "Buy Dungeon Chips [Devil Fruit]"
 v24 = "Func"
-v21:AddButton(v23)
+v21(v21, v23)
 v21 = GRP_Raids_Dungeon_Event_Raiding
 v23 = "AddToggle"
 v23 = "Auto_Buy_Chip_[Beli]"
@@ -13031,7 +16776,7 @@ v26 = "Auto Buy Chip [Beli]"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21:AddToggle(v23, v24)
+v21 = v21(v21, v23, v24)
 AutoChipBeli = v21
 v21 = task
 v22 = "spawn"
@@ -13063,7 +16808,7 @@ v26 = "Auto Buy Chip [Devil Fruit]"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21:AddToggle(v23, v24)
+v21 = v21(v21, v23, v24)
 AutoChipFruit = v21
 v21 = task
 v22 = "spawn"
@@ -13106,7 +16851,7 @@ v26 = "Auto Start Raid"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21:AddToggle(v23, v24)
+v21 = v21(v21, v23, v24)
 StartR = v21
 v21 = task
 v22 = "spawn"
@@ -13150,7 +16895,7 @@ v26 = "Auto Raid + Next Island"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21 = v21:AddToggle(v23, v24)
+v21 = v21(v21, v23, v24)
 Raiding = v21
 v21 = spawn
 v22 = function()
@@ -13236,7 +16981,7 @@ v26 = "Auto Awakening"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = spawn
 v22 = function()
     while wait(Sec) do
@@ -13281,12 +17026,12 @@ v26 = "Auto Teleport To Lab"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = "Raids"
 v21 = v14[v21]
 v23 = "AddLeftGroupbox"
 v23 = "Items Law/Order Sword"
-v21 = v21:AddLeftGroupbox(v23)
+v21 = v21(v21, v23)
 GRP_Raids_Items_Law_Order_Sword = v21
 v21 = GRP_Raids_Items_Law_Order_Sword
 v23 = "AddButton"
@@ -13299,7 +17044,7 @@ v23 = {
 v24 = "Text"
 v25 = "Buy Microchip Law"
 v24 = "Func"
-v21:AddButton(v23)
+v21(v21, v23)
 v21 = GRP_Raids_Items_Law_Order_Sword
 v23 = "AddButton"
 v23 = {
@@ -13311,7 +17056,7 @@ v23 = {
 v24 = "Text"
 v25 = "Start Law Raids"
 v24 = "Func"
-v21:AddButton(v23)
+v21(v21, v23)
 v21 = GRP_Raids_Items_Law_Order_Sword
 v23 = "AddToggle"
 v23 = "Auto_Buy_Microchip_Law"
@@ -13327,7 +17072,7 @@ v26 = "Auto Buy Microchip Law"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = spawn
 v21(function()
     while true do
@@ -13355,7 +17100,7 @@ v26 = "Auto Start Law Raids"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = spawn
 v21(function()
     while true do
@@ -13382,7 +17127,7 @@ v26 = "Auto Kill Law"
 v25 = "Default"
 v26 = false
 v25 = "Callback"
-v21:AddToggle(v23, v24)
+v21(v21, v23, v24)
 v21 = spawn
 v22 = function()
     while true do
@@ -13410,19 +17155,309 @@ v22 = function()
     end
 end
 v21(v22)
+v21 = "Raids"
+v21 = v14[v21]
+v23 = "AddLeftGroupbox"
+v23 = "Raids Dungeons"
+v21 = v21(v21, v23)
+GRP_Raids_Raids_Dungeons = v21
 v21 = game
 v21 = v21.Players
 v21 = v21.LocalPlayer
+v22 = function()
+    if not v21.Character then v1 = v21.Character; goto L8 end
+    ::L8::
+    return v0:FindFirstChild("HumanoidRootPart")
+end
+v23 = GRP_Raids_Raids_Dungeons
+v25 = "AddToggle"
+v25 = "Auto_Farm_Dungeon"
+v26 = {
+    [v27] = v28,
+    [v27] = v28,
+    [v27] = function(a0)
+        _G.AutoFarmDungeon = a0
+    end
+}
+v27 = "Text"
+v28 = "Auto Farm Dungeon"
+v27 = "Default"
+v28 = false
+v27 = "Callback"
+v23(v23, v25, v26)
+v23 = spawn
+v24 = function()
+    while true do
+        if not task.wait(0.15) then break end
+        if not _G.AutoFarmDungeon then continue end
+        local v1 = function()
+            if not game.Players.LocalPlayer.Character then v1 = game.Players.LocalPlayer.Character; goto L10 end
+            local v1 = v0:FindFirstChild("HumanoidRootPart")
+            ::L10::
+            if not v0 then v2 = v0; goto L15 end
+            local v2 = v0:FindFirstChildOfClass("Humanoid")
+            ::L15::
+            if v1 then
+                if not v2 then goto L23 end
+                if v2.Health > 0 then goto L24 end
+            else
+            ::L23::
+                return
+            end
+            for v6, v7 in pairs(workspace.Enemies:GetChildren()) do
+                if not _G.AutoFarmDungeon then goto L83 end
+                local v8 = v7:FindFirstChild("Humanoid")
+                local v9 = v7:FindFirstChild("HumanoidRootPart")
+                if v8 then
+                    if v9 then
+                        if 0 < v8.Health then
+                            if (v9.Position - v1.Position).Magnitude <= 5000 then
+                                while true do
+                                    task.wait()
+                                    v9.Kill(v7, true)
+                                    if not _G.AutoFarmDungeon then break end
+                                    if not v7.Parent then break end
+                                    if v8.Health > 0 then continue end
+                                    break
+                                    continue
+                                    break
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+            goto L31
+        end
+        pcall(v1)
+    end
+end
+v23(v24)
+v23 = GRP_Raids_Raids_Dungeons
+v25 = "AddToggle"
+v25 = "TP_Exit_(1)"
+v26 = {
+    [v27] = v28,
+    [v27] = v28,
+    [v27] = function(a0)
+        _G.TPFloor1 = a0
+    end
+}
+v27 = "Text"
+v28 = "TP Exit (1)"
+v27 = "Default"
+v28 = false
+v27 = "Callback"
+v23(v23, v25, v26)
+v23 = false
+v24 = function()
+    if not v22() then
+        return
+    end
+    for v4, v5 in pairs(workspace.Map.Dungeon:GetChildren()) do
+        local v6 = v5:FindFirstChild("ExitTeleporter")
+        if v5:FindFirstChild("ExitTeleporter") then
+            if v6:FindFirstChild("Root") then
+                if (v0.Position - v6.Root.Position).Magnitude < 200 then
+                    return v6.Root
+                end
+            end
+        end
+    end
+    goto L15
+end
+v25 = task
+v26 = "spawn"
+v25 = v25[v26]
+v26 = function()
+    while true do
+        if not task.wait(0.3) then break end
+        if _G.TPFloor1 then
+            if v23 then continue end
+            local v0 = v24()
+            if not v0 then continue end
+            local v1 = v0.CFrame
+            local v2 = CFrame.new(0, 3, 0)
+            v22().CFrame = v1 * v2
+            v23 = true
+            continue
+        end
+        v23 = false
+    end
+end
+v25(v26)
+v25 = GRP_Raids_Raids_Dungeons
+v27 = "AddToggle"
+v27 = "TP_Exit_(2)"
+v28 = {
+    [v29] = v30,
+    [v29] = v30,
+    [v29] = function(a0)
+        _G.TPFloor2 = a0
+    end
+}
+v29 = "Text"
+v30 = "TP Exit (2)"
+v29 = "Default"
+v30 = false
+v29 = "Callback"
+v25(v25, v27, v28)
+v25 = false
+v26 = task
+v27 = "spawn"
+v26 = v26[v27]
+v27 = function()
+    ::L1::
+    while true do
+        if not task.wait(0.3) then break end
+        if _G.TPFloor2 then
+            if v25 then continue end
+            if not v22() then continue end
+            for v4, v5 in pairs(workspace.Map.Dungeon:GetChildren()) do
+                local v6 = v5:FindFirstChild("EntranceTeleporter")
+                local v7 = v5:FindFirstChild("ExitTeleporter")
+                if v6 then
+                    if v7 then
+                        if v6:FindFirstChild("Root") then
+                            if v7:FindFirstChild("Root") then
+                                if (v0.Position - v6.Root.Position).Magnitude < 100 then
+                                    local v8 = v7.Root.CFrame
+                                    local v9 = CFrame.new(0, 3, 0)
+                                    v0.CFrame = v8 * v9
+                                    v25 = true
+                                    goto L1
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+            goto L28
+            continue
+        end
+        v25 = false
+    end
+end
+v26(v27)
+v26 = GRP_Raids_Raids_Dungeons
+v28 = "AddToggle"
+v28 = "TP_Exit_(3)"
+v29 = {
+    [v30] = v31,
+    [v30] = v31,
+    [v30] = function(a0)
+        _G.TPFloor3 = a0
+    end
+}
+v30 = "Text"
+v31 = "TP Exit (3)"
+v30 = "Default"
+v31 = false
+v30 = "Callback"
+v26(v26, v28, v29)
+v26 = false
+v27 = function()
+    for v4, v5 in pairs(workspace.Map.Dungeon:GetChildren()) do
+        local v6 = tonumber(v5.Name)
+        if v6 then
+            if v0 then
+                local v7 = tonumber(v0.Name)
+                if v7 < v6 then goto L24 end
+            else
+            end
+        end
+    end
+    goto L9
+    return v0
+end
+v28 = task
+v29 = "spawn"
+v28 = v28[v29]
+v29 = function()
+    while task.wait(0.3) do
+        if _G.TPFloor3 then
+            if v26 then continue end
+            local v0 = v27()
+            if not v0 then continue end
+            if not v0:FindFirstChild("ExitTeleporter") then continue end
+            if not v0.ExitTeleporter:FindFirstChild("Root") then continue end
+            local v1 = v22()
+            local v2 = v0.ExitTeleporter.Root.CFrame
+            local v3 = CFrame.new(0, 3, 0)
+            v1.CFrame = v2 * v3
+            v26 = true
+            continue
+        end
+        v26 = false
+    end
+end
+v28(v29)
+v28 = GRP_Raids_Raids_Dungeons
+v30 = "AddToggle"
+v30 = "TP_Exit_(4)"
+v31 = {
+    [v32] = v33,
+    [v32] = v33,
+    [v32] = function(a0)
+        _G.TPFloor4 = a0
+    end
+}
+v32 = "Text"
+v33 = "TP Exit (4)"
+v32 = "Default"
+v33 = false
+v32 = "Callback"
+v28(v28, v30, v31)
+v28 = false
+v29 = function()
+    if not v22() then
+        return
+    end
+    local v1 = nil
+    local v2 = math.huge
+    for v6, v7 in pairs(workspace.Map.Dungeon:GetChildren()) do
+        local v8 = v7:FindFirstChild("ExitTeleporter")
+        if v7:FindFirstChild("ExitTeleporter") then
+            if v8:FindFirstChild("Root") then
+                local v9 = (v0.Position - v8.Root.Position).Magnitude
+                if (v0.Position - v8.Root.Position).Magnitude < v2 then
+                end
+            end
+        end
+    end
+    goto L18
+    return v1
+end
+v30 = task
+v31 = "spawn"
+v30 = v30[v31]
+v31 = function()
+    while task.wait(0.3) do
+        if _G.TPFloor4 then
+            if v28 then continue end
+            local v0 = v29()
+            if not v0 then continue end
+            local v1 = v22()
+            local v2 = v0.CFrame
+            local v3 = CFrame.new(0, 3, 0)
+            v1.CFrame = v2 * v3
+            v28 = true
+            continue
+        end
+        v28 = false
+    end
+end
+v30(v31)
 v22 = "Combat"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Combat / AimBot"
-v22 = v22:AddLeftGroupbox(v24)
+v22 = v22(v22, v24)
 GRP_Combat_Combat_AimBot = v22
 v22 = GRP_Combat_Combat_AimBot
 v24 = "AddLabel"
 v24 = ""
-v22 = v22:AddLabel(v24)
+v22 = v22(v22, v24)
 v23 = spawn
 v24 = function()
     while true do
@@ -13444,7 +17479,7 @@ v23(v24)
 v22 = GRP_Combat_Combat_AimBot
 v24 = "AddLabel"
 v24 = ""
-v22 = v22:AddLabel(v24)
+v22 = v22(v22, v24)
 v23 = function()
     if _G.AimCam then
         return "Aimbot Camera"
@@ -13522,7 +17557,7 @@ v28 = "Values"
 v28 = "Default"
 v29 = 1
 v28 = "Callback"
-v24:AddDropdown(v26, v27)
+v24(v24, v26, v27)
 v22 = GRP_Combat_Combat_AimBot
 v24 = "AddToggle"
 v24 = "Teleport_To_Select_Players"
@@ -13549,7 +17584,7 @@ v27 = "Teleport To Select Players"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22:AddToggle(v24, v25)
+v22(v22, v24, v25)
 v22 = GRP_Combat_Combat_AimBot
 v24 = "AddToggle"
 v24 = "Spectate_Select_Players"
@@ -13577,7 +17612,7 @@ v27 = function(a0)
     end
     spawn(v2)
 end
-v22:AddToggle(v24, v25)
+v22(v22, v24, v25)
 v22 = GRP_Combat_Combat_AimBot
 v24 = "AddDropdown"
 v24 = "Select_Aim_Method"
@@ -13598,7 +17633,7 @@ v29 = "Nearest Aim"
 v26 = "Default"
 v27 = 1
 v26 = "Callback"
-v22:AddDropdown(v24, v25)
+v22(v22, v24, v25)
 v22 = GRP_Combat_Combat_AimBot
 v24 = "AddToggle"
 v24 = "Aimbot_Method_Skills"
@@ -13614,7 +17649,7 @@ v27 = "Aimbot Method Skills"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22:AddToggle(v24, v25)
+v22(v22, v24, v25)
 v22 = spawn
 v23 = function()
     while wait() do
@@ -13687,7 +17722,7 @@ v27 = "Aimbot Camera Closet Players"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22:AddToggle(v24, v25)
+v22(v22, v24, v25)
 v22 = task
 v23 = "spawn"
 v22 = v22[v23]
@@ -13739,7 +17774,7 @@ v22 = "Combat"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Quests Players"
-v22 = v22:AddLeftGroupbox(v24)
+v22 = v22(v22, v24)
 GRP_Combat_Quests_Players = v22
 v22 = GRP_Combat_Quests_Players
 v24 = "AddButton"
@@ -13752,7 +17787,7 @@ v24 = {
 v25 = "Text"
 v26 = "Get player quests"
 v25 = "Func"
-v22:AddButton(v24)
+v22(v22, v24)
 v22 = GRP_Combat_Quests_Players
 v24 = "AddToggle"
 v24 = "Auto_Get_PlayerQuest"
@@ -13768,7 +17803,7 @@ v27 = "Auto Get PlayerQuest"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22:AddToggle(v24, v25)
+v22(v22, v24, v25)
 v22 = spawn
 v22(function()
     while true do
@@ -13803,7 +17838,7 @@ v27 = "Auto Kill Player Quest"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22:AddToggle(v24, v25)
+v22(v22, v24, v25)
 v22 = spawn
 v22(function()
     while true do
@@ -13862,7 +17897,7 @@ v27 = "Auto Enable PvP"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22:AddToggle(v24, v25)
+v22(v22, v24, v25)
 v22 = spawn
 v22(function()
     while true do
@@ -13893,7 +17928,7 @@ v27 = "Auto Safe Mode"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22:AddToggle(v24, v25)
+v22(v22, v24, v25)
 v22 = spawn
 v22(function()
     while true do
@@ -13931,8 +17966,330 @@ v22 = "Combat"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "LocalPlayer Settings"
-v22 = v22:AddLeftGroupbox(v24)
+v22 = v22(v22, v24)
 GRP_Combat_LocalPlayer_Settings = v22
+v22 = game
+v24 = "Players"
+v22 = v22:GetService(v24)
+v23 = game
+v25 = "UserInputService"
+v23:GetService(v25)
+v23 = game
+v25 = "RunService"
+v23 = v23:GetService(v25)
+v24 = v22.LocalPlayer
+v25 = false
+v26 = 50
+v27 = nil
+v28 = { [v29] = v30, [v29] = v30, [v29] = v30, [v29] = v30 }
+v29 = "f"
+v30 = 0
+v29 = "b"
+v30 = 0
+v29 = "l"
+v30 = 0
+v29 = "r"
+v30 = 0
+v29 = nil
+v30 = nil
+v31 = function()
+    local v0 = function()
+        if not v24.Character then
+            return
+        end
+        local v1 = v0:FindFirstChildOfClass("Humanoid")
+        if not v1 then
+            return
+        end
+        local v2 = v1.MoveDirection
+        v28.f = 0
+        v28.b = 0
+        v28.l = 0
+        v28.r = 0
+        if v2.Z < -0.1 then
+            v28.f = 1
+        else
+            if 0.1 < v2.Z then
+                v28.b = 1
+            end
+        end
+        if v2.X < -0.1 then
+            v28.l = 1
+        else
+            if 0.1 < v2.X then
+                v28.r = 1
+            end
+        end
+    end
+    local v1 = nil
+    local v4 = function()
+        if v25 then
+            v0()
+        else
+            if v1 then
+                v1:Disconnect()
+            end
+        end
+    end
+    local v2 = v23.Heartbeat:Connect(v4)
+    v1 = v2
+end
+v32 = function(a0)
+    v25 = a0
+    if v25 then
+        if not v24.Character then
+            return
+        end
+        local v1 = v24.Character:FindFirstChildOfClass("Humanoid")
+        if v24.Character:FindFirstChild("Torso") then
+        else
+        end
+        if v1 then
+            if v2 then goto L37 end
+        else
+            return
+        end
+        for v6, v7 in ipairs(v24.Character:GetDescendants()) do
+            if v7:IsA("BasePart") then
+                v7.CanCollide = false
+                v7.Massless = true
+            end
+        end
+        goto L44
+        local v5 = function(a0)
+            if v25 then
+                if a0:IsA("BasePart") then
+                    a0.CanCollide = false
+                    a0.Massless = true
+                end
+            end
+        end
+        v24.Character.DescendantAdded:Connect(v5)
+        v29 = Instance.new("BodyGyro", v2)
+        v29.P = 90000
+        v29.maxTorque = Vector3.new(9000000000, 9000000000, 9000000000)
+        v29.cframe = v2.CFrame
+        v30 = Instance.new("BodyVelocity", v2)
+        v30.velocity = Vector3.new(0, 0, 0)
+        v30.maxForce = Vector3.new(9000000000, 9000000000, 9000000000)
+        v1.PlatformStand = true
+        v31()
+        v5 = function()
+            if v25 then
+                if v24.Character then goto L10 end
+            else
+                return
+            end
+            for v3, v4 in ipairs(v24.Character:GetDescendants()) do
+                if v4:IsA("BasePart") then
+                    if v4.CanCollide then
+                        v4.CanCollide = false
+                    end
+                end
+            end
+            goto L17
+            if v28.l + v28.r == 0 then
+                if v28.f + v28.b ~= 0 then goto L52 end
+                v30.velocity = Vector3.new(0, 0, 0)
+            else
+                local v0 = v30
+                local v1 = workspace.CurrentCamera.CoordinateFrame.lookVector * (v28.f + v28.b)
+                local v2 = workspace.CurrentCamera.CoordinateFrame
+                local v3 = CFrame.new(v28.l + v28.r, (v28.f + v28.b) * 0.2, 0)
+                v0.velocity = (v1 + v2 * v3.p - workspace.CurrentCamera.CoordinateFrame.p) * v26
+            end
+            v29.cframe = workspace.CurrentCamera.CoordinateFrame
+        end
+        v27 = v23.Heartbeat:Connect(v5)
+    else
+        if v27 then
+            v27:Disconnect()
+            v27 = nil
+        end
+        if v24.Character then
+            local v1 = v24.Character:FindFirstChildOfClass("Humanoid")
+            if v1 then
+                v1.PlatformStand = false
+            end
+            for v5, v6 in ipairs(v24.Character:GetDescendants()) do
+                if v6:IsA("BasePart") then
+                    v6.CanCollide = true
+                    v6.Massless = false
+                end
+            end
+            goto L147
+            if v29 then
+                v29:Destroy()
+            end
+            if v30 then
+                v30:Destroy()
+            end
+        end
+        local v1 = { f = 0, b = 0, l = 0, r = 0 }
+        v28 = v1
+    end
+end
+v33 = function(a0)
+    v26 = a0
+end
+v36 = "AddToggle"
+v36 = "Enable_Fly"
+local v37 = { [v38] = "Enable Fly", [v38] = false, [v38] = v39 }
+v38 = "Text"
+v38 = "Default"
+v38 = "Callback"
+local v39 = function(a0)
+    v32(a0)
+end
+v34(GRP_Combat_LocalPlayer_Settings, v36, v37)
+v36 = "AddSlider"
+v36 = {
+    ["Text"] = v38,
+    ["Min"] = v38,
+    ["Max"] = v38,
+    ["Default"] = v38,
+    ["Rounding"] = v38,
+    ["Callback"] = v38
+}
+v38 = "Speed Fly Mode"
+v38 = 10
+v38 = 200
+v38 = 50
+v38 = 0
+v38 = function(a0)
+    v33(a0)
+end
+v34(GRP_Combat_LocalPlayer_Settings, v36)
+v22 = GRP_Combat_LocalPlayer_Settings
+v24 = "AddToggle"
+v24 = "Dash_No_Cooldown"
+v25 = {
+    [v26] = v27,
+    [v26] = v27,
+    [v26] = function(a0)
+        getgenv().DodgeNoCD = a0
+    end
+}
+v26 = "Text"
+v27 = "Dash No Cooldown"
+v26 = "Default"
+v27 = false
+v26 = "Callback"
+v22(v22, v24, v25)
+v22 = function()
+    local v0 = game.Players.LocalPlayer.Character:WaitForChild("Dodge")
+    v1, v2 = getgc()
+    for v6, v7 in next, v1, v2 do
+        local v8 = typeof(v7)
+        if v8 == "function" then
+            v8 = getfenv(v7)
+            if v8.script == v0 then
+                v8 = next
+                v9, v10 = getupvalues(v7)
+                for v14, v15 in v8, v9, v10 do
+                    local v16 = tostring(v15)
+                    if v16 == "0.4" then
+                        setupvalue(v7, v14, 0)
+                    end
+                end
+                goto L35
+            end
+        end
+    end
+    goto L14
+end
+v22 = GRP_Combat_LocalPlayer_Settings
+v24 = "AddToggle"
+v24 = "Instance_Mink_V3_[_INF_]"
+v25 = {
+    [v26] = v27,
+    [v26] = v27,
+    [v26] = function(a0)
+        InfAblities = a0
+    end
+}
+v26 = "Text"
+v27 = "Instance Mink V3 [ INF ]"
+v26 = "Default"
+v27 = false
+v26 = "Callback"
+v22(v22, v24, v25)
+v22 = spawn
+v23 = function()
+    while wait(0.2) do
+        local v1 = function()
+            if InfAblities then
+                if v21.Character.HumanoidRootPart:FindFirstChild("Agility") then goto L31 end
+                local v0 = v19.FX.Agility:Clone()
+                v0.Name = "Agility"
+                v0.Parent = v21.Character.HumanoidRootPart
+            else
+                v21.Character.HumanoidRootPart.Agility:Destroy()
+            end
+        end
+        pcall(v1)
+    end
+end
+v22(v23)
+v22 = GRP_Combat_LocalPlayer_Settings
+v24 = "AddToggle"
+v24 = "Instance_Energy_[_INF_]"
+v25 = {
+    [v26] = v27,
+    [v26] = v27,
+    [v26] = function(a0)
+        infEnergy = a0
+        if a0 then
+            getInfinity_Ability("Energy", infEnergy)
+        end
+    end
+}
+v26 = "Text"
+v27 = "Instance Energy [ INF ]"
+v26 = "Default"
+v27 = false
+v26 = "Callback"
+v22(v22, v24, v25)
+v22 = GRP_Combat_LocalPlayer_Settings
+v24 = "AddToggle"
+v24 = "Instance_Soru_[_INF_]"
+v25 = {
+    [v26] = v27,
+    [v26] = v27,
+    [v26] = function(a0)
+        local v1 = _G
+        _G.InfSoru = a0
+        if a0 then
+            getInfinity_Ability("Soru", _G.InfSoru)
+        end
+    end
+}
+v26 = "Text"
+v27 = "Instance Soru [ INF ]"
+v26 = "Default"
+v27 = false
+v26 = "Callback"
+v22(v22, v24, v25)
+v22 = GRP_Combat_LocalPlayer_Settings
+v24 = "AddToggle"
+v24 = "Instance_Observation_Range_[_INF_]"
+v25 = {
+    [v26] = v27,
+    [v26] = v27,
+    [v26] = function(a0)
+        local v1 = _G
+        _G.InfiniteObRange = a0
+        if a0 then
+            getInfinity_Ability("Observation", _G.InfiniteObRange)
+        end
+    end
+}
+v26 = "Text"
+v27 = "Instance Observation Range [ INF ]"
+v26 = "Default"
+v27 = false
+v26 = "Callback"
+v22(v22, v24, v25)
 v22 = GRP_Combat_LocalPlayer_Settings
 v24 = "AddToggle"
 v24 = "Ignore_Same_Teams"
@@ -13948,7 +18305,7 @@ v27 = "Ignore Same Teams"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22:AddToggle(v24, v25)
+v22(v22, v24, v25)
 v22 = GRP_Combat_LocalPlayer_Settings
 v24 = "AddToggle"
 v24 = "Accept_Allies"
@@ -13964,7 +18321,7 @@ v27 = "Accept Allies"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22:AddToggle(v24, v25)
+v22(v22, v24, v25)
 v22 = spawn
 v23 = function()
     while wait(Sec) do
@@ -13991,7 +18348,7 @@ v22 = "Travel"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Travel - Worlds"
-v22 = v22:AddLeftGroupbox(v24)
+v22 = v22(v22, v24)
 GRP_Travel_Travel_Worlds = v22
 v22 = GRP_Travel_Travel_Worlds
 v24 = "AddButton"
@@ -14004,7 +18361,7 @@ v24 = {
 v25 = "Text"
 v26 = "Travel East Blue (World 1)"
 v25 = "Func"
-v22:AddButton(v24)
+v22(v22, v24)
 v22 = GRP_Travel_Travel_Worlds
 v24 = "AddButton"
 v24 = {
@@ -14016,7 +18373,7 @@ v24 = {
 v25 = "Text"
 v26 = "Travel Dressrosa (World 2)"
 v25 = "Func"
-v22:AddButton(v24)
+v22(v22, v24)
 v22 = GRP_Travel_Travel_Worlds
 v24 = "AddButton"
 v24 = {
@@ -14028,12 +18385,12 @@ v24 = {
 v25 = "Text"
 v26 = "Travel Zou (World 3)"
 v25 = "Func"
-v22:AddButton(v24)
+v22(v22, v24)
 v22 = "Travel"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Travel - Island"
-v22 = v22:AddLeftGroupbox(v24)
+v22 = v22(v22, v24)
 GRP_Travel_Travel_Island = v22
 v22 = {}
 Location = v22
@@ -14073,7 +18430,7 @@ v27 = Location
 v26 = "Default"
 v27 = 1
 v26 = "Callback"
-v22 = v22:AddDropdown(v24, v25)
+v22 = v22(v22, v24, v25)
 Travelllll = v22
 v22 = GRP_Travel_Travel_Island
 v24 = "AddToggle"
@@ -14110,13 +18467,77 @@ v27 = "Auto Travel"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22 = v22:AddToggle(v24, v25)
+v22 = v22(v22, v24, v25)
 GoIsland = v22
 v22 = "Travel"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
+v24 = "Travel - Portal"
+v22 = v22(v22, v24)
+GRP_Travel_Travel_Portal = v22
+v22 = World1
+if v22 then
+    v22 = { v23, v24 }
+    v23 = "Sky"
+    v24 = "UnderWater"
+    Location_Portal = v22
+else
+    v22 = World2
+    if v22 then
+        v22 = { v23, v24 }
+        v23 = "SwanRoom"
+        v24 = "Cursed Ship"
+        Location_Portal = v22
+    else
+        v22 = World3
+        if v22 then
+            v22 = { v23, v24, v25, v26, v27 }
+            v23 = "Castle On The Sea"
+            v24 = "Mansion Cafe"
+            v25 = "Hydra Teleport"
+            v26 = "Canvendish Room"
+            v27 = "Temple of Time"
+            Location_Portal = v22
+        end
+    end
+end
+v22 = GRP_Travel_Travel_Portal
+v24 = "AddDropdown"
+v24 = "Select_Portal"
+v25 = {
+    [v26] = v27,
+    [v26] = v27,
+    [v26] = v27,
+    [v26] = function(a0)
+        _G.Island_PT = a0
+    end
+}
+v26 = "Text"
+v27 = "Select Portal"
+v26 = "Values"
+v27 = Location_Portal
+v26 = "Default"
+v27 = 1
+v26 = "Callback"
+v22 = v22(v22, v24, v25)
+PortalTP = v22
+v22 = GRP_Travel_Travel_Portal
+v24 = "AddButton"
+v24 = {
+    [v25] = v26,
+    [v25] = function()
+    
+    end
+}
+v25 = "Text"
+v26 = "requestEntrance"
+v25 = "Func"
+v22(v22, v24)
+v22 = "Travel"
+v22 = v14[v22]
+v24 = "AddLeftGroupbox"
 v24 = "Travel - NPCs"
-v22 = v22:AddLeftGroupbox(v24)
+v22 = v22(v22, v24)
 GRP_Travel_Travel_NPCs = v22
 v22 = pairs
 v23 = "NPCs"
@@ -14151,7 +18572,7 @@ v27 = NPCList
 v26 = "Default"
 v27 = 1
 v26 = "Callback"
-v22 = v22:AddDropdown(v24, v25)
+v22 = v22(v22, v24, v25)
 NPCsPos = v22
 v22 = GRP_Travel_Travel_NPCs
 v24 = "AddToggle"
@@ -14168,7 +18589,7 @@ v27 = "Auto Tween to NPC"
 v26 = "Default"
 v27 = false
 v26 = "Callback"
-v22 = v22:AddToggle(v24, v25)
+v22 = v22(v22, v24, v25)
 GoNPCs = v22
 v22 = spawn
 v23 = function()
@@ -14191,7 +18612,7 @@ v22 = "Shop"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Shop Options"
-v22 = v22:AddLeftGroupbox(v24)
+v22 = v22(v22, v24)
 GRP_Shop_Shop_Options = v22
 v22 = GRP_Shop_Shop_Options
 v24 = "AddButton"
@@ -14202,7 +18623,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("BuyHaki", "Buso")
 end
-v22:AddButton(v24)
+v22(v22, v24)
 v22 = GRP_Shop_Shop_Options
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14212,7 +18633,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("BuyHaki", "Geppo")
 end
-v22:AddButton(v24)
+v22(v22, v24)
 v22 = GRP_Shop_Shop_Options
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14222,7 +18643,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("BuyHaki", "Soru")
 end
-v22:AddButton(v24)
+v22(v22, v24)
 v22 = GRP_Shop_Shop_Options
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14232,12 +18653,350 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("KenTalk", "Buy")
 end
-v22:AddButton(v24)
+v22(v22, v24)
+v22 = "Shop"
+v22 = v14[v22]
+v24 = "AddLeftGroupbox"
+v24 = "Fighting - Style"
+v22 = v22(v22, v24)
+GRP_Shop_Fighting_Style = v22
+v22 = GRP_Shop_Fighting_Style
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Black Leg"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyBlackLeg")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Fighting_Style
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Electro"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyElectro")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Fighting_Style
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Fishman Karate"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyFishmanKarate")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Fighting_Style
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy DragonClaw"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BlackbeardReward", "DragonClaw", "2")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Fighting_Style
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Superhuman"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuySuperhuman")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Fighting_Style
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Death Step"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyDeathStep")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Fighting_Style
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Sharkman Karate"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuySharkmanKarate")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Fighting_Style
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy ElectricClaw"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyElectricClaw")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Fighting_Style
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy DragonTalon"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyDragonTalon")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Fighting_Style
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Godhuman"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyGodhuman")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Fighting_Style
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy SanguineArt"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuySanguineArt")
+end
+v22(v22, v24)
+v22 = "Shop"
+v22 = v14[v22]
+v24 = "AddLeftGroupbox"
+v24 = "Accessory"
+v22 = v22(v22, v24)
+GRP_Shop_Accessory = v22
+v22 = GRP_Shop_Accessory
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Tomoe Ring"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Tomoe Ring")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Accessory
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Black Cape"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Black Cape")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Accessory
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Swordsman Hat"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Swordsman Hat")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Accessory
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Bizarre Rifle"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("Ectoplasm", "Buy", 1)
+end
+v22(v22, v24)
+v22 = GRP_Shop_Accessory
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Ghoul Mask"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("Ectoplasm", "Buy", 2)
+end
+v22(v22, v24)
+v22 = "Shop"
+v22 = v14[v22]
+v24 = "AddLeftGroupbox"
+v24 = "Weapon World1"
+v22 = v22(v22, v24)
+GRP_Shop_Weapon_World1 = v22
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Cutlass"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Cutlass")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Katana"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Katana")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Iron Mace"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Iron Mace")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Duel Katana"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Duel Katana")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Triple Katana"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Triple Katana")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Pipe"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Pipe")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Dual-Headed Blade"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Dual-Headed Blade")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Bisento"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Bisento")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Soul Cane"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Soul Cane")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Slingshot"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Slingshot")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Musket"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Musket")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Dual Flintlock"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Dual Flintlock")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Flintlock"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Flintlock")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Refined Flintlock"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Refined Flintlock")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Cannon"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BuyItem", "Cannon")
+end
+v22(v22, v24)
+v22 = GRP_Shop_Weapon_World1
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Buy Kabucha"
+v25 = "Func"
+v26 = function()
+    v19.Remotes.CommF_:InvokeServer("BlackbeardReward", "Slingshot", "2")
+end
+v22(v22, v24)
 v22 = "Shop"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Fragments shop"
-v22 = v22:AddLeftGroupbox(v24)
+v22 = v22(v22, v24)
 GRP_Shop_Fragments_shop = v22
 v22 = GRP_Shop_Fragments_shop
 v24 = "AddButton"
@@ -14248,7 +19007,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("BlackbeardReward", "Refund", "2")
 end
-v22:AddButton(v24)
+v22(v22, v24)
 v22 = GRP_Shop_Fragments_shop
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14258,7 +19017,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("BlackbeardReward", "Reroll", "2")
 end
-v22:AddButton(v24)
+v22(v22, v24)
 v22 = GRP_Shop_Fragments_shop
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14268,7 +19027,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("Ectoplasm", " Change", 4)
 end
-v22:AddButton(v24)
+v22(v22, v24)
 v22 = GRP_Shop_Fragments_shop
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14278,7 +19037,7 @@ v25 = "Func"
 v26 = function()
     v19.Remotes.CommF_:InvokeServer("CyborgTrainer", " Buy")
 end
-v22:AddButton(v24)
+v22(v22, v24)
 v22 = GRP_Shop_Fragments_shop
 v24 = "AddButton"
 v24 = { [v25] = v26, [v25] = v26 }
@@ -14303,12 +19062,12 @@ v26 = function()
     end
     task.spawn(v1)
 end
-v22:AddButton(v24)
+v22(v22, v24)
 v22 = "Misc"
 v22 = v14[v22]
 v24 = "AddLeftGroupbox"
 v24 = "Server - Function"
-v22 = v22:AddLeftGroupbox(v24)
+v22 = v22(v22, v24)
 GRP_Misc_Server_Function = v22
 v22 = GRP_Misc_Server_Function
 v24 = "AddButton"
@@ -14391,7 +19150,148 @@ v24 = {
 v25 = "Text"
 v26 = "Redeem All Codes"
 v25 = "Func"
-v22:AddButton(v24)
+v22(v22, v24)
+v22 = GRP_Misc_Server_Function
+v24 = "AddButton"
+v24 = {
+    [v25] = v26,
+    [v25] = function()
+        local v0 = game:GetService("TeleportService")
+        v0:Teleport(game.PlaceId, game.Players.LocalPlayer)
+    end
+}
+v25 = "Text"
+v26 = "Rejoin Server"
+v25 = "Func"
+v22(v22, v24)
+v22 = GRP_Misc_Server_Function
+v24 = "AddButton"
+v24 = {
+    [v25] = v26,
+    [v25] = function()
+        task.spawn(function()
+            local v0 = game
+            local v2 = "HttpService"
+            v0 = v0:GetService(v2)
+            local v1 = game
+            v1 = v1:GetService("TeleportService")
+            v2 = game
+            v2 = v2:GetService("Players")
+            local v4 = function()
+                local v0 = game:HttpGet("https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100")
+                local v1 = v0:JSONDecode(v0)
+                return v1.data
+            end
+            v3, v4 = pcall(v4)
+            if v3 then
+                if v4 then
+                    local v5 = nil
+                    for v9, v10 in pairs(v4) do
+                        if v10.playing < v10.maxPlayers then
+                            v5 = v10.id
+                        end
+                    end
+                    goto L28
+                    if v5 then
+                        local v7 = function()
+                            v1:TeleportToPlaceInstance(game.PlaceId, v5, v2.LocalPlayer)
+                        end
+                        pcall(v7)
+                    end
+                end
+            end
+        end)
+    end
+}
+v25 = "Text"
+v26 = "Hop Server"
+v25 = "Func"
+v22(v22, v24)
+v22 = GRP_Misc_Server_Function
+v24 = "AddButton"
+v24 = { [v25] = v26, [v25] = v26 }
+v25 = "Text"
+v26 = "Hop to Lowest Players"
+v25 = "Func"
+v26 = function()
+    local v0 = game
+    local v2 = "HttpService"
+    v0 = v0:GetService(v2)
+    local v1 = game:GetService("TeleportService")
+    v2 = "https://games.roblox.com/v1/games/"
+    v2 = v2 .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100"
+    local v3 = function(a0)
+        local v1 = game.HttpGet
+        local v2 = game
+        local v3 = v2
+        if a0 then
+            if "&cursor=" .. a0 then goto L13 end
+        else
+        end
+        v1 = game:HttpGet(v3 .. v4)
+        return v0:JSONDecode(v1)
+        return v2
+    end
+    local v6 = v3(nil)
+    local v5 = v6.data[1]
+    if not v6.data[1] then goto L18 end
+    v1:TeleportToPlaceInstance(game.PlaceId, v5.id, v21)
+end
+v22(v22, v24)
+v22 = game
+v24 = "ReplicatedStorage"
+v22 = v22:GetService(v24)
+v23 = GRP_Misc_Server_Function
+v25 = "AddButton"
+v25 = {
+    [v26] = v27,
+    [v26] = function()
+        local v0 = game
+        v0 = v0:GetService("HttpService")
+        local v1 = game:GetService("TeleportService")
+        local v2 = game:GetService("Stats")
+        local v3 = function(a0, a1)
+            local v2 = string
+            v2 = v2.format
+            v2 = v2("https://games.roblox.com/v1/games/%d/servers/Public?limit=%d", a0, a1)
+            local v4 = function()
+                return v0:JSONDecode(game:HttpGet(v2))
+                return v0
+            end
+            v3, v4 = pcall(v4)
+            if v3 then
+                if v4 then
+                    if v4.data then
+                        return v4.data
+                    end
+                end
+            end
+            return nil
+        end
+        local v4 = v3(game.PlaceId, 100)
+        if not v4 then
+            return
+        end
+        local v5 = v4[1]
+        for v9, v10 in pairs(v4) do
+            if v10.ping < v5.ping then
+                if v10.playing < v10.maxPlayers then
+                end
+            end
+        end
+        goto L28
+        local v6 = tonumber
+        local v7 = v2.Network.ServerStatsItem["Data Ping"]:GetValueString()
+        v6 = v6(v7:match("(%d+)"))
+        if 100 <= v6 then
+            v1:TeleportToPlaceInstance(game.PlaceId, v5.id)
+        end
+    end
+}
+v26 = "Text"
+v27 = "Hop to Lowest Pings Server"
+v26 = "Func"
+v23(v23, v25)
 v23 = GRP_Misc_Server_Function
 v25 = "AddInput"
 v25 = "Input_Job_Id"
@@ -14410,7 +19310,7 @@ v28 = ""
 v27 = "Placeholder"
 v28 = "Job ID"
 v27 = "Callback"
-v23:AddInput(v25, v26)
+v23(v23, v25, v26)
 v23 = GRP_Misc_Server_Function
 v25 = "AddButton"
 v25 = { [v26] = v27, [v26] = v27 }
@@ -14425,7 +19325,7 @@ v27 = function()
         end
     end
 end
-v23:AddButton(v25)
+v23(v23, v25)
 v23 = GRP_Misc_Server_Function
 v25 = "AddButton"
 v25 = {
@@ -14437,13 +19337,34 @@ v25 = {
 v26 = "Text"
 v27 = "Copy JobID"
 v26 = "Func"
-v23:AddButton(v25)
+v23(v23, v25)
 v23 = "Misc"
 v23 = v14[v23]
 v25 = "AddLeftGroupbox"
 v25 = "Player Gui / Others"
-v23 = v23:AddLeftGroupbox(v25)
+v23 = v23(v23, v25)
 GRP_Misc_Player_Gui_Others = v23
+v23 = GRP_Misc_Player_Gui_Others
+v25 = "AddButton"
+v25 = { [v26] = v27, [v26] = v27 }
+v26 = "Text"
+v27 = "Open Awakenings Expert"
+v26 = "Func"
+v27 = function()
+    v21.PlayerGui.Main.AwakeningToggler.Visible = true
+end
+v23(v23, v25)
+v23 = GRP_Misc_Player_Gui_Others
+v25 = "AddButton"
+v25 = { [v26] = v27, [v26] = v27 }
+v26 = "Text"
+v27 = "Open Title Selection"
+v26 = "Func"
+v27 = function()
+    v22.Remotes.CommF_:InvokeServer("getTitles", true)
+    v21.PlayerGui.Main.Titles.Visible = true
+end
+v23(v23, v25)
 v23 = GRP_Misc_Player_Gui_Others
 v25 = "AddToggle"
 v25 = "Disable_Chat_GUI"
@@ -14468,7 +19389,7 @@ v28 = "Disable Chat GUI"
 v27 = "Default"
 v28 = false
 v27 = "Callback"
-v23 = v23:AddToggle(v25, v26)
+v23 = v23(v23, v25, v26)
 DisbleChat = v23
 v23 = GRP_Misc_Player_Gui_Others
 v25 = "AddToggle"
@@ -14494,7 +19415,7 @@ v28 = "Disable Leader Board GUI"
 v27 = "Default"
 v28 = false
 v27 = "Callback"
-v23 = v23:AddToggle(v25, v26)
+v23 = v23(v23, v25, v26)
 DisbleLeaderB = v23
 v23 = GRP_Misc_Player_Gui_Others
 v25 = "AddButton"
@@ -14505,7 +19426,7 @@ v26 = "Func"
 v27 = function()
     v22.Remotes.CommF_:InvokeServer("SetTeam", "Pirates")
 end
-v23:AddButton(v25)
+v23(v23, v25)
 v23 = GRP_Misc_Player_Gui_Others
 v25 = "AddButton"
 v25 = { [v26] = v27, [v26] = v27 }
@@ -14515,12 +19436,56 @@ v26 = "Func"
 v27 = function()
     v22.Remotes.CommF_:InvokeServer("SetTeam", "Marines")
 end
-v23:AddButton(v25)
+v23(v23, v25)
+v23 = GRP_Misc_Player_Gui_Others
+v25 = "AddToggle"
+v25 = "Unlock_All_Portals"
+v26 = {
+    [v27] = v28,
+    [v27] = v28,
+    [v27] = function(a0)
+        _G.PortalUnLock = a0
+    end
+}
+v27 = "Text"
+v28 = "Unlock All Portals"
+v27 = "Default"
+v28 = false
+v27 = "Callback"
+v23 = v23(v23, v25, v26)
+UnPortal = v23
+v23 = spawn
+v24 = function()
+    while true do
+        if not wait(Sec) then break end
+        local v1 = function()
+            if _G.PortalUnLock then
+                if v9.Pos(CstlePos_Miti, 8) then
+                    v22.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(-12471.169921875, 374.94024658203, -7551.677734375))
+                else
+                    if v9.Pos(Man3Pos_Miti, 8) then
+                        v22.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(-5072.08984375, 314.5412902832, -3151.1098632812))
+                    else
+                        if v9.Pos(HydraPos_Miti, 8) then
+                            v22.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(5748.7587890625, 610.44982910156, -267.81704711914))
+                        else
+                            if v9.Pos(HydratoCastle, 8) then
+                                v22.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(-5072.08984375, 314.5412902832, -3151.1098632812))
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v23(v24)
 v23 = "Misc"
 v23 = v14[v23]
 v25 = "AddLeftGroupbox"
 v25 = "Graphics / Haki Stats"
-v23 = v23:AddLeftGroupbox(v25)
+v23 = v23(v23, v25)
 GRP_Misc_Graphics_Haki_Stats = v23
 v23 = { v24, v25, v26, v27, v28, v29 }
 v24 = "State 0"
@@ -14548,7 +19513,7 @@ v28 = HakiSt
 v27 = "Default"
 v28 = 1
 v27 = "Callback"
-v23 = v23:AddDropdown(v25, v26)
+v23 = v23(v23, v25, v26)
 HakiStat = v23
 v23 = GRP_Misc_Graphics_Haki_Stats
 v25 = "AddButton"
@@ -14581,7 +19546,114 @@ v27 = function()
         end
     end
 end
-v23:AddButton(v25)
+v23(v23, v25)
+v23 = GRP_Misc_Graphics_Haki_Stats
+v25 = "AddToggle"
+v25 = "Turn_on_RTX_Mode"
+v26 = { [v27] = v28, [v27] = v28, [v27] = v28 }
+v27 = "Text"
+v28 = "Turn on RTX Mode"
+v27 = "Default"
+v28 = false
+v27 = "Callback"
+v28 = function(a0)
+    _G.RTXMode = a0
+    for v4, v5 in pairs(game.Lighting:GetChildren()) do
+        if v5.Name ~= "RTXColorCorrection" then
+            if v5.Name == "RTXTint" then goto L17 end
+        else
+            v5:Destroy()
+        end
+    end
+    goto L10
+    if _G.RTXMode then
+        local v1 = Instance.new("ColorCorrectionEffect", game.Lighting)
+        v1.Name = "RTXColorCorrection"
+        local v2 = Instance.new("ColorCorrectionEffect", game.Lighting)
+        v2.Name = "RTXTint"
+        OldAmbient = game.Lighting.Ambient
+        OldBrightness = game.Lighting.Brightness
+        OldColorShift_Top = game.Lighting.ColorShift_Top
+        OldBrightnessc = v1.Brightness
+        OldContrastc = v1.Contrast
+        OldTintColorc = v1.TintColor
+        OldTintColore = v2.TintColor
+        v1.Brightness = 0.176
+        v1.Contrast = 0.39
+        v1.TintColor = Color3.fromRGB(217, 145, 57)
+        v2.TintColor = Color3.fromRGB(217, 145, 57)
+        game.Lighting.FogEnd = 999
+        local v4 = function()
+            while true do
+                if not _G.RTXMode then break end
+                wait()
+                local v0 = game.Lighting
+                local v1 = Color3.fromRGB(33, 33, 33)
+                v0.Ambient = v1
+                game.Lighting.Brightness = 0.3
+                if not _G.RTXMode then
+                    break
+                end
+                if not v21.Character then continue end
+                if not v21.Character:FindFirstChild("HumanoidRootPart") then continue end
+                if v21.Character.HumanoidRootPart:FindFirstChild("RTXPointLight") then continue end
+                v0 = Instance.new("PointLight")
+                v0.Name = "RTXPointLight"
+                v0.Parent = v21.Character.HumanoidRootPart
+                v0.Range = 15
+                v0.Color = Color3.fromRGB(217, 145, 57)
+            end
+        end
+        spawn(v4)
+    else
+        pcall(function()
+            if OldAmbient then
+                game.Lighting.Ambient = OldAmbient
+            end
+            if OldBrightness then
+                game.Lighting.Brightness = OldBrightness
+            end
+            if OldColorShift_Top then
+                game.Lighting.ColorShift_Top = OldColorShift_Top
+            end
+            game.Lighting.FogEnd = 2500
+        end)
+        for v4, v5 in pairs(game.Lighting:GetChildren()) do
+            if v5.Name ~= "RTXColorCorrection" then
+                if v5.Name == "RTXTint" then goto L101 end
+            else
+                v5:Destroy()
+            end
+        end
+        goto L93
+        if v21.Character then
+            if v21.Character:FindFirstChild("HumanoidRootPart") then
+                local v1 = v21.Character.HumanoidRootPart:FindFirstChild("RTXPointLight")
+                if v21.Character.HumanoidRootPart:FindFirstChild("RTXPointLight") then
+                    v1:Destroy()
+                end
+            end
+        end
+    end
+end
+v23 = v23(v23, v25, v26)
+rtxM = v23
+v23 = GRP_Misc_Graphics_Haki_Stats
+v25 = "AddButton"
+v25 = { [v26] = v27, [v26] = v27 }
+v26 = "Text"
+v27 = "Turn on Fast Mode"
+v26 = "Func"
+v27 = function()
+    v0, v1 = workspace:GetDescendants()
+    for v5, v6 in next, v0, v1 do
+        if table.find(v2, v6.ClassName) then
+            v6.Material = "Plastic"
+        end
+    end
+    goto L8
+end
+v23(v23, v25)
 v23 = GRP_Misc_Graphics_Haki_Stats
 v25 = "AddButton"
 v25 = {
@@ -14593,7 +19665,32 @@ v25 = {
 v26 = "Text"
 v27 = "Turn on Low CPU"
 v26 = "Func"
-v23:AddButton(v25)
+v23(v23, v25)
+v23 = GRP_Misc_Graphics_Haki_Stats
+v25 = "AddButton"
+v25 = { [v26] = v27, [v26] = v27 }
+v26 = "Text"
+v27 = "Turn on increase Boats"
+v26 = "Func"
+v27 = function()
+    for v3, v4 in pairs(workspace.Boats:GetChildren()) do
+        local v5 = tostring(v4.Owner.Value)
+        local v6 = tostring(v21.Name)
+        if v5 == v6 then
+            for v8, v9 in pairs(v4:GetDescendants()) do
+                if v9:IsA("VehicleSeat") then
+                    v9.MaxSpeed = 350
+                    v9.Torque = 0.2
+                    v9.TurnSpeed = 5
+                    v9.HeadsUpDisplay = true
+                end
+            end
+            goto L24
+        end
+    end
+    goto L8
+end
+v23(v23, v25)
 v23 = GRP_Misc_Graphics_Haki_Stats
 v25 = "AddButton"
 v25 = {
@@ -14613,13 +19710,47 @@ v25 = {
 v26 = "Text"
 v27 = "Remove Sky Fog"
 v26 = "Func"
-v23:AddButton(v25)
+v23(v23, v25)
 v23 = "Misc"
 v23 = v14[v23]
 v25 = "AddLeftGroupbox"
 v25 = "Configure - God"
-v23 = v23:AddLeftGroupbox(v25)
+v23 = v23(v23, v25)
 GRP_Misc_Configure_God = v23
+v23 = GRP_Misc_Configure_God
+v25 = "AddButton"
+v25 = { [v26] = v27, [v26] = v27 }
+v26 = "Text"
+v27 = "Rain Fruits (Client)"
+v26 = "Func"
+v27 = function()
+    if v22:FindFirstChild("Assets") then
+        if v22.Assets:FindFirstChild("Models") then
+            local v0 = v22.Assets.Models:GetChildren()
+            for v4, v5 in pairs(v0) do
+                if v5:IsA("Model") then
+                    if v5.Name ~= "IceSpikes4" then
+                        local v6 = v5:Clone()
+                        v6.Parent = workspace
+                        if v6:FindFirstChild("Float") then
+                            v6.Float:Destroy()
+                        end
+                        local v8 = v6
+                        local v7 = v6.SetPrimaryPartCFrame
+                        local v9 = CFrame.new
+                        local v10 = v21.Character.HumanoidRootPart.Position
+                        local v11 = Vector3.new
+                        local v12 = math.random(-50, 50)
+                        v11 = v11(v12, 100, math.random(-50, 50))
+                        v6:SetPrimaryPartCFrame(v9(v10 + v11))
+                    end
+                end
+            end
+            goto L24
+        end
+    end
+end
+v23(v23, v25)
 v23 = GRP_Misc_Configure_God
 v25 = "AddToggle"
 v25 = "Turn_on_Full_Bright"
@@ -14635,7 +19766,7 @@ v28 = "Turn on Full Bright"
 v27 = "Default"
 v28 = false
 v27 = "Callback"
-v23 = v23:AddToggle(v25, v26)
+v23 = v23(v23, v25, v26)
 briggt1 = v23
 v23 = GRP_Misc_Configure_God
 v25 = "AddDropdown"
@@ -14657,7 +19788,7 @@ v30 = "Night"
 v27 = "Default"
 v28 = 1
 v27 = "Callback"
-v23 = v23:AddDropdown(v25, v26)
+v23 = v23(v23, v25, v26)
 DayN = v23
 v23 = GRP_Misc_Configure_God
 v25 = "AddToggle"
@@ -14674,7 +19805,7 @@ v28 = "Turn on Time"
 v27 = "Default"
 v28 = false
 v27 = "Callback"
-v23 = v23:AddToggle(v25, v26)
+v23 = v23(v23, v25, v26)
 dayornight = v23
 v23 = task
 v24 = "spawn"
@@ -14712,8 +19843,78 @@ v28 = "Turn on Walk on Water"
 v27 = "Default"
 v28 = true
 v27 = "Callback"
-v23 = v23:AddToggle(v25, v26)
+v23 = v23(v23, v25, v26)
 walkWater = v23
+v23 = GRP_Misc_Configure_God
+v25 = "AddToggle"
+v25 = "Turn_on_Ice_Walk"
+v26 = {
+    [v27] = v28,
+    [v27] = v28,
+    [v27] = function(a0)
+        _G.WalkWater = a0
+    end
+}
+v27 = "Text"
+v28 = "Turn on Ice Walk"
+v27 = "Default"
+v28 = false
+v27 = "Callback"
+v23 = v23(v23, v25, v26)
+iceWalk = v23
+v23 = spawn
+v24 = function()
+    while true do
+        if not task.wait() then break end
+        if not _G.WalkWater then continue end
+        local v1 = function()
+            local v0 = v21
+            v0 = v0.Character
+            if v0 then
+                v0 = v21
+                v0 = v0.Character
+                v0 = v0:FindFirstChild("LeftFoot")
+                if v0 then
+                    v0 = v22
+                    v0 = v0.Assets
+                    v0 = v0.Models
+                    v0 = v0.IceSpikes4
+                    v0 = v0:Clone()
+                    v0.Parent = workspace
+                    local v1 = Vector3.new
+                    local v2 = math.random(10, 12)
+                    v2 = 3 + v2
+                    local v3 = 1.7
+                    local v4 = math.random(10, 12)
+                    v0.Size = v1(v2, v3, 3 + v4)
+                    v0.Color = Color3.fromRGB(128, 187, 219)
+                    v1 = CFrame.new(v21.Character.Head.Position.X, -3.8, v21.Character.Head.Position.Z)
+                    v2 = CFrame.Angles
+                    v3 = math.random()
+                    v3 = (v3 - 0.5) * 0.06
+                    v4 = math.random()
+                    v4 = v4 * 7
+                    local v5 = math.random()
+                    v2 = v2(v3, v4, (v5 - 0.5) * 0.07)
+                    v0.CFrame = v1 * v2
+                    v1 = { Size = Vector3.new(0, 0.3, 0) }
+                    v2 = TW.Create
+                    v3 = TW
+                    v4 = v0
+                    v5 = TweenInfo.new(2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+                    v2 = TW:Create(v4, v5, v1)
+                    v5 = function()
+                        v0:Destroy()
+                    end
+                    v2.Completed:Connect(v5)
+                    v2:Play()
+                end
+            end
+        end
+        pcall(v1)
+    end
+end
+v23(v24)
 v23 = game
 v23 = v23.Players
 v23 = v23.LocalPlayer
@@ -15234,9 +20435,3 @@ local v41 = function()
     v12:Notify(v2)
 end
 pcall(v41)
-
-end, __athub_traceback)
-
-if not __athub_ok then
-    warn("[atHub startup error]\n" .. tostring(__athub_err))
-end
