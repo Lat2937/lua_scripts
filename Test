@@ -4365,13 +4365,11 @@ v12 = v12()
 v15 = "CreateWindow"
 v15 = { [v16] = v17, [v16] = v17, [v16] = v17 }
 v16 = "Title"
-v17 = "atHub:BloxFruit"
+v17 = "Banana Cat Hub"
 v16 = "Subtitle"
 v17 = ":Blox fruit"
 v16 = "Image"
-v17 = ""
-v16 = "Theme"
-v17 = { Background = Color3.fromRGB(0, 0, 0), Accent = Color3.fromRGB(0, 220, 255) }
+v17 = "rbxassetid://5009915795"
 v13 = v13(v12, v15)
 v14 = {
     [v15] = v16,
@@ -15257,10 +15255,10 @@ end
 v40()
 local v41 = function()
     local v2 = {
-        Title = "atHub",
-        Desc = "Ui Loaded",
-        Icon = "",
-        Duration = 3
+        Title = "Banana Cat Hub",
+        Description = "Ui Load Done",
+        Icon = "rbxassetid://5009915795",
+        Duration = 5
     }
     v12:Notify(v2)
 end
